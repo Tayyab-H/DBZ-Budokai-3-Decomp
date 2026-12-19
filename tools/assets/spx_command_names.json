@@ -1,0 +1,5 @@
+{
+ "note": "Names for script commands, kept by hand (docs/ASSETS.md, \"Scripts\"). spx.py shows these in place of the handler names in spx_commands.json. Check with: python3 tools/assets/spx.py check-names",
+ "character": {},
+ "system": {}
+}

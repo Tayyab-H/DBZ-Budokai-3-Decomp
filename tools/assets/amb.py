@@ -95,10 +95,10 @@ def has_names(d: bytes) -> bool:
 def extension(data: bytes, next_data: bytes | None = None) -> str:
     if data[:1] == b"#" and data[1:4].isalnum():
         return data[1:4].decode("ascii").lower()
-    if data[:8] == b"IECSsreV":
-        return "hd"                                 # Sony sound bank header
-    if next_data and next_data[:8] == b"IECSsreV":
-        return "bd"                                 # its sample body, stored just before it
+    if data[:8] == b"IECSsreV":                    # Sony SDK sound data (SCEIVers first)
+        return "sq" if data[16:24] == b"IECSuqeS" else "hd"   # sequence, or bank header
+    if next_data and next_data[:8] == b"IECSsreV" and next_data[16:24] == b"IECSdaeH":
+        return "bd"                                 # a bank's sample body, stored just before it
     return "bin"
 
 
