@@ -1,22 +1,44 @@
 #include "m2c_prelude.h"
+typedef struct tcb_record tcb_record;
+typedef struct FileHandle FileHandle;
+typedef struct FileRequest {
+    s8 kind, owns_buffer;
+    u8 pad02[2];
+    s16 state;
+    char path[0x3A];
+    s32 work_option;
+    u8 pad44[0x10];
+    void *destination;
+    struct FileRequest *newer, *older;
+    u32 reserved60;
+} FileRequest;
+typedef char FileRequestSize[(sizeof(FileRequest) == 0x64) ? 1 : -1];
+
+typedef struct {
+  FileRequest *graph;
+  FileRequest *format;
+  tcb_record *owner;
+} Pending;
+
+
 
 M2C_UNK collect_render_node_graph();
 M2C_UNK destroy_sofdec_playback_slot();
-M2C_UNK release_file_request();
+void release_file_request(FileRequest *, s32);
 M2C_UNK release_pool_block();
 M2C_UNK retire_tcb_record();
 M2C_UNK stop_sofdec_playback_slot();
-extern s32 *D_00470998;
+extern Pending *D_00470998;
 
 void FUN_0030f0e0(void)
 {
   s32 *new_var3[2];
-  s32 *p = D_00470998;
+  Pending *p = D_00470998;
   s32 *s3;
   int new_var;
   if (p != 0)
   {
-    s3 = *((s32 **) (p[2] + 0x30));
+    s3 = *((s32 **) ((u8 *)p->owner + 0x30));
     new_var3[1] = (s32 *) s3[2];
     new_var3[0] = new_var3[1];
     if (new_var3[0] != 0)
@@ -52,17 +74,16 @@ void FUN_0030f0e0(void)
       release_pool_block(s3[0]);
     }
     release_pool_block(s3);
-    retire_tcb_record(p[2]);
-    if (p[0] != 0)
+    retire_tcb_record(p->owner);
+    if (p->graph != 0)
     {
-      release_file_request(p[0], 0);
+      release_file_request(p->graph, 0);
     }
-    if (p[1] != 0)
+    if (p->format != 0)
     {
-      release_file_request(p[1], 0);
+      release_file_request(p->format, 0);
     }
     release_pool_block(p);
     D_00470998 = 0;
   }
 }
-

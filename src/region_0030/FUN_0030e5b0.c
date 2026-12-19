@@ -1,4 +1,6 @@
 #include "m2c_prelude.h"
+typedef struct tcb_record tcb_record;
+
 
 M2C_UNK build_render_node_from_source(s32, float);
 M2C_UNK set_resource_translation_context();
@@ -9,8 +11,9 @@ extern s32 D_0047070C;
 extern float D_00470710;
 extern void FUN_0030e4d0();
 
-void FUN_0030e5b0(u8 *arg0)
+void FUN_0030e5b0(tcb_record *record)
 {
+  u8 *arg0 = (u8 *)record;
   M2C_UNK *var_v1;
   s32 temp_a0;
   u8 *temp_s0;

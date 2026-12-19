@@ -11,7 +11,7 @@ extern void push_render_state_mask(s32, s32);
 extern void push_render_state_record(Rec *);
 extern void set_resource_translation_context(s32, s32);
 extern s32 D_00470238, D_00470704, D_00470708, D_0047070C;
-extern void FUN_00264700(void);
+extern void FUN_00264700(void *);
 
 void FUN_00264960(void *arg0)
 {
@@ -20,7 +20,7 @@ void FUN_00264960(void *arg0)
   s32 a;
   void *s1;
   void *s0;
-  void (*cb)(void);
+  void (*cb)(void *);
   a = *(s32 *)((u8 *)arg0 + 0x34);
   D_00470704 = a;
   D_0047070C = 0x1000;
@@ -52,9 +52,9 @@ void FUN_00264960(void *arg0)
   flush_render_queue_records();
   cb = FUN_00264700;
   if (cb == 0) {
-    cb = (void (*)(void))0;
+    cb = (void (*)(void *))0;
   } else {
     cb = FUN_00264700;
   }
-  *(void (**)(void))((u8 *)arg0 + 0x1C) = cb;
+  *(void (**)(void *))((u8 *)arg0 + 0x1C) = cb;
 }

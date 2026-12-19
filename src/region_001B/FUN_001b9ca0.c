@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
+#include "character_animation_action_abi.h"
 
 M2C_UNK FUN_001abd30();
-M2C_UNK FUN_001dd680();
 M2C_UNK reset_character_animation_action_state();
 extern u8 *D_00470570;
 
@@ -92,4 +92,3 @@ void FUN_001b9ca0(u8 *arg0)
   }
   *((s32 *) (new_var + 0x1808)) = 0;
 }
-

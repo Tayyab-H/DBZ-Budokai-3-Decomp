@@ -1,4 +1,6 @@
 #include "m2c_prelude.h"
+typedef struct tcb_record tcb_record;
+
 
 typedef struct {
   s32 a, b, c, d, e, f, g, h;
@@ -16,8 +18,9 @@ typedef struct {
   s32 xC;
 } Sub;
 
-void FUN_0030e290(u8 *arg0)
+void FUN_0030e290(tcb_record *record)
 {
+  u8 *arg0 = (u8 *)record;
   Params p;
   Sub *s;
   void *v;
@@ -41,4 +44,3 @@ void FUN_0030e290(u8 *arg0)
   }
   *((void **) (arg0 + 0x1C)) = v;
 }
-

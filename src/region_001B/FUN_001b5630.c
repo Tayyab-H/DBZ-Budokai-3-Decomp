@@ -1,4 +1,5 @@
 #include "m2c_prelude.h"
+#include "character_animation_action_abi.h"
 typedef struct Obj_001B5630_a0 Obj_001B5630_a0;
 
 /* 0x2014 bytes; used by 1 functions; e.g. arg:001B5630:arg0 */
@@ -35,14 +36,14 @@ struct Obj_001B5630_a0 {
 typedef char dbz_size_check_Obj_001B5630_a0[1 - 2 * (sizeof(Obj_001B5630_a0) != 0x2014)];
 
 
-M2C_UNK FUN_001dd680();
 M2C_UNK add_character_status_property_value();
 s32 is_phase_in_window_centered_at_180(s32, float);
 M2C_UNK reset_character_animation_action_state();
 void update_character_animation_heading(Obj_001B5630_a0 *, s32, float);
 
-void FUN_001b5630(Obj_001B5630_a0 *arg0)
+void FUN_001b5630(u8 *actor)
 {
+  Obj_001B5630_a0 *arg0 = (Obj_001B5630_a0 *)(void *)actor;
   f32 var_f12;
   arg0->unk_CAE = arg0->unk_CAC;
   arg0->unk_CAC = 0x24;
@@ -91,5 +92,3 @@ void FUN_001b5630(Obj_001B5630_a0 *arg0)
     add_character_status_property_value(arg0, 0x12, 1);
   }
 }
-
-

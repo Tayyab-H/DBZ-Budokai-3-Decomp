@@ -1,6 +1,6 @@
 #include "m2c_prelude.h"
 
-u8 FUN_002f24d0(void *arg0) {
+s16 FUN_002f24d0(void *arg0) {
     if (arg0 == NULL) {
         return 0U;
     }

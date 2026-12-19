@@ -1,8 +1,10 @@
 #include "m2c_prelude.h"
+#include "character_animation_action_abi.h"
 M2C_UNK FUN_00226030();
 extern s32 D_00470570;
 typedef struct { s16 x0; s16 x2; s16 x4; s16 pad[2]; s16 best; } Record;
-void FUN_001dd680(u8 *arg0) {
+void FUN_001dd680(void *actor, s32 completion_mode) {
+ u8 *arg0 = actor;
  s32 payload[3];
  f32 temp_f1;
  s32 temp_a2, temp_v0;

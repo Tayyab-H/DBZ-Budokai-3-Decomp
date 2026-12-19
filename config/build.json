@@ -442,6 +442,19 @@
     "name": "unlink_and_recycle_animation_event_subscription"
    },
    "source": "src/unsorted/00219ea0_remove_animation_event_subscriptions_matching_masks.c"
+  },
+  {
+   "id": "static_helper_001f8c30",
+   "functions": [
+    "bind_planet_context_resource_references"
+   ],
+   "retain_static_definitions": true,
+   "whole_source": true,
+   "static_helper": {
+    "address": "0x001F8740",
+    "name": "link_planet_record_members"
+   },
+   "source": "src/unsorted/001f8c30_bind_planet_context_resource_references.c"
   }
  ],
  "rodata_placements": [
@@ -653,6 +666,15 @@
    "source": "src/view_transform_state/view_transform_state.c"
   },
   {
+   "address": "0x0012DF60",
+   "name": "build_view_transform_vu_state",
+   "profile": "O1,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0012df60_build_view_transform_vu_state.c"
+  },
+  {
    "address": "0x0012E000",
    "name": "add_xyz_vector_to_adjacent_pair",
    "profile": "O2,p",
@@ -660,6 +682,15 @@
     "-relax_pointers"
    ],
    "source": "src/vu_matrix_vector_add/add_xyz_vector_to_adjacent_pair.c"
+  },
+  {
+   "address": "0x0012E640",
+   "name": "refresh_view_transform_orientation",
+   "profile": "O2,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0012e640_refresh_view_transform_orientation.c"
   },
   {
    "address": "0x0012E700",
@@ -816,6 +847,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_0013/FUN_001313b0.c"
+  },
+  {
+   "address": "0x00131700",
+   "name": "FUN_00131700",
+   "profile": "O1,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00131700_FUN_00131700.c"
   },
   {
    "address": "0x00131B90",
@@ -986,6 +1026,24 @@
    "source": "src/region_0013/FUN_00135f10.c"
   },
   {
+   "address": "0x00136130",
+   "name": "FUN_00136130",
+   "profile": "O2,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00136130_FUN_00136130.c"
+  },
+  {
+   "address": "0x00136230",
+   "name": "FUN_00136230",
+   "profile": "O2,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00136230_FUN_00136230.c"
+  },
+  {
    "address": "0x00136310",
    "name": "FUN_00136310",
    "profile": "O2,p",
@@ -1002,6 +1060,15 @@
     "-relax_pointers"
    ],
    "source": "src/render_packet_record/append_render_packet_record.c"
+  },
+  {
+   "address": "0x00137D20",
+   "name": "emit_render_packet_state",
+   "profile": "O2,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00137d20_emit_render_packet_state.c"
   },
   {
    "address": "0x00137EE0",
@@ -2966,6 +3033,15 @@
    "source": "src/resource_translation_context/relocate_resource_header_contents.c"
   },
   {
+   "address": "0x001A51E0",
+   "name": "find_short_time_track_segment",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001a51e0_find_short_time_track_segment.c"
+  },
+  {
    "address": "0x001A5350",
    "name": "apply_motion_track_sample_to_object",
    "profile": "O3,p",
@@ -3048,6 +3124,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_001A/FUN_001a6f90.c"
+  },
+  {
+   "address": "0x001A80E0",
+   "name": "FUN_001a80e0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001a80e0_FUN_001a80e0.c"
   },
   {
    "address": "0x001A8300",
@@ -3987,6 +4072,24 @@
    "source": "src/region_001B/FUN_001b3e70.c"
   },
   {
+   "address": "0x001B3EA0",
+   "name": "FUN_001b3ea0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001b3ea0_FUN_001b3ea0.c"
+  },
+  {
+   "address": "0x001B3FE0",
+   "name": "FUN_001b3fe0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001b3fe0_FUN_001b3fe0.c"
+  },
+  {
    "address": "0x001B4280",
    "name": "FUN_001b4280",
    "profile": "O3,p",
@@ -4126,6 +4229,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_001B/FUN_001b5da0.c"
+  },
+  {
+   "address": "0x001B5E70",
+   "name": "FUN_001b5e70",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001b5e70_FUN_001b5e70.c"
   },
   {
    "address": "0x001B60E0",
@@ -4287,6 +4399,24 @@
    "source": "src/region_001B/FUN_001b75a0.c"
   },
   {
+   "address": "0x001B7620",
+   "name": "FUN_001b7620",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001b7620_FUN_001b7620.c"
+  },
+  {
+   "address": "0x001B7A30",
+   "name": "FUN_001b7a30",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001b7a30_FUN_001b7a30.c"
+  },
+  {
    "address": "0x001B7C50",
    "name": "FUN_001b7c50",
    "profile": "O3,p",
@@ -4368,6 +4498,15 @@
    "source": "src/region_001B/FUN_001b8780.c"
   },
   {
+   "address": "0x001B8E50",
+   "name": "FUN_001b8e50",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001b8e50_FUN_001b8e50.c"
+  },
+  {
    "address": "0x001B9040",
    "name": "FUN_001b9040",
    "profile": "O3,p",
@@ -4401,6 +4540,15 @@
    "source": "src/region_001B/FUN_001b9330.c"
   },
   {
+   "address": "0x001B9800",
+   "name": "FUN_001b9800",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001b9800_FUN_001b9800.c"
+  },
+  {
    "address": "0x001B9A80",
    "name": "FUN_001b9a80",
    "profile": "O3,p",
@@ -4426,6 +4574,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_001B/FUN_001b9ca0.c"
+  },
+  {
+   "address": "0x001BA070",
+   "name": "FUN_001ba070",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001ba070_FUN_001ba070.c"
   },
   {
    "address": "0x001BA570",
@@ -4939,6 +5096,15 @@
     "-relax_pointers"
    ],
    "source": "src/character_motion_event_proximity/find_character_motion_event_proximity.c"
+  },
+  {
+   "address": "0x001C4870",
+   "name": "apply_character_motion_contact_displacement",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001c4870_apply_character_motion_contact_displacement.c"
   },
   {
    "address": "0x001C5D50",
@@ -6032,6 +6198,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_001C/FUN_001cd300.c"
+  },
+  {
+   "address": "0x001CD340",
+   "name": "configure_character_fade",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001cd340_configure_character_fade.c"
   },
   {
    "address": "0x001CD530",
@@ -7647,6 +7822,15 @@
    "source": "src/character_shot_control_reset/reset_character_shot_control_runtime.c"
   },
   {
+   "address": "0x001DB320",
+   "name": "FUN_001db320",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001db320_FUN_001db320.c"
+  },
+  {
    "address": "0x001DB790",
    "name": "copy_character_motion_adjustment_node_vectors",
    "profile": "O3,p",
@@ -7654,6 +7838,15 @@
     "-relax_pointers"
    ],
    "source": "src/character_motion_adjustment_nodes/copy_character_motion_adjustment_node_vectors.c"
+  },
+  {
+   "address": "0x001DB7C0",
+   "name": "resolve_character_motion_node_overlap",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001db7c0_resolve_character_motion_node_overlap.c"
   },
   {
    "address": "0x001DBFC0",
@@ -8134,6 +8327,24 @@
     "-relax_pointers"
    ],
    "source": "src/character_animation_snapshot/snapshot_character_animation_cached_state.c"
+  },
+  {
+   "address": "0x001E4FA0",
+   "name": "apply_character_animation_constraint_transform",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001e4fa0_apply_character_animation_constraint_transform.c"
+  },
+  {
+   "address": "0x001E5040",
+   "name": "set_character_animation_transform",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001e5040_set_character_animation_transform.c"
   },
   {
    "address": "0x001E5230",
@@ -9814,6 +10025,15 @@
    "source": "src/unsorted/001f32f0_FUN_001f32f0.c"
   },
   {
+   "address": "0x001F34E0",
+   "name": "FUN_001f34e0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001f34e0_FUN_001f34e0.c"
+  },
+  {
    "address": "0x001F3740",
    "name": "FUN_001f3740",
    "profile": "O3,p",
@@ -10312,6 +10532,15 @@
    "source": "src/scene_effect_callback_groups/dispatch_scene_effect_callback_for_current_row.c"
   },
   {
+   "address": "0x001F8740",
+   "name": "link_planet_record_members",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001f8740_link_planet_record_members.c"
+  },
+  {
    "address": "0x001F89D0",
    "name": "initialize_planet_collection_record",
    "profile": "O3,p",
@@ -10319,6 +10548,15 @@
     "-relax_pointers"
    ],
    "source": "src/planet_record_groups/initialize_planet_collection_record.c"
+  },
+  {
+   "address": "0x001F8C30",
+   "name": "bind_planet_context_resource_references",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001f8c30_bind_planet_context_resource_references.c"
   },
   {
    "address": "0x001F8DE0",
@@ -10661,6 +10899,15 @@
    "source": "src/scene_render_support/allocate_scene_render_state_record.c"
   },
   {
+   "address": "0x001FBAA0",
+   "name": "intersect_segment_surface_secondary_triangle",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001fbaa0_intersect_segment_surface_secondary_triangle.c"
+  },
+  {
    "address": "0x001FC820",
    "name": "collision_segment_intersects_sphere_bound",
    "profile": "O3",
@@ -10668,6 +10915,15 @@
     "-relax_pointers"
    ],
    "source": "src/collision_segment_geometry/collision_segment_intersects_sphere_bound.c"
+  },
+  {
+   "address": "0x001FCCC0",
+   "name": "FUN_001fccc0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/001fccc0_FUN_001fccc0.c"
   },
   {
    "address": "0x001FD0A0",
@@ -10742,6 +10998,15 @@
    "source": "src/region_0020/FUN_00201b20.c"
   },
   {
+   "address": "0x00201BD0",
+   "name": "FUN_00201bd0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00201bd0_FUN_00201bd0.c"
+  },
+  {
    "address": "0x00201F40",
    "name": "FUN_00201f40",
    "profile": "O3,p",
@@ -10794,6 +11059,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_0020/FUN_00205bc0.c"
+  },
+  {
+   "address": "0x00205FD0",
+   "name": "FUN_00205fd0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00205fd0_FUN_00205fd0.c"
   },
   {
    "address": "0x00206C80",
@@ -11304,6 +11578,15 @@
    "source": "src/region_0020/FUN_0020de30.c"
   },
   {
+   "address": "0x0020DE40",
+   "name": "FUN_0020de40",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0020de40_FUN_0020de40.c"
+  },
+  {
    "address": "0x0020E070",
    "name": "FUN_0020e070",
    "profile": "O3,p",
@@ -11722,6 +12005,15 @@
     "-relax_pointers"
    ],
    "source": "src/unsorted/00212160_FUN_00212160.c"
+  },
+  {
+   "address": "0x002122A0",
+   "name": "FUN_002122a0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002122a0_FUN_002122a0.c"
   },
   {
    "address": "0x00212480",
@@ -13642,6 +13934,15 @@
    "source": "src/region_0022/FUN_0022a840.c"
   },
   {
+   "address": "0x0022BC30",
+   "name": "query_render_animation_mask",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0022bc30_query_render_animation_mask.c"
+  },
+  {
    "address": "0x0022BF80",
    "name": "FUN_0022bf80",
    "profile": "O3,p",
@@ -13667,6 +13968,15 @@
     "-relax_pointers"
    ],
    "source": "src/unsorted/0022c060_advance_render_animation_node.c"
+  },
+  {
+   "address": "0x0022C1D0",
+   "name": "build_and_dispatch_render_records_from_source_graph",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0022c1d0_build_and_dispatch_render_records_from_source_graph.c"
   },
   {
    "address": "0x0022C430",
@@ -13796,6 +14106,15 @@
     "-relax_pointers"
    ],
    "source": "src/render_graph_pool/enqueue_render_graph_source_by_key.c"
+  },
+  {
+   "address": "0x0022D670",
+   "name": "acquire_render_record_node",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0022d670_acquire_render_record_node.c"
   },
   {
    "address": "0x0022DA90",
@@ -14117,6 +14436,15 @@
     "-relax_pointers"
    ],
    "source": "src/character_action_mode_transition/complete_character_action_mode_transition.c"
+  },
+  {
+   "address": "0x00236AF0",
+   "name": "begin_character_pair_action_mode",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00236af0_begin_character_pair_action_mode.c"
   },
   {
    "address": "0x00236C70",
@@ -14521,6 +14849,15 @@
    "source": "src/region_0023/FUN_0023aa50.c"
   },
   {
+   "address": "0x0023B080",
+   "name": "FUN_0023b080",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0023b080_FUN_0023b080.c"
+  },
+  {
    "address": "0x0023B3C0",
    "name": "FUN_0023b3c0",
    "profile": "O3,p",
@@ -14627,6 +14964,15 @@
     "-relax_pointers"
    ],
    "source": "src/unsorted/0023f3f0_FUN_0023f3f0.c"
+  },
+  {
+   "address": "0x0023F610",
+   "name": "FUN_0023f610",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0023f610_FUN_0023f610.c"
   },
   {
    "address": "0x002400E0",
@@ -15352,6 +15698,15 @@
    "source": "src/unsorted/00247f70_FUN_00247f70.c"
   },
   {
+   "address": "0x00247FF0",
+   "name": "FUN_00247ff0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00247ff0_FUN_00247ff0.c"
+  },
+  {
    "address": "0x00248350",
    "name": "store_global_word_00470734",
    "source": "src/script_vm_support/script_vm_support.c"
@@ -15771,6 +16126,15 @@
    "source": "src/unsorted/0024fc50_FUN_0024fc50.c"
   },
   {
+   "address": "0x0024FEA0",
+   "name": "FUN_0024fea0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0024fea0_FUN_0024fea0.c"
+  },
+  {
    "address": "0x00250460",
    "name": "FUN_00250460",
    "profile": "O3,p",
@@ -16042,6 +16406,15 @@
    "source": "src/region_0025/FUN_00253490.c"
   },
   {
+   "address": "0x00253570",
+   "name": "FUN_00253570",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00253570_FUN_00253570.c"
+  },
+  {
    "address": "0x002535B0",
    "name": "FUN_002535b0",
    "profile": "O3,p",
@@ -16076,6 +16449,24 @@
     "-relax_pointers"
    ],
    "source": "src/region_0025/FUN_002537e0.c"
+  },
+  {
+   "address": "0x002538E0",
+   "name": "FUN_002538e0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002538e0_FUN_002538e0.c"
+  },
+  {
+   "address": "0x00253A50",
+   "name": "FUN_00253a50",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00253a50_FUN_00253a50.c"
   },
   {
    "address": "0x00254100",
@@ -16478,6 +16869,15 @@
     "-relax_pointers"
    ],
    "source": "src/unsorted/0025a580_FUN_0025a580.c"
+  },
+  {
+   "address": "0x0025A7C0",
+   "name": "FUN_0025a7c0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0025a7c0_FUN_0025a7c0.c"
   },
   {
    "address": "0x0025AA20",
@@ -17959,6 +18359,15 @@
    "source": "src/region_0026/FUN_00264610.c"
   },
   {
+   "address": "0x00264700",
+   "name": "FUN_00264700",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00264700_FUN_00264700.c"
+  },
+  {
    "address": "0x00264960",
    "name": "FUN_00264960",
    "profile": "O3,p",
@@ -18462,6 +18871,15 @@
     "-relax_pointers"
    ],
    "source": "src/unsorted/0026b460_FUN_0026b460.c"
+  },
+  {
+   "address": "0x0026B560",
+   "name": "FUN_0026b560",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0026b560_FUN_0026b560.c"
   },
   {
    "address": "0x0026B770",
@@ -19454,6 +19872,15 @@
    "source": "src/region_0027/FUN_0027c2f0.c"
   },
   {
+   "address": "0x0027CF80",
+   "name": "FUN_0027cf80",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0027cf80_FUN_0027cf80.c"
+  },
+  {
    "address": "0x0027D330",
    "name": "FUN_0027d330",
    "profile": "O3,p",
@@ -19849,6 +20276,15 @@
    "source": "src/region_0028/FUN_00280e70.c"
   },
   {
+   "address": "0x00281870",
+   "name": "FUN_00281870",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00281870_FUN_00281870.c"
+  },
+  {
    "address": "0x00281A40",
    "name": "FUN_00281a40",
    "profile": "O3,p",
@@ -19945,6 +20381,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_0028/FUN_002829a0.c"
+  },
+  {
+   "address": "0x00282AE0",
+   "name": "FUN_00282ae0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00282ae0_FUN_00282ae0.c"
   },
   {
    "address": "0x00282C10",
@@ -20114,6 +20559,15 @@
     "-relax_pointers"
    ],
    "source": "src/unsorted/00284aa0_FUN_00284aa0.c"
+  },
+  {
+   "address": "0x00285330",
+   "name": "FUN_00285330",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00285330_FUN_00285330.c"
   },
   {
    "address": "0x00285950",
@@ -20300,6 +20754,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_0028/FUN_00288000.c"
+  },
+  {
+   "address": "0x00288500",
+   "name": "FUN_00288500",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/00288500_FUN_00288500.c"
   },
   {
    "address": "0x002889C0",
@@ -20986,6 +21449,15 @@
     "-relax_pointers"
    ],
    "source": "src/unsorted/00295260_begin_hyper_control_setup_after_ready.c"
+  },
+  {
+   "address": "0x002980F0",
+   "name": "FUN_002980f0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002980f0_FUN_002980f0.c"
   },
   {
    "address": "0x00298420",
@@ -22209,6 +22681,15 @@
    "source": "src/region_002A/FUN_002a2670.c"
   },
   {
+   "address": "0x002A2730",
+   "name": "FUN_002a2730",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002a2730_FUN_002a2730.c"
+  },
+  {
    "address": "0x002A2AA0",
    "name": "FUN_002a2aa0",
    "profile": "O3,p",
@@ -23043,6 +23524,15 @@
    "source": "src/region_002A/FUN_002a8fc0.c"
   },
   {
+   "address": "0x002A93E0",
+   "name": "FUN_002a93e0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002a93e0_FUN_002a93e0.c"
+  },
+  {
    "address": "0x002A9460",
    "name": "FUN_002a9460",
    "profile": "O3,p",
@@ -23349,6 +23839,24 @@
    "source": "src/region_002A/FUN_002ab450.c"
   },
   {
+   "address": "0x002AB4F0",
+   "name": "FUN_002ab4f0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002ab4f0_FUN_002ab4f0.c"
+  },
+  {
+   "address": "0x002AB690",
+   "name": "FUN_002ab690",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002ab690_FUN_002ab690.c"
+  },
+  {
    "address": "0x002AB9C0",
    "name": "FUN_002ab9c0",
    "profile": "O3,p",
@@ -23557,6 +24065,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_002A/FUN_002ac3d0.c"
+  },
+  {
+   "address": "0x002AC520",
+   "name": "FUN_002ac520",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002ac520_FUN_002ac520.c"
   },
   {
    "address": "0x002AC660",
@@ -24100,6 +24617,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_002B/FUN_002b0ca0.c"
+  },
+  {
+   "address": "0x002B0E00",
+   "name": "FUN_002b0e00",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002b0e00_FUN_002b0e00.c"
   },
   {
    "address": "0x002B1590",
@@ -24670,6 +25196,15 @@
    "source": "src/region_002B/FUN_002b9850.c"
   },
   {
+   "address": "0x002B98D0",
+   "name": "FUN_002b98d0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002b98d0_FUN_002b98d0.c"
+  },
+  {
    "address": "0x002B9C10",
    "name": "FUN_002b9c10",
    "profile": "O3,p",
@@ -24677,6 +25212,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_002B/FUN_002b9c10.c"
+  },
+  {
+   "address": "0x002BA2A0",
+   "name": "FUN_002ba2a0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002ba2a0_FUN_002ba2a0.c"
   },
   {
    "address": "0x002BAFA0",
@@ -24695,6 +25239,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_002B/FUN_002bb100.c"
+  },
+  {
+   "address": "0x002BB2A0",
+   "name": "FUN_002bb2a0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002bb2a0_FUN_002bb2a0.c"
   },
   {
    "address": "0x002BB5F0",
@@ -26115,6 +26668,15 @@
    "source": "src/region_002C/FUN_002cd1b0.c"
   },
   {
+   "address": "0x002CD2D0",
+   "name": "FUN_002cd2d0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002cd2d0_FUN_002cd2d0.c"
+  },
+  {
    "address": "0x002CD480",
    "name": "FUN_002cd480",
    "profile": "O3,p",
@@ -26281,6 +26843,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_002C/FUN_002cdfe0.c"
+  },
+  {
+   "address": "0x002CE0A0",
+   "name": "FUN_002ce0a0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002ce0a0_FUN_002ce0a0.c"
   },
   {
    "address": "0x002CE2A0",
@@ -26817,6 +27388,15 @@
    "source": "src/scene_overlay_recovery/render_scene_transition_overlay.c"
   },
   {
+   "address": "0x002D2AD0",
+   "name": "FUN_002d2ad0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002d2ad0_FUN_002d2ad0.c"
+  },
+  {
    "address": "0x002D2E50",
    "name": "FUN_002d2e50",
    "profile": "O3,p",
@@ -26880,6 +27460,24 @@
    "source": "src/region_002D/FUN_002d44c0.c"
   },
   {
+   "address": "0x002D4600",
+   "name": "FUN_002d4600",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002d4600_FUN_002d4600.c"
+  },
+  {
+   "address": "0x002D5720",
+   "name": "FUN_002d5720",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002d5720_FUN_002d5720.c"
+  },
+  {
    "address": "0x002D6160",
    "name": "FUN_002d6160",
    "profile": "O3,p",
@@ -26896,6 +27494,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_002D/FUN_002d6f40.c"
+  },
+  {
+   "address": "0x002D7DC0",
+   "name": "FUN_002d7dc0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002d7dc0_FUN_002d7dc0.c"
   },
   {
    "address": "0x002D8720",
@@ -27022,6 +27629,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_002D/FUN_002d9930.c"
+  },
+  {
+   "address": "0x002D9DE0",
+   "name": "FUN_002d9de0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002d9de0_FUN_002d9de0.c"
   },
   {
    "address": "0x002DB0E0",
@@ -27421,6 +28037,15 @@
    "source": "src/region_002E/FUN_002e18d0.c"
   },
   {
+   "address": "0x002E1A40",
+   "name": "FUN_002e1a40",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002e1a40_FUN_002e1a40.c"
+  },
+  {
    "address": "0x002E1BB0",
    "name": "FUN_002e1bb0",
    "profile": "O3,p",
@@ -27564,6 +28189,15 @@
     "-relax_pointers"
    ],
    "source": "src/unsorted/002e3300_FUN_002e3300.c"
+  },
+  {
+   "address": "0x002E33D0",
+   "name": "FUN_002e33d0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002e33d0_FUN_002e33d0.c"
   },
   {
    "address": "0x002E3500",
@@ -27844,6 +28478,15 @@
    "source": "src/region_002E/FUN_002e6770.c"
   },
   {
+   "address": "0x002E6960",
+   "name": "FUN_002e6960",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002e6960_FUN_002e6960.c"
+  },
+  {
    "address": "0x002E6B50",
    "name": "FUN_002e6b50",
    "profile": "O3,p",
@@ -27893,6 +28536,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_002E/FUN_002e72c0.c"
+  },
+  {
+   "address": "0x002E7400",
+   "name": "FUN_002e7400",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002e7400_FUN_002e7400.c"
   },
   {
    "address": "0x002E75F0",
@@ -28682,6 +29334,15 @@
    "source": "src/region_002E/FUN_002ebf90.c"
   },
   {
+   "address": "0x002EBFB0",
+   "name": "FUN_002ebfb0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002ebfb0_FUN_002ebfb0.c"
+  },
+  {
    "address": "0x002EC270",
    "name": "FUN_002ec270",
    "profile": "O3,p",
@@ -28919,6 +29580,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_002E/FUN_002ef540.c"
+  },
+  {
+   "address": "0x002EF680",
+   "name": "FUN_002ef680",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002ef680_FUN_002ef680.c"
   },
   {
    "address": "0x002F00E0",
@@ -29270,6 +29940,15 @@
     "-relax_pointers"
    ],
    "source": "src/region_002F/FUN_002f4090.c"
+  },
+  {
+   "address": "0x002F4150",
+   "name": "FUN_002f4150",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/002f4150_FUN_002f4150.c"
   },
   {
    "address": "0x002F4330",
@@ -30264,6 +30943,15 @@
    "source": "src/region_0030/FUN_00308130.c"
   },
   {
+   "address": "0x003081F0",
+   "name": "FUN_003081f0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/003081f0_FUN_003081f0.c"
+  },
+  {
    "address": "0x003083E0",
    "name": "FUN_003083e0",
    "profile": "O3",
@@ -30895,6 +31583,33 @@
    "name": "FUN_0030e630",
    "profile": "O3,p",
    "source": "src/region_0030/FUN_0030e630.c"
+  },
+  {
+   "address": "0x0030E690",
+   "name": "FUN_0030e690",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0030e690_FUN_0030e690.c"
+  },
+  {
+   "address": "0x0030E890",
+   "name": "FUN_0030e890",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0030e890_FUN_0030e890.c"
+  },
+  {
+   "address": "0x0030EDA0",
+   "name": "FUN_0030eda0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/unsorted/0030eda0_FUN_0030eda0.c"
   },
   {
    "address": "0x0030EFF0",

@@ -1,6 +1,6 @@
 #include "m2c_prelude.h"
+#include "character_animation_action_abi.h"
 
-M2C_UNK FUN_001dd680();
 M2C_UNK reset_character_animation_action_state();
 
 void FUN_001b91b0(void *arg0)
@@ -80,4 +80,3 @@ void FUN_001b91b0(void *arg0)
   *((s8 *) (new_var + 0x2004)) = 0;
   FUN_001dd680(arg0, 0);
 }
-

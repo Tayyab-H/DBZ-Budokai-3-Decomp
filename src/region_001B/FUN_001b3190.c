@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
+#include "character_animation_action_abi.h"
 
 M2C_UNK FUN_001abd30();
-M2C_UNK FUN_001dd680();
 M2C_UNK advance_character_frame_state_with_unit_scale();
 M2C_UNK record_character_animation_status_event();
 s32 select_character_render_action_callback();
@@ -77,9 +77,3 @@ void FUN_001b3190(u8 *arg0)
     FUN_001dd680(arg0, 0);
   }
 }
-
-
-
-
-
-

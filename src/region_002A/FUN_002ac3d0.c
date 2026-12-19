@@ -2,7 +2,7 @@
 extern u8 D_005ABA80[];
 extern void update_mapped_short_track_values(void *, s32, f32);
 
-s32 FUN_002ac3d0(u8 *arg0)
+s32 FUN_002ac3d0(u8 *arg0, void *context)
 {
   f32 value;
   u8 *owner = *((u8 **) arg0);
@@ -50,5 +50,3 @@ s32 FUN_002ac3d0(u8 *arg0)
   }
   return 3;
 }
-
-

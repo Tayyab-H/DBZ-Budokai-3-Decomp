@@ -1,4 +1,5 @@
 #include "m2c_prelude.h"
+#include "character_animation_action_abi.h"
 typedef struct Obj_001B5940_a0 Obj_001B5940_a0;
 
 /* 0x2014 bytes; used by 1 functions; e.g. arg:001B5940:arg0 */
@@ -34,12 +35,11 @@ typedef char dbz_size_check_Obj_001B5940_a0[1 - 2 * (sizeof(Obj_001B5940_a0) != 
 
 /* Warning: missing "jr $ra" in last block of FUN_001b5940 (.L001B5A98). */
 
-M2C_UNK FUN_001dd680();
 M2C_UNK reset_character_animation_action_state();
 M2C_UNK add_character_status_property_value();
 
-void FUN_001b5940(Obj_001B5940_a0 *arg0) {
-    s16 temp_v0;
+void FUN_001b5940(u8 *actor) {
+  Obj_001B5940_a0 *arg0 = (Obj_001B5940_a0 *)(void *)actor;
 
     arg0->unk_CAE = arg0->unk_CAC;
     arg0->unk_CAC = 0x23;
@@ -48,8 +48,7 @@ void FUN_001b5940(Obj_001B5940_a0 *arg0) {
     } else {
         arg0->unk_CB0 = 0;
     }
-    temp_v0 = arg0->unk_CAC;
-    switch (temp_v0) {
+    switch (arg0->unk_CAC) {
     case 0:
         arg0->unk_CB2 = 1;
         break;

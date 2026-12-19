@@ -1,14 +1,14 @@
 #include "m2c_prelude.h"
 
-M2C_UNK FUN_0020de40();
-M2C_UNK retire_tcb_record();
+void FUN_0020de40(s32 slot, s32 phase);
+typedef struct TaskRecord TaskRecord;
+void retire_tcb_record(TaskRecord *);
 extern void *D_0046FE4C;
 extern void *D_00470570;
 
 void FUN_0025d980(void *arg0)
 {
   s16 temp_a1;
-  unsigned int new_var;
   s32 var_v1;
   if (D_00470570 != ((void *) 0))
   {
@@ -28,9 +28,8 @@ void FUN_0025d980(void *arg0)
         *((s16 *) (((s8 *) D_0046FE4C) + 0x916)) = 1;
         return;
 
-      new_var = temp_a1;
       case 1:
-        retire_tcb_record(new_var);
+        retire_tcb_record((TaskRecord *)arg0);
         *((s16 *) (((s8 *) D_0046FE4C) + 0x916)) = 2;
         break;
 
@@ -38,4 +37,3 @@ void FUN_0025d980(void *arg0)
 
   }
 }
-

@@ -6,13 +6,13 @@ void *memset_001258f8(void *, s32, u32);
 s32 query_render_animation_mask(s32, f32);
 extern f32 D_004703BC;
 extern u8 *D_004707E0;
-extern void FUN_0026b560(void);
+extern void FUN_0026b560(u8 *);
 
 void FUN_0026cc30(u8 *arg0)
 {
   u8 *temp_s1;
   u8 *temp_s0;
-  void (*callback)(void);
+  void (*callback)(u8 *);
   u8 *state;
   s32 mask;
   u8 *temp_v0;
@@ -39,9 +39,6 @@ void FUN_0026cc30(u8 *arg0)
     *((s32 *) (temp_s1 + 8)) = *((s32 *) (D_004707E0 + 0x54));
     *((s32 *) (temp_s1 + 0xC)) = 3;
     if (FUN_0026b560 == 0) callback = 0; else callback = FUN_0026b560;
-    *((void (**)(void)) (arg0 + 0x1C)) = callback;
+    *((void (**)(u8 *)) (arg0 + 0x1C)) = callback;
   }
 }
-
-
-

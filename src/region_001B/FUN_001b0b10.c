@@ -1,5 +1,5 @@
 #include "m2c_prelude.h"
-M2C_UNK FUN_001dd680();
+#include "character_animation_action_abi.h"
 f32 query_collision_height(s32, f32, f32);
 M2C_UNK release_character_render_context_and_components();
 M2C_UNK reset_character_audio_resource_requests();
@@ -80,4 +80,3 @@ sqc2 vf0, 0(v)
   update_character_resource_component_bindings(*((u8 **) (p + 0x8938)), -1, *((u8 **) (p + 0x8934)));
   return 0;
 }
-
