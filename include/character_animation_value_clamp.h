@@ -1,0 +1,6 @@
+#ifndef DBZ3_CHARACTER_ANIMATION_VALUE_CLAMP_H
+#define DBZ3_CHARACTER_ANIMATION_VALUE_CLAMP_H
+
+void clamp_character_animation_value_category(void *character_state);
+
+#endif

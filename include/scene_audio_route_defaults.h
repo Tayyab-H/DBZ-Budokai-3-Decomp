@@ -1,0 +1,10 @@
+#ifndef DBZ3_SCENE_AUDIO_ROUTE_DEFAULTS_H
+#define DBZ3_SCENE_AUDIO_ROUTE_DEFAULTS_H
+
+#ifndef DBZ3_ADDR_SCENE_AUDIO_ROUTE_INITIAL_GAIN
+#define DBZ3_ADDR_SCENE_AUDIO_ROUTE_INITIAL_GAIN 0x004E0610u
+#endif
+
+void initialize_scene_audio_route_zero(void);
+
+#endif

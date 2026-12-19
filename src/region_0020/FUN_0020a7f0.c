@@ -1,0 +1,5 @@
+#include "m2c_prelude.h"
+extern void func_20A7F0(s32);
+extern void set_record_word_0x38_to_minus_one(s32);
+extern s32 D_005687C0[];
+void FUN_0020a7f0(s32 arg0) { if (arg0 == -1) { if (arg0 < 3) { do { arg0++; {s32 i4 = arg0; if (i4 == -1) { if (i4 < 3) { do { i4++; {s32 i3 = i4; if (i3 == -1) { if (i3 < 3) { do { i3++; {s32 i2 = i3; if (i2 == -1) { if (i2 < 3) { do { i2++; {s32 i1 = i2; if (i1 == -1) { if (i1 < 3) { do { i1++; func_20A7F0(i1); } while (i1 < 3); } } else { s32 *p0 = &D_005687C0[(u32)i1]; if (*p0) { set_record_word_0x38_to_minus_one(*p0); *p0 = 0; } }} } while (i2 < 3); } } else { s32 *p1 = &D_005687C0[(u32)i2]; if (*p1) { set_record_word_0x38_to_minus_one(*p1); *p1 = 0; } }} } while (i3 < 3); } } else { s32 *p2 = &D_005687C0[(u32)i3]; if (*p2) { set_record_word_0x38_to_minus_one(*p2); *p2 = 0; } }} } while (i4 < 3); } } else { s32 *p3 = &D_005687C0[(u32)i4]; if (*p3) { set_record_word_0x38_to_minus_one(*p3); *p3 = 0; } }} } while (arg0 < 3); } } else { s32 *p4 = &D_005687C0[(u32)arg0]; if (*p4) { set_record_word_0x38_to_minus_one(*p4); *p4 = 0; } } }

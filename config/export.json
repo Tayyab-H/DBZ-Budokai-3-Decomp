@@ -1,0 +1,10 @@
+{
+ "structures": 1935,
+ "functions": 3647,
+ "bytes": 788264,
+ "game_bytes": 1611800,
+ "files": 3498,
+ "workshop_commit": "47be2c54941b",
+ "assembly_functions_left_to_original": 4,
+ "stale_reference_warnings": 1
+}

@@ -1,0 +1,27273 @@
+/* Structures of the game's own code, recovered from how its functions use their pointers.
+ * Field names come from matched code where known, otherwise unk_<offset>; pad_<offset> are
+ * bytes no recovered access reaches. Each structure's size is checked by the compiler
+ * (dbz_size_check_*). Not used by the build: a map for reading and research. */
+#ifndef DBZ_TYPES_H
+#define DBZ_TYPES_H
+
+#include "common.h"
+
+typedef struct AdjacentDescriptorPattern AdjacentDescriptorPattern;
+typedef struct AdjacentMinusDescriptor AdjacentMinusDescriptor;
+typedef struct AlignedBlock AlignedBlock;
+typedef struct AlignedBlock10 AlignedBlock10;
+typedef struct AlignedBlock11 AlignedBlock11;
+typedef struct AlignedBlock12 AlignedBlock12;
+typedef struct AlignedBlock2 AlignedBlock2;
+typedef struct AlignedBlock3 AlignedBlock3;
+typedef struct AlignedBlock4 AlignedBlock4;
+typedef struct AlignedBlock5 AlignedBlock5;
+typedef struct AlignedBlock6 AlignedBlock6;
+typedef struct AlignedBlock7 AlignedBlock7;
+typedef struct AlignedBlock8 AlignedBlock8;
+typedef struct AlignedBlock9 AlignedBlock9;
+typedef struct AlignedBlock_ret AlignedBlock_ret;
+typedef struct AnimationEventSelector AnimationEventSelector;
+typedef struct AnimationEventSubscription AnimationEventSubscription;
+typedef struct AnimationEventSubscription_a0 AnimationEventSubscription_a0;
+typedef struct AppendCharacterAnimation AppendCharacterAnimation;
+typedef struct AppendRenderRecord AppendRenderRecord;
+typedef struct AppendResourceState AppendResourceState;
+typedef struct AppendVuRender AppendVuRender;
+typedef struct AreCharacterAuxiliary AreCharacterAuxiliary;
+typedef struct AsyncCleanupCallback AsyncCleanupCallback;
+typedef struct AsyncManagerCallback AsyncManagerCallback;
+typedef struct AsyncTcbFrame AsyncTcbFrame;
+typedef struct AsyncThroughManager AsyncThroughManager;
+typedef struct AtrEffect AtrEffect;
+typedef struct AtrEffect10 AtrEffect10;
+typedef struct AtrEffect11 AtrEffect11;
+typedef struct AtrEffect12 AtrEffect12;
+typedef struct AtrEffect2 AtrEffect2;
+typedef struct AtrEffect3 AtrEffect3;
+typedef struct AtrEffect4 AtrEffect4;
+typedef struct AtrEffect5 AtrEffect5;
+typedef struct AtrEffect6 AtrEffect6;
+typedef struct AtrEffect7 AtrEffect7;
+typedef struct AtrEffect8 AtrEffect8;
+typedef struct AtrEffect9 AtrEffect9;
+typedef struct AtrEffectRetirement AtrEffectRetirement;
+typedef struct AtrEffect_a0 AtrEffect_a0;
+typedef struct AtrEffect_a1 AtrEffect_a1;
+typedef struct AudioRoutes AudioRoutes;
+typedef struct AverageAnimationEvent AverageAnimationEvent;
+typedef struct BranchHandoff BranchHandoff;
+typedef struct CallbackRecordAddress CallbackRecordAddress;
+typedef struct Character Character;
+typedef struct Character2 Character2;
+typedef struct Character3 Character3;
+typedef struct Character4 Character4;
+typedef struct Character5 Character5;
+typedef struct Character6 Character6;
+typedef struct Character7 Character7;
+typedef struct CharacterActionState CharacterActionState;
+typedef struct CharacterActionState_a0 CharacterActionState_a0;
+typedef struct CharacterActionTransition CharacterActionTransition;
+typedef struct CharacterAnimation CharacterAnimation;
+typedef struct CharacterAnimationAction CharacterAnimationAction;
+typedef struct CharacterAnimationAction2 CharacterAnimationAction2;
+typedef struct CharacterAnimationAction3 CharacterAnimationAction3;
+typedef struct CharacterAnimationActionCommandContext CharacterAnimationActionCommandContext;
+typedef struct CharacterAnimationAction_a0 CharacterAnimationAction_a0;
+typedef struct CharacterAnimationAction_a1 CharacterAnimationAction_a1;
+typedef struct CharacterAnimationCallback CharacterAnimationCallback;
+typedef struct CharacterAnimationCallback_a0 CharacterAnimationCallback_a0;
+typedef struct CharacterAnimationCommand CharacterAnimationCommand;
+typedef struct CharacterAnimationCommand_a1 CharacterAnimationCommand_a1;
+typedef struct CharacterAnimationConstraint CharacterAnimationConstraint;
+typedef struct CharacterAnimationConstraint_a0 CharacterAnimationConstraint_a0;
+typedef struct CharacterAnimationController CharacterAnimationController;
+typedef struct CharacterAnimationDelta CharacterAnimationDelta;
+typedef struct CharacterAnimationDescriptor CharacterAnimationDescriptor;
+typedef struct CharacterAnimationDistance CharacterAnimationDistance;
+typedef struct CharacterAnimationEvent CharacterAnimationEvent;
+typedef struct CharacterAnimationEvent2 CharacterAnimationEvent2;
+typedef struct CharacterAnimationEvent3 CharacterAnimationEvent3;
+typedef struct CharacterAnimationEvent4 CharacterAnimationEvent4;
+typedef struct CharacterAnimationEvent5 CharacterAnimationEvent5;
+typedef struct CharacterAnimationEvent6 CharacterAnimationEvent6;
+typedef struct CharacterAnimationEvent7 CharacterAnimationEvent7;
+typedef struct CharacterAnimationEvent_a0 CharacterAnimationEvent_a0;
+typedef struct CharacterAnimationEvent_a1 CharacterAnimationEvent_a1;
+typedef struct CharacterAnimationEvent_ret CharacterAnimationEvent_ret;
+typedef struct CharacterAnimationEvents CharacterAnimationEvents;
+typedef struct CharacterAnimationFrame CharacterAnimationFrame;
+typedef struct CharacterAnimationMatrix CharacterAnimationMatrix;
+typedef struct CharacterAnimationParameter CharacterAnimationParameter;
+typedef struct CharacterAnimationParent CharacterAnimationParent;
+typedef struct CharacterAnimationPending CharacterAnimationPending;
+typedef struct CharacterAnimationPlay CharacterAnimationPlay;
+typedef struct CharacterAnimationPlayback CharacterAnimationPlayback;
+typedef struct CharacterAnimationPosition CharacterAnimationPosition;
+typedef struct CharacterAnimationRandom CharacterAnimationRandom;
+typedef struct CharacterAnimationRecord CharacterAnimationRecord;
+typedef struct CharacterAnimationRotation CharacterAnimationRotation;
+typedef struct CharacterAnimationScript CharacterAnimationScript;
+typedef struct CharacterAnimationSelection CharacterAnimationSelection;
+typedef struct CharacterAnimationSequence CharacterAnimationSequence;
+typedef struct CharacterAnimationState CharacterAnimationState;
+typedef struct CharacterAnimationState2 CharacterAnimationState2;
+typedef struct CharacterAnimationState3 CharacterAnimationState3;
+typedef struct CharacterAnimationState_a0 CharacterAnimationState_a0;
+typedef struct CharacterAnimationState_a1 CharacterAnimationState_a1;
+typedef struct CharacterAnimationStatus CharacterAnimationStatus;
+typedef struct CharacterAnimationTrack CharacterAnimationTrack;
+typedef struct CharacterAnimationTrack2 CharacterAnimationTrack2;
+typedef struct CharacterAnimationTrack_a0 CharacterAnimationTrack_a0;
+typedef struct CharacterAnimationTransform CharacterAnimationTransform;
+typedef struct CharacterAnimationTransform_a0 CharacterAnimationTransform_a0;
+typedef struct CharacterAnimationTransition CharacterAnimationTransition;
+typedef struct CharacterAnimationTransition_a0 CharacterAnimationTransition_a0;
+typedef struct CharacterAnimationVariant CharacterAnimationVariant;
+typedef struct CharacterAnimationVariant2 CharacterAnimationVariant2;
+typedef struct CharacterAnimationVariant_a0 CharacterAnimationVariant_a0;
+typedef struct CharacterAnimation_a0 CharacterAnimation_a0;
+typedef struct CharacterAudioResource CharacterAudioResource;
+typedef struct CharacterAudioResource2 CharacterAudioResource2;
+typedef struct CharacterAudioResource3 CharacterAudioResource3;
+typedef struct CharacterAudioResource_a0 CharacterAudioResource_a0;
+typedef struct CharacterAuxiliaryResource CharacterAuxiliaryResource;
+typedef struct CharacterAuxiliaryResource_a0 CharacterAuxiliaryResource_a0;
+typedef struct CharacterAuxiliaryResource_a2 CharacterAuxiliaryResource_a2;
+typedef struct CharacterAuxiliaryResources CharacterAuxiliaryResources;
+typedef struct CharacterClothComponent CharacterClothComponent;
+typedef struct CharacterClothComponent2 CharacterClothComponent2;
+typedef struct CharacterClothComponent3 CharacterClothComponent3;
+typedef struct CharacterClothComponent_a0 CharacterClothComponent_a0;
+typedef struct CharacterClothRenderData CharacterClothRenderData;
+typedef struct CharacterClothSolver CharacterClothSolver;
+typedef struct CharacterCollisionSpacing CharacterCollisionSpacing;
+typedef struct CharacterCompletionState CharacterCompletionState;
+typedef struct CharacterComponent CharacterComponent;
+typedef struct CharacterComponent2 CharacterComponent2;
+typedef struct CharacterComponent3 CharacterComponent3;
+typedef struct CharacterComponentContainer CharacterComponentContainer;
+typedef struct CharacterComponent_a0 CharacterComponent_a0;
+typedef struct CharacterContactQuery CharacterContactQuery;
+typedef struct CharacterFileResource CharacterFileResource;
+typedef struct CharacterFileResource2 CharacterFileResource2;
+typedef struct CharacterFileResource3 CharacterFileResource3;
+typedef struct CharacterFileResource_a0 CharacterFileResource_a0;
+typedef struct CharacterFileResource_a1 CharacterFileResource_a1;
+typedef struct CharacterFrameState CharacterFrameState;
+typedef struct CharacterHyperControl CharacterHyperControl;
+typedef struct CharacterInputMapping CharacterInputMapping;
+typedef struct CharacterLight CharacterLight;
+typedef struct CharacterLight2 CharacterLight2;
+typedef struct CharacterLight3 CharacterLight3;
+typedef struct CharacterLight4 CharacterLight4;
+typedef struct CharacterLight5 CharacterLight5;
+typedef struct CharacterLight6 CharacterLight6;
+typedef struct CharacterLight7 CharacterLight7;
+typedef struct CharacterLight8 CharacterLight8;
+typedef struct CharacterLightInitializer CharacterLightInitializer;
+typedef struct CharacterLightTransformOwner CharacterLightTransformOwner;
+typedef struct CharacterLight_a0 CharacterLight_a0;
+typedef struct CharacterLight_a1 CharacterLight_a1;
+typedef struct CharacterMetaControl CharacterMetaControl;
+typedef struct CharacterMetaControl2 CharacterMetaControl2;
+typedef struct CharacterMetaControl3 CharacterMetaControl3;
+typedef struct CharacterMetaControl4 CharacterMetaControl4;
+typedef struct CharacterMetaControl_a0 CharacterMetaControl_a0;
+typedef struct CharacterModelResource CharacterModelResource;
+typedef struct CharacterModelResource_a0 CharacterModelResource_a0;
+typedef struct CharacterModelResource_a3 CharacterModelResource_a3;
+typedef struct CharacterMotionAdjustment CharacterMotionAdjustment;
+typedef struct CharacterMotionAdjustment_a0 CharacterMotionAdjustment_a0;
+typedef struct CharacterMotionEvent CharacterMotionEvent;
+typedef struct CharacterMotionResponse CharacterMotionResponse;
+typedef struct CharacterPostExecution CharacterPostExecution;
+typedef struct CharacterQuaternionHierarchy CharacterQuaternionHierarchy;
+typedef struct CharacterRecord CharacterRecord;
+typedef struct CharacterRender CharacterRender;
+typedef struct CharacterRenderAction CharacterRenderAction;
+typedef struct CharacterRenderAnimation CharacterRenderAnimation;
+typedef struct CharacterRenderCallback CharacterRenderCallback;
+typedef struct CharacterRenderComponent CharacterRenderComponent;
+typedef struct CharacterRenderScalar CharacterRenderScalar;
+typedef struct CharacterRenderState CharacterRenderState;
+typedef struct CharacterRenderState_a0 CharacterRenderState_a0;
+typedef struct CharacterRenderVariant CharacterRenderVariant;
+typedef struct CharacterRenderVariant_a1 CharacterRenderVariant_a1;
+typedef struct CharacterResourceAction CharacterResourceAction;
+typedef struct CharacterResourceAction2 CharacterResourceAction2;
+typedef struct CharacterResourceAction3 CharacterResourceAction3;
+typedef struct CharacterResourceAction_a0 CharacterResourceAction_a0;
+typedef struct CharacterResourceBuffer CharacterResourceBuffer;
+typedef struct CharacterResourceCacheRecord CharacterResourceCacheRecord;
+typedef struct CharacterResourceComponent CharacterResourceComponent;
+typedef struct CharacterResourceContext CharacterResourceContext;
+typedef struct CharacterResourceContext_a0 CharacterResourceContext_a0;
+typedef struct CharacterRuntimeRecord CharacterRuntimeRecord;
+typedef struct CharacterRuntimeRecord2 CharacterRuntimeRecord2;
+typedef struct CharacterRuntimeRecord_a0 CharacterRuntimeRecord_a0;
+typedef struct CharacterScriptInput CharacterScriptInput;
+typedef struct CharacterScriptInput2 CharacterScriptInput2;
+typedef struct CharacterScriptInput3 CharacterScriptInput3;
+typedef struct CharacterScriptInput4 CharacterScriptInput4;
+typedef struct CharacterScriptInput5 CharacterScriptInput5;
+typedef struct CharacterScriptInput_a0 CharacterScriptInput_a0;
+typedef struct CharacterScriptInput_a1 CharacterScriptInput_a1;
+typedef struct CharacterScriptRuntimeContext CharacterScriptRuntimeContext;
+typedef struct CharacterSePlay CharacterSePlay;
+typedef struct CharacterShotAnimation CharacterShotAnimation;
+typedef struct CharacterShotControl CharacterShotControl;
+typedef struct CharacterShotControl2 CharacterShotControl2;
+typedef struct CharacterShotControl_a0 CharacterShotControl_a0;
+typedef struct CharacterState CharacterState;
+typedef struct CharacterStateAction CharacterStateAction;
+typedef struct CharacterStateAction_a1 CharacterStateAction_a1;
+typedef struct CharacterStateRecord CharacterStateRecord;
+typedef struct CharacterStateRecord_a1 CharacterStateRecord_a1;
+typedef struct CharacterStateRule CharacterStateRule;
+typedef struct CharacterStatusProperty CharacterStatusProperty;
+typedef struct CharacterStatusProperty2 CharacterStatusProperty2;
+typedef struct CharacterStatusProperty_a0 CharacterStatusProperty_a0;
+typedef struct CharacterTimedState CharacterTimedState;
+typedef struct CharacterTimedState2 CharacterTimedState2;
+typedef struct CharacterTimedState_a0 CharacterTimedState_a0;
+typedef struct CharacterTransformHierarchy CharacterTransformHierarchy;
+typedef struct CharacterTransformHierarchy_a1 CharacterTransformHierarchy_a1;
+typedef struct CharacterTransformMatrix CharacterTransformMatrix;
+typedef struct CharacterTransitionAction CharacterTransitionAction;
+typedef struct Character_a0 Character_a0;
+typedef struct Character_a1 Character_a1;
+typedef struct ClaimPoolBlock ClaimPoolBlock;
+typedef struct CleanupScriptGlobal CleanupScriptGlobal;
+typedef struct CollectRenderNode CollectRenderNode;
+typedef struct CollectRenderRecords CollectRenderRecords;
+typedef struct Collision Collision;
+typedef struct CollisionEvent CollisionEvent;
+typedef struct CollisionIntersectSurface CollisionIntersectSurface;
+typedef struct CollisionSceneRecord CollisionSceneRecord;
+typedef struct CollisionSegmentSurface CollisionSegmentSurface;
+typedef struct CollisionSegmentSurface_a3 CollisionSegmentSurface_a3;
+typedef struct CollisionSphereBound CollisionSphereBound;
+typedef struct CompleteCharacterAnimation CompleteCharacterAnimation;
+typedef struct CompleteCharacterResource CompleteCharacterResource;
+typedef struct CompleteScriptVm CompleteScriptVm;
+typedef struct ComposeRenderRecord ComposeRenderRecord;
+typedef struct ConfigureAtrTrack ConfigureAtrTrack;
+typedef struct ConfigureAtrTrack_a0 ConfigureAtrTrack_a0;
+typedef struct ConfigureCharacterFade ConfigureCharacterFade;
+typedef struct ConfigureScreenVibration ConfigureScreenVibration;
+typedef struct ConfigureShotResource ConfigureShotResource;
+typedef struct ConsumePendingCharacter ConsumePendingCharacter;
+typedef struct ContextResourceRecord ContextResourceRecord;
+typedef struct ContinueGameAfter ContinueGameAfter;
+typedef struct ContinueGameAfter2 ContinueGameAfter2;
+typedef struct ContinueGameAfter3 ContinueGameAfter3;
+typedef struct ContinueGameAfter_a0 ContinueGameAfter_a0;
+typedef struct DepthRenderRecord DepthRenderRecord;
+typedef struct Descriptor Descriptor;
+typedef struct DescriptorRecordPhase DescriptorRecordPhase;
+typedef struct DescriptorRuntimeInstance DescriptorRuntimeInstance;
+typedef struct DetectCharacterScript DetectCharacterScript;
+typedef struct DisplayViewportTransform DisplayViewportTransform;
+typedef struct DrawBackgroundCrossfade DrawBackgroundCrossfade;
+typedef struct DrawCharacterCloth DrawCharacterCloth;
+typedef struct DrawCharacterComponent DrawCharacterComponent;
+typedef struct DrawCharacterComponent_a0 DrawCharacterComponent_a0;
+typedef struct DrawCharacterModel DrawCharacterModel;
+typedef struct DrawCharacterModel_a0 DrawCharacterModel_a0;
+typedef struct EaseCharacterAnimation EaseCharacterAnimation;
+typedef struct EffectTimelineTrack EffectTimelineTrack;
+typedef struct EmitSceneRuntime EmitSceneRuntime;
+typedef struct EmitSceneRuntime_a3 EmitSceneRuntime_a3;
+typedef struct EmitTransformedRender EmitTransformedRender;
+typedef struct EnqueueCharacterAnimation EnqueueCharacterAnimation;
+typedef struct EnqueueRenderGraph EnqueueRenderGraph;
+typedef struct EnqueueRenderSource EnqueueRenderSource;
+typedef struct EvaluateCharacterAnimation EvaluateCharacterAnimation;
+typedef struct EvaluateCharacterAnimation_a0 EvaluateCharacterAnimation_a0;
+typedef struct EvaluateCharacterResource EvaluateCharacterResource;
+typedef struct EvaluateCharacterScript EvaluateCharacterScript;
+typedef struct EvaluateCharacterScript_a0 EvaluateCharacterScript_a0;
+typedef struct EvaluateCharacterScript_a1 EvaluateCharacterScript_a1;
+typedef struct EvaluateHyperControl EvaluateHyperControl;
+typedef struct EvaluateResourceAction EvaluateResourceAction;
+typedef struct FadeDecrementTick FadeDecrementTick;
+typedef struct FadeIncrementTick FadeIncrementTick;
+typedef struct File File;
+typedef struct FileWorkSlot FileWorkSlot;
+typedef struct File_50 File_50;
+typedef struct Follow Follow;
+typedef struct Follow10 Follow10;
+typedef struct Follow11 Follow11;
+typedef struct Follow12 Follow12;
+typedef struct Follow13 Follow13;
+typedef struct Follow2 Follow2;
+typedef struct Follow3 Follow3;
+typedef struct Follow4 Follow4;
+typedef struct Follow5 Follow5;
+typedef struct Follow6 Follow6;
+typedef struct Follow7 Follow7;
+typedef struct Follow8 Follow8;
+typedef struct Follow9 Follow9;
+typedef struct Follow_a0 Follow_a0;
+typedef struct Followup Followup;
+typedef struct Followup10 Followup10;
+typedef struct Followup11 Followup11;
+typedef struct Followup12 Followup12;
+typedef struct Followup13 Followup13;
+typedef struct Followup14 Followup14;
+typedef struct Followup15 Followup15;
+typedef struct Followup16 Followup16;
+typedef struct Followup17 Followup17;
+typedef struct Followup18 Followup18;
+typedef struct Followup19 Followup19;
+typedef struct Followup2 Followup2;
+typedef struct Followup20 Followup20;
+typedef struct Followup3 Followup3;
+typedef struct Followup4 Followup4;
+typedef struct Followup5 Followup5;
+typedef struct Followup6 Followup6;
+typedef struct Followup7 Followup7;
+typedef struct Followup8 Followup8;
+typedef struct Followup9 Followup9;
+typedef struct Followup_a0 Followup_a0;
+typedef struct ForwardCharacterRecord ForwardCharacterRecord;
+typedef struct ForwardCharacterRecord2 ForwardCharacterRecord2;
+typedef struct ForwardCharacterRecord3 ForwardCharacterRecord3;
+typedef struct ForwardCharacterRecord4 ForwardCharacterRecord4;
+typedef struct ForwardCharacterRecord_a0 ForwardCharacterRecord_a0;
+typedef struct GameAfter GameAfter;
+typedef struct GameAfterEa GameAfterEa;
+typedef struct GameFollowupCallback GameFollowupCallback;
+typedef struct GameRuntimeHandoff GameRuntimeHandoff;
+typedef struct GameTransitionCallback GameTransitionCallback;
+typedef struct GameTransitionCallback2 GameTransitionCallback2;
+typedef struct GameTransitionCallback3 GameTransitionCallback3;
+typedef struct GameTransitionCallback_a0 GameTransitionCallback_a0;
+typedef struct GateCharacterAnimation GateCharacterAnimation;
+typedef struct GroupHandoff GroupHandoff;
+typedef struct GroupHandoff_a0 GroupHandoff_a0;
+typedef struct GsOutputConfiguration GsOutputConfiguration;
+typedef struct GsScissorRect GsScissorRect;
+typedef struct Handoff Handoff;
+typedef struct Handoff10 Handoff10;
+typedef struct Handoff11 Handoff11;
+typedef struct Handoff12 Handoff12;
+typedef struct Handoff13 Handoff13;
+typedef struct Handoff14 Handoff14;
+typedef struct Handoff2 Handoff2;
+typedef struct Handoff3 Handoff3;
+typedef struct Handoff4 Handoff4;
+typedef struct Handoff5 Handoff5;
+typedef struct Handoff6 Handoff6;
+typedef struct Handoff7 Handoff7;
+typedef struct Handoff8 Handoff8;
+typedef struct Handoff9 Handoff9;
+typedef struct Handoff_a0 Handoff_a0;
+typedef struct Hyper Hyper;
+typedef struct HyperControlOverlay HyperControlOverlay;
+typedef struct HyperControlOverlay_a0 HyperControlOverlay_a0;
+typedef struct HyperControlScene HyperControlScene;
+typedef struct HyperControlSelection HyperControlSelection;
+typedef struct HyperControlSetup HyperControlSetup;
+typedef struct HyperControlTask HyperControlTask;
+typedef struct HyperControlTransition HyperControlTransition;
+typedef struct HyperControlTransition2 HyperControlTransition2;
+typedef struct HyperControlTransition_a0 HyperControlTransition_a0;
+typedef struct HyperSceneControl HyperSceneControl;
+typedef struct InitialAnimationEvent InitialAnimationEvent;
+typedef struct InitialAnimationEvent_a1 InitialAnimationEvent_a1;
+typedef struct InstallCharacterTransform InstallCharacterTransform;
+typedef struct InterpolateRenderTrack InterpolateRenderTrack;
+typedef struct InterpolateRenderTrack_a2 InterpolateRenderTrack_a2;
+typedef struct IntersectSegmentSurface IntersectSegmentSurface;
+typedef struct InvertAffineMatrix InvertAffineMatrix;
+typedef struct JumpScriptRelative JumpScriptRelative;
+typedef struct LinkPlanetRecord LinkPlanetRecord;
+typedef struct LinkPlanetRecord_a1 LinkPlanetRecord_a1;
+typedef struct MaskedMotionMatrix MaskedMotionMatrix;
+typedef struct MinimumAnimationEvent MinimumAnimationEvent;
+typedef struct MotionAlternatePrimary MotionAlternatePrimary;
+typedef struct MotionAxisAngle MotionAxisAngle;
+typedef struct MotionAxisAngle2 MotionAxisAngle2;
+typedef struct MotionChainPoint MotionChainPoint;
+typedef struct MotionFactory MotionFactory;
+typedef struct MotionMatricesName MotionMatricesName;
+typedef struct MotionMatricesName_a0 MotionMatricesName_a0;
+typedef struct MotionMatrixQuaternion MotionMatrixQuaternion;
+typedef struct MotionObjectBlend MotionObjectBlend;
+typedef struct MotionParameter MotionParameter;
+typedef struct MotionParameterRecords MotionParameterRecords;
+typedef struct MotionParameterRecords_a1 MotionParameterRecords_a1;
+typedef struct MotionPrimaryAlternate MotionPrimaryAlternate;
+typedef struct MotionQuaternion MotionQuaternion;
+typedef struct MotionResourceState MotionResourceState;
+typedef struct MotionShortTrack MotionShortTrack;
+typedef struct MotionTrackSample MotionTrackSample;
+typedef struct MotionTrackSample_a0 MotionTrackSample_a0;
+typedef struct MotionTrackSegment MotionTrackSegment;
+typedef struct MtapRecordPreserving MtapRecordPreserving;
+typedef struct NaturalCubicSpline NaturalCubicSpline;
+typedef struct NegativeCharacterDelta NegativeCharacterDelta;
+typedef struct NestedDescriptorRuntime NestedDescriptorRuntime;
+typedef struct NestedDescriptorRuntime_a1 NestedDescriptorRuntime_a1;
+typedef struct NestedResourceDescriptor NestedResourceDescriptor;
+typedef struct NonpositiveDescriptorPattern NonpositiveDescriptorPattern;
+typedef struct NonpositiveMinusDescriptor NonpositiveMinusDescriptor;
+typedef struct Obj Obj;
+typedef struct Obj_0012CBA0_a0 Obj_0012CBA0_a0;
+typedef struct Obj_0012E100_a0 Obj_0012E100_a0;
+typedef struct Obj_0012FBF0_a2 Obj_0012FBF0_a2;
+typedef struct Obj_0012FFC0_a2 Obj_0012FFC0_a2;
+typedef struct Obj_001303E0_a1 Obj_001303E0_a1;
+typedef struct Obj_00133FF0_a2 Obj_00133FF0_a2;
+typedef struct Obj_00134690_a2 Obj_00134690_a2;
+typedef struct Obj_001351F0_a2 Obj_001351F0_a2;
+typedef struct Obj_001351F0_a3 Obj_001351F0_a3;
+typedef struct Obj_00135FD0_a1 Obj_00135FD0_a1;
+typedef struct Obj_00135FD0_a3 Obj_00135FD0_a3;
+typedef struct Obj_00136130_a1 Obj_00136130_a1;
+typedef struct Obj_00136230_a1 Obj_00136230_a1;
+typedef struct Obj_001363D0_a2 Obj_001363D0_a2;
+typedef struct Obj_001374A0_a1 Obj_001374A0_a1;
+typedef struct Obj_0013B2B0_a0 Obj_0013B2B0_a0;
+typedef struct Obj_00140010_a2 Obj_00140010_a2;
+typedef struct Obj_00140420_a3 Obj_00140420_a3;
+typedef struct Obj_00143870_a0 Obj_00143870_a0;
+typedef struct Obj_001439C0_a0 Obj_001439C0_a0;
+typedef struct Obj_00143C10_a0 Obj_00143C10_a0;
+typedef struct Obj_001441F0_a0 Obj_001441F0_a0;
+typedef struct Obj_00144430_a0 Obj_00144430_a0;
+typedef struct Obj_001444E0_a0 Obj_001444E0_a0;
+typedef struct Obj_001A4920_a0 Obj_001A4920_a0;
+typedef struct Obj_001A5130_a0 Obj_001A5130_a0;
+typedef struct Obj_001A5130_ret Obj_001A5130_ret;
+typedef struct Obj_001A5620_a0 Obj_001A5620_a0;
+typedef struct Obj_001A5630_a0 Obj_001A5630_a0;
+typedef struct Obj_001A81F0_a0 Obj_001A81F0_a0;
+typedef struct Obj_001A84B0_a0 Obj_001A84B0_a0;
+typedef struct Obj_001A8930_a0 Obj_001A8930_a0;
+typedef struct Obj_001A8BD0_a0 Obj_001A8BD0_a0;
+typedef struct Obj_001A8D90_a0 Obj_001A8D90_a0;
+typedef struct Obj_001A8D90_a1 Obj_001A8D90_a1;
+typedef struct Obj_001A8E60_a0 Obj_001A8E60_a0;
+typedef struct Obj_001A99C0_a0 Obj_001A99C0_a0;
+typedef struct Obj_001AA5C0_a0 Obj_001AA5C0_a0;
+typedef struct Obj_001AAA60_a0 Obj_001AAA60_a0;
+typedef struct Obj_001ABCC0_a0 Obj_001ABCC0_a0;
+typedef struct Obj_001ABCE0_a0 Obj_001ABCE0_a0;
+typedef struct Obj_001ABD30_a0 Obj_001ABD30_a0;
+typedef struct Obj_001ABD80_a0 Obj_001ABD80_a0;
+typedef struct Obj_001ABF10_a0 Obj_001ABF10_a0;
+typedef struct Obj_001AC490_a0 Obj_001AC490_a0;
+typedef struct Obj_001AF7A0_a0 Obj_001AF7A0_a0;
+typedef struct Obj_001AF840_a0 Obj_001AF840_a0;
+typedef struct Obj_001AFAB0_a0 Obj_001AFAB0_a0;
+typedef struct Obj_001B0160_a0 Obj_001B0160_a0;
+typedef struct Obj_001B0380_a0 Obj_001B0380_a0;
+typedef struct Obj_001B03E0_a0 Obj_001B03E0_a0;
+typedef struct Obj_001B04D0_a0 Obj_001B04D0_a0;
+typedef struct Obj_001B18B0_a0 Obj_001B18B0_a0;
+typedef struct Obj_001B1900_a0 Obj_001B1900_a0;
+typedef struct Obj_001B1A10_a0 Obj_001B1A10_a0;
+typedef struct Obj_001B1C00_a0 Obj_001B1C00_a0;
+typedef struct Obj_001B21B0_a0 Obj_001B21B0_a0;
+typedef struct Obj_001B22F0_a0 Obj_001B22F0_a0;
+typedef struct Obj_001B2600_a0 Obj_001B2600_a0;
+typedef struct Obj_001B2820_a0 Obj_001B2820_a0;
+typedef struct Obj_001B2CD0_a0 Obj_001B2CD0_a0;
+typedef struct Obj_001B2EF0_a0 Obj_001B2EF0_a0;
+typedef struct Obj_001B3100_a0 Obj_001B3100_a0;
+typedef struct Obj_001B3190_a0 Obj_001B3190_a0;
+typedef struct Obj_001B3320_a0 Obj_001B3320_a0;
+typedef struct Obj_001B3660_a0 Obj_001B3660_a0;
+typedef struct Obj_001B3720_a0 Obj_001B3720_a0;
+typedef struct Obj_001B39B0_a0 Obj_001B39B0_a0;
+typedef struct Obj_001B3A20_a0 Obj_001B3A20_a0;
+typedef struct Obj_001B3C40_a0 Obj_001B3C40_a0;
+typedef struct Obj_001B3CB0_a0 Obj_001B3CB0_a0;
+typedef struct Obj_001B3EA0_a0 Obj_001B3EA0_a0;
+typedef struct Obj_001B3FE0_a0 Obj_001B3FE0_a0;
+typedef struct Obj_001B42D0_a0 Obj_001B42D0_a0;
+typedef struct Obj_001B4C60_a0 Obj_001B4C60_a0;
+typedef struct Obj_001B4DC0_a0 Obj_001B4DC0_a0;
+typedef struct Obj_001B51D0_a0 Obj_001B51D0_a0;
+typedef struct Obj_001B5320_a0 Obj_001B5320_a0;
+typedef struct Obj_001B54E0_a0 Obj_001B54E0_a0;
+typedef struct Obj_001B5630_a0 Obj_001B5630_a0;
+typedef struct Obj_001B57F0_a0 Obj_001B57F0_a0;
+typedef struct Obj_001B5940_a0 Obj_001B5940_a0;
+typedef struct Obj_001B5B30_a0 Obj_001B5B30_a0;
+typedef struct Obj_001B5BC0_a0 Obj_001B5BC0_a0;
+typedef struct Obj_001B5DB0_a0 Obj_001B5DB0_a0;
+typedef struct Obj_001B5E70_a0 Obj_001B5E70_a0;
+typedef struct Obj_001B60E0_a0 Obj_001B60E0_a0;
+typedef struct Obj_001B6130_a0 Obj_001B6130_a0;
+typedef struct Obj_001B62D0_a0 Obj_001B62D0_a0;
+typedef struct Obj_001B64C0_a0 Obj_001B64C0_a0;
+typedef struct Obj_001B6660_a0 Obj_001B6660_a0;
+typedef struct Obj_001B6830_a0 Obj_001B6830_a0;
+typedef struct Obj_001B6C50_a0 Obj_001B6C50_a0;
+typedef struct Obj_001B6F10_a0 Obj_001B6F10_a0;
+typedef struct Obj_001B7360_a0 Obj_001B7360_a0;
+typedef struct Obj_001B75A0_a0 Obj_001B75A0_a0;
+typedef struct Obj_001B7A30_a0 Obj_001B7A30_a0;
+typedef struct Obj_001B80D0_a0 Obj_001B80D0_a0;
+typedef struct Obj_001B82F0_a0 Obj_001B82F0_a0;
+typedef struct Obj_001B8380_a0 Obj_001B8380_a0;
+typedef struct Obj_001B8500_a0 Obj_001B8500_a0;
+typedef struct Obj_001B8600_a0 Obj_001B8600_a0;
+typedef struct Obj_001B8780_a0 Obj_001B8780_a0;
+typedef struct Obj_001B87F0_a0 Obj_001B87F0_a0;
+typedef struct Obj_001B8E50_a0 Obj_001B8E50_a0;
+typedef struct Obj_001B9040_a0 Obj_001B9040_a0;
+typedef struct Obj_001B9070_a0 Obj_001B9070_a0;
+typedef struct Obj_001B91B0_a0 Obj_001B91B0_a0;
+typedef struct Obj_001B9330_a0 Obj_001B9330_a0;
+typedef struct Obj_001B93A0_a0 Obj_001B93A0_a0;
+typedef struct Obj_001B9800_a0 Obj_001B9800_a0;
+typedef struct Obj_001B9A80_a0 Obj_001B9A80_a0;
+typedef struct Obj_001B9B00_a0 Obj_001B9B00_a0;
+typedef struct Obj_001B9CA0_a0 Obj_001B9CA0_a0;
+typedef struct Obj_001B9E70_a0 Obj_001B9E70_a0;
+typedef struct Obj_001BA070_a0 Obj_001BA070_a0;
+typedef struct Obj_001BA570_a0 Obj_001BA570_a0;
+typedef struct Obj_001BA7B0_a0 Obj_001BA7B0_a0;
+typedef struct Obj_001BA7F0_a0 Obj_001BA7F0_a0;
+typedef struct Obj_001BAB10_a0 Obj_001BAB10_a0;
+typedef struct Obj_001BACE0_a0 Obj_001BACE0_a0;
+typedef struct Obj_001BAE10_a0 Obj_001BAE10_a0;
+typedef struct Obj_001BAFF0_a0 Obj_001BAFF0_a0;
+typedef struct Obj_001BB2C0_a0 Obj_001BB2C0_a0;
+typedef struct Obj_001BB310_a0 Obj_001BB310_a0;
+typedef struct Obj_001BBF50_a0 Obj_001BBF50_a0;
+typedef struct Obj_001BBFD0_a0 Obj_001BBFD0_a0;
+typedef struct Obj_001BC110_a0 Obj_001BC110_a0;
+typedef struct Obj_001BC220_a0 Obj_001BC220_a0;
+typedef struct Obj_001BC270_a0 Obj_001BC270_a0;
+typedef struct Obj_001BC3F0_a0 Obj_001BC3F0_a0;
+typedef struct Obj_001BC4D0_a0 Obj_001BC4D0_a0;
+typedef struct Obj_001BC7C0_a0 Obj_001BC7C0_a0;
+typedef struct Obj_001BCC30_a0 Obj_001BCC30_a0;
+typedef struct Obj_001BCCD0_a0 Obj_001BCCD0_a0;
+typedef struct Obj_001BCE50_a0 Obj_001BCE50_a0;
+typedef struct Obj_001BCF30_a0 Obj_001BCF30_a0;
+typedef struct Obj_001BD020_a0 Obj_001BD020_a0;
+typedef struct Obj_001BD300_a0 Obj_001BD300_a0;
+typedef struct Obj_001BD490_a0 Obj_001BD490_a0;
+typedef struct Obj_001BD6D0_a0 Obj_001BD6D0_a0;
+typedef struct Obj_001BD900_a0 Obj_001BD900_a0;
+typedef struct Obj_001BDAA0_a0 Obj_001BDAA0_a0;
+typedef struct Obj_001BDE30_a0 Obj_001BDE30_a0;
+typedef struct Obj_001BDF20_a0 Obj_001BDF20_a0;
+typedef struct Obj_001BDF80_a0 Obj_001BDF80_a0;
+typedef struct Obj_001BE280_a0 Obj_001BE280_a0;
+typedef struct Obj_001BE360_a0 Obj_001BE360_a0;
+typedef struct Obj_001BE3B0_a0 Obj_001BE3B0_a0;
+typedef struct Obj_001BE4F0_a0 Obj_001BE4F0_a0;
+typedef struct Obj_001BE670_a0 Obj_001BE670_a0;
+typedef struct Obj_001BE6C0_a0 Obj_001BE6C0_a0;
+typedef struct Obj_001BE8D0_a0 Obj_001BE8D0_a0;
+typedef struct Obj_001BEA60_a0 Obj_001BEA60_a0;
+typedef struct Obj_001BEB50_a0 Obj_001BEB50_a0;
+typedef struct Obj_001BEC70_a0 Obj_001BEC70_a0;
+typedef struct Obj_001BED60_a0 Obj_001BED60_a0;
+typedef struct Obj_001BEE60_a0 Obj_001BEE60_a0;
+typedef struct Obj_001BF090_a0 Obj_001BF090_a0;
+typedef struct Obj_001BF170_a0 Obj_001BF170_a0;
+typedef struct Obj_001BF230_a0 Obj_001BF230_a0;
+typedef struct Obj_001BF350_a0 Obj_001BF350_a0;
+typedef struct Obj_001BF400_a0 Obj_001BF400_a0;
+typedef struct Obj_001BF450_a0 Obj_001BF450_a0;
+typedef struct Obj_001BF570_a0 Obj_001BF570_a0;
+typedef struct Obj_001C37F0_a0 Obj_001C37F0_a0;
+typedef struct Obj_001C3AF0_a0 Obj_001C3AF0_a0;
+typedef struct Obj_001C95F0_a0 Obj_001C95F0_a0;
+typedef struct Obj_001CAC10_a0 Obj_001CAC10_a0;
+typedef struct Obj_001CB0A0_a1 Obj_001CB0A0_a1;
+typedef struct Obj_001CB300_a1 Obj_001CB300_a1;
+typedef struct Obj_001CB380_a1 Obj_001CB380_a1;
+typedef struct Obj_001CB4A0_a0 Obj_001CB4A0_a0;
+typedef struct Obj_001CB7E0_a1 Obj_001CB7E0_a1;
+typedef struct Obj_001CBA50_a1 Obj_001CBA50_a1;
+typedef struct Obj_001CC130_a1 Obj_001CC130_a1;
+typedef struct Obj_001CCDD0_a1 Obj_001CCDD0_a1;
+typedef struct Obj_001CCF60_a1 Obj_001CCF60_a1;
+typedef struct Obj_001CD270_a1 Obj_001CD270_a1;
+typedef struct Obj_001CD530_a1 Obj_001CD530_a1;
+typedef struct Obj_001CE960_a1 Obj_001CE960_a1;
+typedef struct Obj_001CF100_a1 Obj_001CF100_a1;
+typedef struct Obj_001CF2C0_a1 Obj_001CF2C0_a1;
+typedef struct Obj_001D39D0_a0 Obj_001D39D0_a0;
+typedef struct Obj_001D5B30_a0 Obj_001D5B30_a0;
+typedef struct Obj_001D6B90_a0 Obj_001D6B90_a0;
+typedef struct Obj_001D7290_a0 Obj_001D7290_a0;
+typedef struct Obj_001D79F0_a0 Obj_001D79F0_a0;
+typedef struct Obj_001D7A70_a0 Obj_001D7A70_a0;
+typedef struct Obj_001D7CC0_a0 Obj_001D7CC0_a0;
+typedef struct Obj_001D8CD0_a0 Obj_001D8CD0_a0;
+typedef struct Obj_001DB320_a0 Obj_001DB320_a0;
+typedef struct Obj_001DCB70_a0 Obj_001DCB70_a0;
+typedef struct Obj_001DCC90_a0 Obj_001DCC90_a0;
+typedef struct Obj_001DD680_a0 Obj_001DD680_a0;
+typedef struct Obj_001E2290_a0 Obj_001E2290_a0;
+typedef struct Obj_001E9190_a0 Obj_001E9190_a0;
+typedef struct Obj_001E9290_a0 Obj_001E9290_a0;
+typedef struct Obj_001E9400_a0 Obj_001E9400_a0;
+typedef struct Obj_001EA240_a0 Obj_001EA240_a0;
+typedef struct Obj_001EA3C0_a0 Obj_001EA3C0_a0;
+typedef struct Obj_001ED020_a0 Obj_001ED020_a0;
+typedef struct Obj_001ED0C0_a0 Obj_001ED0C0_a0;
+typedef struct Obj_001ED380_a0 Obj_001ED380_a0;
+typedef struct Obj_001ED540_a0 Obj_001ED540_a0;
+typedef struct Obj_001EF880_a1 Obj_001EF880_a1;
+typedef struct Obj_001F0A50_a0 Obj_001F0A50_a0;
+typedef struct Obj_001F0E20_a0 Obj_001F0E20_a0;
+typedef struct Obj_001F1190_a0 Obj_001F1190_a0;
+typedef struct Obj_001F1380_a0 Obj_001F1380_a0;
+typedef struct Obj_001F1490_a0 Obj_001F1490_a0;
+typedef struct Obj_001F1600_a0 Obj_001F1600_a0;
+typedef struct Obj_001F16B0_a0 Obj_001F16B0_a0;
+typedef struct Obj_001F1770_a0 Obj_001F1770_a0;
+typedef struct Obj_001F1890_a0 Obj_001F1890_a0;
+typedef struct Obj_001F1A00_a0 Obj_001F1A00_a0;
+typedef struct Obj_001F1AB0_a0 Obj_001F1AB0_a0;
+typedef struct Obj_001F1C30_a0 Obj_001F1C30_a0;
+typedef struct Obj_001F1CE0_a0 Obj_001F1CE0_a0;
+typedef struct Obj_001F1EA0_a0 Obj_001F1EA0_a0;
+typedef struct Obj_001F1F50_a0 Obj_001F1F50_a0;
+typedef struct Obj_001F20A0_a0 Obj_001F20A0_a0;
+typedef struct Obj_001F2150_a0 Obj_001F2150_a0;
+typedef struct Obj_001F22A0_a0 Obj_001F22A0_a0;
+typedef struct Obj_001F2350_a0 Obj_001F2350_a0;
+typedef struct Obj_001F24B0_a0 Obj_001F24B0_a0;
+typedef struct Obj_001F2570_a0 Obj_001F2570_a0;
+typedef struct Obj_001F2760_a0 Obj_001F2760_a0;
+typedef struct Obj_001F2A90_a0 Obj_001F2A90_a0;
+typedef struct Obj_001F2CB0_a0 Obj_001F2CB0_a0;
+typedef struct Obj_001F2FD0_a0 Obj_001F2FD0_a0;
+typedef struct Obj_001F3180_a0 Obj_001F3180_a0;
+typedef struct Obj_001F32F0_a0 Obj_001F32F0_a0;
+typedef struct Obj_001F34E0_a0 Obj_001F34E0_a0;
+typedef struct Obj_001F3740_a0 Obj_001F3740_a0;
+typedef struct Obj_001F38F0_a0 Obj_001F38F0_a0;
+typedef struct Obj_001F3A60_a0 Obj_001F3A60_a0;
+typedef struct Obj_001F3C10_a0 Obj_001F3C10_a0;
+typedef struct Obj_001F3D80_a0 Obj_001F3D80_a0;
+typedef struct Obj_001F3DF0_a0 Obj_001F3DF0_a0;
+typedef struct Obj_001F5210_a2 Obj_001F5210_a2;
+typedef struct Obj_001F5A70_a0 Obj_001F5A70_a0;
+typedef struct Obj_001F5AB0_a0 Obj_001F5AB0_a0;
+typedef struct Obj_001F5CB0_a0 Obj_001F5CB0_a0;
+typedef struct Obj_001FF4F0_a2 Obj_001FF4F0_a2;
+typedef struct Obj_002009B0_a0 Obj_002009B0_a0;
+typedef struct Obj_00201300_a0 Obj_00201300_a0;
+typedef struct Obj_002016F0_a0 Obj_002016F0_a0;
+typedef struct Obj_00202890_a1 Obj_00202890_a1;
+typedef struct Obj_00202FA0_a0 Obj_00202FA0_a0;
+typedef struct Obj_002038F0_a0 Obj_002038F0_a0;
+typedef struct Obj_002048B0_a0 Obj_002048B0_a0;
+typedef struct Obj_00205550_a0 Obj_00205550_a0;
+typedef struct Obj_00206C90_a0 Obj_00206C90_a0;
+typedef struct Obj_002072D0_a0 Obj_002072D0_a0;
+typedef struct Obj_002078A0_a0 Obj_002078A0_a0;
+typedef struct Obj_00207D90_a0 Obj_00207D90_a0;
+typedef struct Obj_00208320_a0 Obj_00208320_a0;
+typedef struct Obj_00209390_a0 Obj_00209390_a0;
+typedef struct Obj_00209B50_a0 Obj_00209B50_a0;
+typedef struct Obj_00209FC0_a0 Obj_00209FC0_a0;
+typedef struct Obj_0020AA20_a1 Obj_0020AA20_a1;
+typedef struct Obj_0020ABE0_a0 Obj_0020ABE0_a0;
+typedef struct Obj_0020B1C0_a1 Obj_0020B1C0_a1;
+typedef struct Obj_0020B1C0_a2 Obj_0020B1C0_a2;
+typedef struct Obj_0020B360_a0 Obj_0020B360_a0;
+typedef struct Obj_0020B600_a0 Obj_0020B600_a0;
+typedef struct Obj_0020BA60_a0 Obj_0020BA60_a0;
+typedef struct Obj_0020BBD0_a0 Obj_0020BBD0_a0;
+typedef struct Obj_0020DDD0_a1 Obj_0020DDD0_a1;
+typedef struct Obj_0020E730_a1 Obj_0020E730_a1;
+typedef struct Obj_0020F4D0_a0 Obj_0020F4D0_a0;
+typedef struct Obj_0020F5A0_a0 Obj_0020F5A0_a0;
+typedef struct Obj_00210240_a0 Obj_00210240_a0;
+typedef struct Obj_00210C20_a0 Obj_00210C20_a0;
+typedef struct Obj_002114A0_a0 Obj_002114A0_a0;
+typedef struct Obj_002115A0_a0 Obj_002115A0_a0;
+typedef struct Obj_002117F0_a0 Obj_002117F0_a0;
+typedef struct Obj_00211980_a0 Obj_00211980_a0;
+typedef struct Obj_00211AF0_a0 Obj_00211AF0_a0;
+typedef struct Obj_00211BD0_a0 Obj_00211BD0_a0;
+typedef struct Obj_00211D80_a0 Obj_00211D80_a0;
+typedef struct Obj_00211F80_a0 Obj_00211F80_a0;
+typedef struct Obj_00212050_a0 Obj_00212050_a0;
+typedef struct Obj_00212160_a0 Obj_00212160_a0;
+typedef struct Obj_002122A0_a0 Obj_002122A0_a0;
+typedef struct Obj_00212480_a0 Obj_00212480_a0;
+typedef struct Obj_00212570_a0 Obj_00212570_a0;
+typedef struct Obj_00212600_a0 Obj_00212600_a0;
+typedef struct Obj_00212650_a0 Obj_00212650_a0;
+typedef struct Obj_00212690_a0 Obj_00212690_a0;
+typedef struct Obj_00212730_a0 Obj_00212730_a0;
+typedef struct Obj_002129B0_a0 Obj_002129B0_a0;
+typedef struct Obj_00212DA0_a0 Obj_00212DA0_a0;
+typedef struct Obj_00213180_a0 Obj_00213180_a0;
+typedef struct Obj_00213570_a0 Obj_00213570_a0;
+typedef struct Obj_00213AE0_a0 Obj_00213AE0_a0;
+typedef struct Obj_00213F30_a0 Obj_00213F30_a0;
+typedef struct Obj_00214370_a0 Obj_00214370_a0;
+typedef struct Obj_002145E0_a0 Obj_002145E0_a0;
+typedef struct Obj_00214870_a0 Obj_00214870_a0;
+typedef struct Obj_00214B50_a0 Obj_00214B50_a0;
+typedef struct Obj_002152E0_a0 Obj_002152E0_a0;
+typedef struct Obj_00215EB0_a0 Obj_00215EB0_a0;
+typedef struct Obj_002163D0_a0 Obj_002163D0_a0;
+typedef struct Obj_00216770_a0 Obj_00216770_a0;
+typedef struct Obj_00216880_a0 Obj_00216880_a0;
+typedef struct Obj_00216A60_a0 Obj_00216A60_a0;
+typedef struct Obj_00216F50_a0 Obj_00216F50_a0;
+typedef struct Obj_00217B70_a0 Obj_00217B70_a0;
+typedef struct Obj_00217DD0_a1 Obj_00217DD0_a1;
+typedef struct Obj_00217F70_a1 Obj_00217F70_a1;
+typedef struct Obj_00218440_a1 Obj_00218440_a1;
+typedef struct Obj_002186D0_a0 Obj_002186D0_a0;
+typedef struct Obj_00218C40_a0 Obj_00218C40_a0;
+typedef struct Obj_0021A220_a0 Obj_0021A220_a0;
+typedef struct Obj_0021A500_a0 Obj_0021A500_a0;
+typedef struct Obj_0021AFE0_a1 Obj_0021AFE0_a1;
+typedef struct Obj_0021B7A0_a0 Obj_0021B7A0_a0;
+typedef struct Obj_0021C080_a0 Obj_0021C080_a0;
+typedef struct Obj_0021C080_a1 Obj_0021C080_a1;
+typedef struct Obj_0021C250_a0 Obj_0021C250_a0;
+typedef struct Obj_0021C250_a1 Obj_0021C250_a1;
+typedef struct Obj_0021C3E0_ret Obj_0021C3E0_ret;
+typedef struct Obj_0021C400_ret Obj_0021C400_ret;
+typedef struct Obj_0021C430_ret Obj_0021C430_ret;
+typedef struct Obj_0021DCF0_a0 Obj_0021DCF0_a0;
+typedef struct Obj_0021F0E0_a0 Obj_0021F0E0_a0;
+typedef struct Obj_0021F3A0_a0 Obj_0021F3A0_a0;
+typedef struct Obj_00221110_a0 Obj_00221110_a0;
+typedef struct Obj_002214B0_a0 Obj_002214B0_a0;
+typedef struct Obj_00221E10_a0 Obj_00221E10_a0;
+typedef struct Obj_00222280_a0 Obj_00222280_a0;
+typedef struct Obj_00222440_a0 Obj_00222440_a0;
+typedef struct Obj_002228F0_a0 Obj_002228F0_a0;
+typedef struct Obj_00222A90_a0 Obj_00222A90_a0;
+typedef struct Obj_00222BF0_a0 Obj_00222BF0_a0;
+typedef struct Obj_00223660_a0 Obj_00223660_a0;
+typedef struct Obj_002238B0_a0 Obj_002238B0_a0;
+typedef struct Obj_00224680_a0 Obj_00224680_a0;
+typedef struct Obj_00224BB0_a0 Obj_00224BB0_a0;
+typedef struct Obj_002253B0_a0 Obj_002253B0_a0;
+typedef struct Obj_00225600_a0 Obj_00225600_a0;
+typedef struct Obj_002259D0_a0 Obj_002259D0_a0;
+typedef struct Obj_0022BF80_a0 Obj_0022BF80_a0;
+typedef struct Obj_0022BFF0_a0 Obj_0022BFF0_a0;
+typedef struct Obj_002300E0_a0 Obj_002300E0_a0;
+typedef struct Obj_002359F0_a0 Obj_002359F0_a0;
+typedef struct Obj_00235BE0_a0 Obj_00235BE0_a0;
+typedef struct Obj_00236020_a0 Obj_00236020_a0;
+typedef struct Obj_00236640_a0 Obj_00236640_a0;
+typedef struct Obj_00237AE0_a0 Obj_00237AE0_a0;
+typedef struct Obj_00237BB0_a0 Obj_00237BB0_a0;
+typedef struct Obj_00238200_a0 Obj_00238200_a0;
+typedef struct Obj_00238340_a0 Obj_00238340_a0;
+typedef struct Obj_002383D0_a0 Obj_002383D0_a0;
+typedef struct Obj_00239110_a0 Obj_00239110_a0;
+typedef struct Obj_00239200_a0 Obj_00239200_a0;
+typedef struct Obj_002392F0_a0 Obj_002392F0_a0;
+typedef struct Obj_002393E0_a0 Obj_002393E0_a0;
+typedef struct Obj_00239480_a0 Obj_00239480_a0;
+typedef struct Obj_00239720_a0 Obj_00239720_a0;
+typedef struct Obj_00239920_a0 Obj_00239920_a0;
+typedef struct Obj_00239CC0_a0 Obj_00239CC0_a0;
+typedef struct Obj_00239DA0_a0 Obj_00239DA0_a0;
+typedef struct Obj_00239E80_a0 Obj_00239E80_a0;
+typedef struct Obj_00239F60_a0 Obj_00239F60_a0;
+typedef struct Obj_0023A000_a0 Obj_0023A000_a0;
+typedef struct Obj_0023A150_a0 Obj_0023A150_a0;
+typedef struct Obj_0023A240_a0 Obj_0023A240_a0;
+typedef struct Obj_0023A3B0_a0 Obj_0023A3B0_a0;
+typedef struct Obj_0023AB60_a1 Obj_0023AB60_a1;
+typedef struct Obj_0023AB60_a2 Obj_0023AB60_a2;
+typedef struct Obj_0023BBE0_a1 Obj_0023BBE0_a1;
+typedef struct Obj_0023BBE0_a2 Obj_0023BBE0_a2;
+typedef struct Obj_0023F3F0_a0 Obj_0023F3F0_a0;
+typedef struct Obj_0023F3F0_a2 Obj_0023F3F0_a2;
+typedef struct Obj_00241280_a0 Obj_00241280_a0;
+typedef struct Obj_00243DC0_ret Obj_00243DC0_ret;
+typedef struct Obj_00243DE0_a1 Obj_00243DE0_a1;
+typedef struct Obj_00244660_a0 Obj_00244660_a0;
+typedef struct Obj_00246CA0_ret Obj_00246CA0_ret;
+typedef struct Obj_00246D50_a0 Obj_00246D50_a0;
+typedef struct Obj_00246EB0_a0 Obj_00246EB0_a0;
+typedef struct Obj_00247770_a0 Obj_00247770_a0;
+typedef struct Obj_002477C0_a0 Obj_002477C0_a0;
+typedef struct Obj_00247E00_a0 Obj_00247E00_a0;
+typedef struct Obj_00247F70_a0 Obj_00247F70_a0;
+typedef struct Obj_00248640_a1 Obj_00248640_a1;
+typedef struct Obj_00248E00_a3 Obj_00248E00_a3;
+typedef struct Obj_002499A0_a0 Obj_002499A0_a0;
+typedef struct Obj_00249B00_a0 Obj_00249B00_a0;
+typedef struct Obj_00249D50_a0 Obj_00249D50_a0;
+typedef struct Obj_00249F50_a0 Obj_00249F50_a0;
+typedef struct Obj_0024A0B0_a0 Obj_0024A0B0_a0;
+typedef struct Obj_0024A350_a0 Obj_0024A350_a0;
+typedef struct Obj_0024A440_a0 Obj_0024A440_a0;
+typedef struct Obj_0024B6A0_a0 Obj_0024B6A0_a0;
+typedef struct Obj_0024B810_a0 Obj_0024B810_a0;
+typedef struct Obj_0024BAB0_a0 Obj_0024BAB0_a0;
+typedef struct Obj_0024BBA0_a0 Obj_0024BBA0_a0;
+typedef struct Obj_0024BE30_a0 Obj_0024BE30_a0;
+typedef struct Obj_0024BFA0_a0 Obj_0024BFA0_a0;
+typedef struct Obj_0024C4E0_a0 Obj_0024C4E0_a0;
+typedef struct Obj_0024C610_a0 Obj_0024C610_a0;
+typedef struct Obj_0024CB00_a0 Obj_0024CB00_a0;
+typedef struct Obj_0024CC60_a0 Obj_0024CC60_a0;
+typedef struct Obj_0024D4C0_a0 Obj_0024D4C0_a0;
+typedef struct Obj_0024DB10_a0 Obj_0024DB10_a0;
+typedef struct Obj_0024E440_a0 Obj_0024E440_a0;
+typedef struct Obj_0024E4D0_a0 Obj_0024E4D0_a0;
+typedef struct Obj_0024E910_a0 Obj_0024E910_a0;
+typedef struct Obj_0024ECE0_a0 Obj_0024ECE0_a0;
+typedef struct Obj_0024F150_a0 Obj_0024F150_a0;
+typedef struct Obj_0024F260_a0 Obj_0024F260_a0;
+typedef struct Obj_0024F6B0_a0 Obj_0024F6B0_a0;
+typedef struct Obj_0024F7F0_a0 Obj_0024F7F0_a0;
+typedef struct Obj_0024FC50_a0 Obj_0024FC50_a0;
+typedef struct Obj_0024FEA0_a0 Obj_0024FEA0_a0;
+typedef struct Obj_002507B0_a0 Obj_002507B0_a0;
+typedef struct Obj_00250DC0_a0 Obj_00250DC0_a0;
+typedef struct Obj_002518B0_a0 Obj_002518B0_a0;
+typedef struct Obj_00251A60_a0 Obj_00251A60_a0;
+typedef struct Obj_00251C20_a0 Obj_00251C20_a0;
+typedef struct Obj_002523B0_a0 Obj_002523B0_a0;
+typedef struct Obj_00252D00_a1 Obj_00252D00_a1;
+typedef struct Obj_00253320_a0 Obj_00253320_a0;
+typedef struct Obj_00253320_a1 Obj_00253320_a1;
+typedef struct Obj_00253490_a0 Obj_00253490_a0;
+typedef struct Obj_00253690_a2 Obj_00253690_a2;
+typedef struct Obj_00254100_a0 Obj_00254100_a0;
+typedef struct Obj_002543B0_a0 Obj_002543B0_a0;
+typedef struct Obj_002544A0_a0 Obj_002544A0_a0;
+typedef struct Obj_002545E0_a0 Obj_002545E0_a0;
+typedef struct Obj_00254650_a0 Obj_00254650_a0;
+typedef struct Obj_002547A0_a0 Obj_002547A0_a0;
+typedef struct Obj_00254970_a0 Obj_00254970_a0;
+typedef struct Obj_00254AC0_a0 Obj_00254AC0_a0;
+typedef struct Obj_00254B50_a0 Obj_00254B50_a0;
+typedef struct Obj_00254CD0_a0 Obj_00254CD0_a0;
+typedef struct Obj_00254DB0_a0 Obj_00254DB0_a0;
+typedef struct Obj_00255610_a0 Obj_00255610_a0;
+typedef struct Obj_002559B0_a0 Obj_002559B0_a0;
+typedef struct Obj_00255E10_a0 Obj_00255E10_a0;
+typedef struct Obj_002569E0_a0 Obj_002569E0_a0;
+typedef struct Obj_00256BF0_a0 Obj_00256BF0_a0;
+typedef struct Obj_00256D50_a0 Obj_00256D50_a0;
+typedef struct Obj_00256EB0_a0 Obj_00256EB0_a0;
+typedef struct Obj_00256F80_a0 Obj_00256F80_a0;
+typedef struct Obj_002570A0_a0 Obj_002570A0_a0;
+typedef struct Obj_002573F0_a0 Obj_002573F0_a0;
+typedef struct Obj_00257860_a0 Obj_00257860_a0;
+typedef struct Obj_00257BC0_a0 Obj_00257BC0_a0;
+typedef struct Obj_00257C30_a0 Obj_00257C30_a0;
+typedef struct Obj_00257CE0_a0 Obj_00257CE0_a0;
+typedef struct Obj_00257DA0_a0 Obj_00257DA0_a0;
+typedef struct Obj_00257E30_a0 Obj_00257E30_a0;
+typedef struct Obj_00257FB0_a0 Obj_00257FB0_a0;
+typedef struct Obj_00258090_a0 Obj_00258090_a0;
+typedef struct Obj_00258310_a0 Obj_00258310_a0;
+typedef struct Obj_002587F0_a0 Obj_002587F0_a0;
+typedef struct Obj_00258AC0_a0 Obj_00258AC0_a0;
+typedef struct Obj_00258C20_a0 Obj_00258C20_a0;
+typedef struct Obj_00258E80_a0 Obj_00258E80_a0;
+typedef struct Obj_00258F80_a0 Obj_00258F80_a0;
+typedef struct Obj_002591E0_a0 Obj_002591E0_a0;
+typedef struct Obj_002596A0_a0 Obj_002596A0_a0;
+typedef struct Obj_00259920_a0 Obj_00259920_a0;
+typedef struct Obj_002599C0_a0 Obj_002599C0_a0;
+typedef struct Obj_00259B70_a0 Obj_00259B70_a0;
+typedef struct Obj_00259BB0_a0 Obj_00259BB0_a0;
+typedef struct Obj_0025ABC0_a1 Obj_0025ABC0_a1;
+typedef struct Obj_0025AC60_a1 Obj_0025AC60_a1;
+typedef struct Obj_0025ACD0_a1 Obj_0025ACD0_a1;
+typedef struct Obj_0025AE10_a1 Obj_0025AE10_a1;
+typedef struct Obj_0025AF40_a1 Obj_0025AF40_a1;
+typedef struct Obj_0025B340_a0 Obj_0025B340_a0;
+typedef struct Obj_0025B6D0_a0 Obj_0025B6D0_a0;
+typedef struct Obj_0025BAC0_a0 Obj_0025BAC0_a0;
+typedef struct Obj_0025BAC0_a1 Obj_0025BAC0_a1;
+typedef struct Obj_0025BD40_a0 Obj_0025BD40_a0;
+typedef struct Obj_0025D740_a0 Obj_0025D740_a0;
+typedef struct Obj_0025D810_a1 Obj_0025D810_a1;
+typedef struct Obj_0025D8D0_a1 Obj_0025D8D0_a1;
+typedef struct Obj_0025D980_a0 Obj_0025D980_a0;
+typedef struct Obj_0025DA10_a1 Obj_0025DA10_a1;
+typedef struct Obj_0025DA80_a1 Obj_0025DA80_a1;
+typedef struct Obj_0025DAC0_a1 Obj_0025DAC0_a1;
+typedef struct Obj_0025DB00_a1 Obj_0025DB00_a1;
+typedef struct Obj_0025DB40_a1 Obj_0025DB40_a1;
+typedef struct Obj_0025DB70_a1 Obj_0025DB70_a1;
+typedef struct Obj_0025DBA0_a1 Obj_0025DBA0_a1;
+typedef struct Obj_0025DC00_a1 Obj_0025DC00_a1;
+typedef struct Obj_0025DC50_a1 Obj_0025DC50_a1;
+typedef struct Obj_0025DCA0_a0 Obj_0025DCA0_a0;
+typedef struct Obj_0025DDD0_a1 Obj_0025DDD0_a1;
+typedef struct Obj_0025DED0_a1 Obj_0025DED0_a1;
+typedef struct Obj_0025DF20_a0 Obj_0025DF20_a0;
+typedef struct Obj_0025E050_a1 Obj_0025E050_a1;
+typedef struct Obj_0025E150_a1 Obj_0025E150_a1;
+typedef struct Obj_0025E1A0_a0 Obj_0025E1A0_a0;
+typedef struct Obj_0025E270_a1 Obj_0025E270_a1;
+typedef struct Obj_0025E350_a1 Obj_0025E350_a1;
+typedef struct Obj_0025E3A0_a0 Obj_0025E3A0_a0;
+typedef struct Obj_0025E470_a1 Obj_0025E470_a1;
+typedef struct Obj_0025E530_a0 Obj_0025E530_a0;
+typedef struct Obj_0025E5A0_a0 Obj_0025E5A0_a0;
+typedef struct Obj_0025E760_a0 Obj_0025E760_a0;
+typedef struct Obj_0025E830_a1 Obj_0025E830_a1;
+typedef struct Obj_0025E8F0_a0 Obj_0025E8F0_a0;
+typedef struct Obj_0025E960_a0 Obj_0025E960_a0;
+typedef struct Obj_0025EA30_a1 Obj_0025EA30_a1;
+typedef struct Obj_0025EAF0_a0 Obj_0025EAF0_a0;
+typedef struct Obj_0025EB60_a0 Obj_0025EB60_a0;
+typedef struct Obj_0025ED90_a1 Obj_0025ED90_a1;
+typedef struct Obj_0025EE10_a0 Obj_0025EE10_a0;
+typedef struct Obj_0025EEE0_a0 Obj_0025EEE0_a0;
+typedef struct Obj_0025F050_a0 Obj_0025F050_a0;
+typedef struct Obj_0025F160_a0 Obj_0025F160_a0;
+typedef struct Obj_0025F3A0_a0 Obj_0025F3A0_a0;
+typedef struct Obj_0025F4B0_a0 Obj_0025F4B0_a0;
+typedef struct Obj_0025F6F0_a1 Obj_0025F6F0_a1;
+typedef struct Obj_0025F900_a1 Obj_0025F900_a1;
+typedef struct Obj_0025F930_a1 Obj_0025F930_a1;
+typedef struct Obj_0025F960_a1 Obj_0025F960_a1;
+typedef struct Obj_0025F990_a1 Obj_0025F990_a1;
+typedef struct Obj_0025F9C0_a1 Obj_0025F9C0_a1;
+typedef struct Obj_0025FA60_a0 Obj_0025FA60_a0;
+typedef struct Obj_0025FAC0_a0 Obj_0025FAC0_a0;
+typedef struct Obj_002600B0_a1 Obj_002600B0_a1;
+typedef struct Obj_00260210_a0 Obj_00260210_a0;
+typedef struct Obj_00260320_a0 Obj_00260320_a0;
+typedef struct Obj_002605C0_a1 Obj_002605C0_a1;
+typedef struct Obj_00260690_a1 Obj_00260690_a1;
+typedef struct Obj_00260770_a1 Obj_00260770_a1;
+typedef struct Obj_002607F0_a1 Obj_002607F0_a1;
+typedef struct Obj_00260870_a1 Obj_00260870_a1;
+typedef struct Obj_00260940_a1 Obj_00260940_a1;
+typedef struct Obj_002609D0_a1 Obj_002609D0_a1;
+typedef struct Obj_00260A30_a1 Obj_00260A30_a1;
+typedef struct Obj_00264480_a0 Obj_00264480_a0;
+typedef struct Obj_00264610_a0 Obj_00264610_a0;
+typedef struct Obj_00264700_a0 Obj_00264700_a0;
+typedef struct Obj_00264960_a0 Obj_00264960_a0;
+typedef struct Obj_00264A80_a0 Obj_00264A80_a0;
+typedef struct Obj_00264C20_a0 Obj_00264C20_a0;
+typedef struct Obj_00265020_a0 Obj_00265020_a0;
+typedef struct Obj_00265700_a0 Obj_00265700_a0;
+typedef struct Obj_00265B40_a0 Obj_00265B40_a0;
+typedef struct Obj_00265BF0_a0 Obj_00265BF0_a0;
+typedef struct Obj_00266070_a0 Obj_00266070_a0;
+typedef struct Obj_00266150_a0 Obj_00266150_a0;
+typedef struct Obj_002661D0_a1 Obj_002661D0_a1;
+typedef struct Obj_00266390_a0 Obj_00266390_a0;
+typedef struct Obj_002667D0_a0 Obj_002667D0_a0;
+typedef struct Obj_002668F0_a0 Obj_002668F0_a0;
+typedef struct Obj_00266AC0_a0 Obj_00266AC0_a0;
+typedef struct Obj_00266EC0_a0 Obj_00266EC0_a0;
+typedef struct Obj_00267910_a0 Obj_00267910_a0;
+typedef struct Obj_002679F0_a0 Obj_002679F0_a0;
+typedef struct Obj_00267E00_a0 Obj_00267E00_a0;
+typedef struct Obj_00268170_a0 Obj_00268170_a0;
+typedef struct Obj_002682E0_a0 Obj_002682E0_a0;
+typedef struct Obj_00268860_a0 Obj_00268860_a0;
+typedef struct Obj_00268A80_a0 Obj_00268A80_a0;
+typedef struct Obj_00268BF0_a0 Obj_00268BF0_a0;
+typedef struct Obj_00268D00_a0 Obj_00268D00_a0;
+typedef struct Obj_00268E40_a0 Obj_00268E40_a0;
+typedef struct Obj_002693E0_a0 Obj_002693E0_a0;
+typedef struct Obj_002695B0_a0 Obj_002695B0_a0;
+typedef struct Obj_00269AC0_a0 Obj_00269AC0_a0;
+typedef struct Obj_0026A4F0_a0 Obj_0026A4F0_a0;
+typedef struct Obj_0026A680_a0 Obj_0026A680_a0;
+typedef struct Obj_0026ADC0_a0 Obj_0026ADC0_a0;
+typedef struct Obj_0026AEB0_a0 Obj_0026AEB0_a0;
+typedef struct Obj_0026B010_a0 Obj_0026B010_a0;
+typedef struct Obj_0026B100_a0 Obj_0026B100_a0;
+typedef struct Obj_0026B250_a0 Obj_0026B250_a0;
+typedef struct Obj_0026B310_a0 Obj_0026B310_a0;
+typedef struct Obj_0026B460_a0 Obj_0026B460_a0;
+typedef struct Obj_0026B560_a0 Obj_0026B560_a0;
+typedef struct Obj_0026BD50_a0 Obj_0026BD50_a0;
+typedef struct Obj_0026C7C0_a0 Obj_0026C7C0_a0;
+typedef struct Obj_0026C910_a0 Obj_0026C910_a0;
+typedef struct Obj_0026C9F0_a0 Obj_0026C9F0_a0;
+typedef struct Obj_0026CB30_a0 Obj_0026CB30_a0;
+typedef struct Obj_0026CC30_a0 Obj_0026CC30_a0;
+typedef struct Obj_0026CD50_a0 Obj_0026CD50_a0;
+typedef struct Obj_0026CF80_a0 Obj_0026CF80_a0;
+typedef struct Obj_0026D030_a0 Obj_0026D030_a0;
+typedef struct Obj_0026D150_a0 Obj_0026D150_a0;
+typedef struct Obj_0026D230_a0 Obj_0026D230_a0;
+typedef struct Obj_0026D320_a1 Obj_0026D320_a1;
+typedef struct Obj_0026E000_a0 Obj_0026E000_a0;
+typedef struct Obj_0026E640_a0 Obj_0026E640_a0;
+typedef struct Obj_0026E780_a0 Obj_0026E780_a0;
+typedef struct Obj_0026E950_a0 Obj_0026E950_a0;
+typedef struct Obj_0026EC70_a0 Obj_0026EC70_a0;
+typedef struct Obj_0026ED60_a0 Obj_0026ED60_a0;
+typedef struct Obj_0026EF00_a0 Obj_0026EF00_a0;
+typedef struct Obj_0026F670_a0 Obj_0026F670_a0;
+typedef struct Obj_0026F740_a0 Obj_0026F740_a0;
+typedef struct Obj_0026FB30_a0 Obj_0026FB30_a0;
+typedef struct Obj_0026FBB0_a0 Obj_0026FBB0_a0;
+typedef struct Obj_0026FC30_a0 Obj_0026FC30_a0;
+typedef struct Obj_002702A0_a0 Obj_002702A0_a0;
+typedef struct Obj_00271080_a0 Obj_00271080_a0;
+typedef struct Obj_002719D0_a0 Obj_002719D0_a0;
+typedef struct Obj_00271A20_a0 Obj_00271A20_a0;
+typedef struct Obj_00271AF0_a0 Obj_00271AF0_a0;
+typedef struct Obj_00272380_a0 Obj_00272380_a0;
+typedef struct Obj_00272440_a0 Obj_00272440_a0;
+typedef struct Obj_00272510_a0 Obj_00272510_a0;
+typedef struct Obj_00272660_a0 Obj_00272660_a0;
+typedef struct Obj_002730B0_a0 Obj_002730B0_a0;
+typedef struct Obj_00273AF0_a0 Obj_00273AF0_a0;
+typedef struct Obj_00274A00_a0 Obj_00274A00_a0;
+typedef struct Obj_00274B40_a0 Obj_00274B40_a0;
+typedef struct Obj_00274C10_a0 Obj_00274C10_a0;
+typedef struct Obj_00274E70_a0 Obj_00274E70_a0;
+typedef struct Obj_00275050_a0 Obj_00275050_a0;
+typedef struct Obj_00275230_a0 Obj_00275230_a0;
+typedef struct Obj_002759F0_a0 Obj_002759F0_a0;
+typedef struct Obj_002763B0_a0 Obj_002763B0_a0;
+typedef struct Obj_00276400_a0 Obj_00276400_a0;
+typedef struct Obj_00276470_a0 Obj_00276470_a0;
+typedef struct Obj_00276610_a0 Obj_00276610_a0;
+typedef struct Obj_00276840_a0 Obj_00276840_a0;
+typedef struct Obj_002778D0_a0 Obj_002778D0_a0;
+typedef struct Obj_00277A90_a0 Obj_00277A90_a0;
+typedef struct Obj_00277C80_a0 Obj_00277C80_a0;
+typedef struct Obj_002782D0_a0 Obj_002782D0_a0;
+typedef struct Obj_00278490_a0 Obj_00278490_a0;
+typedef struct Obj_00278980_a0 Obj_00278980_a0;
+typedef struct Obj_00278B00_a0 Obj_00278B00_a0;
+typedef struct Obj_00278CA0_a0 Obj_00278CA0_a0;
+typedef struct Obj_00278D40_a0 Obj_00278D40_a0;
+typedef struct Obj_00278EA0_a0 Obj_00278EA0_a0;
+typedef struct Obj_00279010_a0 Obj_00279010_a0;
+typedef struct Obj_002793C0_a0 Obj_002793C0_a0;
+typedef struct Obj_00279C80_a0 Obj_00279C80_a0;
+typedef struct Obj_00279CD0_a0 Obj_00279CD0_a0;
+typedef struct Obj_00279D30_a0 Obj_00279D30_a0;
+typedef struct Obj_00279E60_a0 Obj_00279E60_a0;
+typedef struct Obj_00279FD0_a0 Obj_00279FD0_a0;
+typedef struct Obj_0027A4C0_a0 Obj_0027A4C0_a0;
+typedef struct Obj_0027AAE0_a0 Obj_0027AAE0_a0;
+typedef struct Obj_0027B7E0_a0 Obj_0027B7E0_a0;
+typedef struct Obj_0027B860_a0 Obj_0027B860_a0;
+typedef struct Obj_0027CB20_a0 Obj_0027CB20_a0;
+typedef struct Obj_0027CF80_a0 Obj_0027CF80_a0;
+typedef struct Obj_0027D1D0_a0 Obj_0027D1D0_a0;
+typedef struct Obj_0027D330_a0 Obj_0027D330_a0;
+typedef struct Obj_0027DAA0_a0 Obj_0027DAA0_a0;
+typedef struct Obj_0027DAB0_a0 Obj_0027DAB0_a0;
+typedef struct Obj_0027DAC0_a0 Obj_0027DAC0_a0;
+typedef struct Obj_0027DAE0_a0 Obj_0027DAE0_a0;
+typedef struct Obj_0027DAF0_a0 Obj_0027DAF0_a0;
+typedef struct Obj_0027E880_a0 Obj_0027E880_a0;
+typedef struct Obj_0027E9C0_a0 Obj_0027E9C0_a0;
+typedef struct Obj_0027EA60_a0 Obj_0027EA60_a0;
+typedef struct Obj_0027EC10_a0 Obj_0027EC10_a0;
+typedef struct Obj_0027EE70_a0 Obj_0027EE70_a0;
+typedef struct Obj_0027F070_a0 Obj_0027F070_a0;
+typedef struct Obj_0027F8B0_a0 Obj_0027F8B0_a0;
+typedef struct Obj_0027F9F0_a0 Obj_0027F9F0_a0;
+typedef struct Obj_0027FAE0_a0 Obj_0027FAE0_a0;
+typedef struct Obj_0027FCA0_a0 Obj_0027FCA0_a0;
+typedef struct Obj_0027FE10_a0 Obj_0027FE10_a0;
+typedef struct Obj_002802E0_a0 Obj_002802E0_a0;
+typedef struct Obj_00280730_a0 Obj_00280730_a0;
+typedef struct Obj_002807E0_a0 Obj_002807E0_a0;
+typedef struct Obj_00280AB0_a0 Obj_00280AB0_a0;
+typedef struct Obj_00280C70_a0 Obj_00280C70_a0;
+typedef struct Obj_00280D20_a0 Obj_00280D20_a0;
+typedef struct Obj_00280D90_a0 Obj_00280D90_a0;
+typedef struct Obj_00280DC0_a0 Obj_00280DC0_a0;
+typedef struct Obj_00280F20_a0 Obj_00280F20_a0;
+typedef struct Obj_002811D0_a0 Obj_002811D0_a0;
+typedef struct Obj_00281A40_a0 Obj_00281A40_a0;
+typedef struct Obj_00281C60_a0 Obj_00281C60_a0;
+typedef struct Obj_00281CC0_a0 Obj_00281CC0_a0;
+typedef struct Obj_00281D20_a0 Obj_00281D20_a0;
+typedef struct Obj_00281E40_a0 Obj_00281E40_a0;
+typedef struct Obj_00282620_a0 Obj_00282620_a0;
+typedef struct Obj_00282710_a0 Obj_00282710_a0;
+typedef struct Obj_00282830_a0 Obj_00282830_a0;
+typedef struct Obj_002828C0_a0 Obj_002828C0_a0;
+typedef struct Obj_00282AE0_a0 Obj_00282AE0_a0;
+typedef struct Obj_00282CB0_a1 Obj_00282CB0_a1;
+typedef struct Obj_00283A00_a0 Obj_00283A00_a0;
+typedef struct Obj_00283F30_a0 Obj_00283F30_a0;
+typedef struct Obj_00284AA0_a0 Obj_00284AA0_a0;
+typedef struct Obj_00284CB0_a0 Obj_00284CB0_a0;
+typedef struct Obj_00284F10_a0 Obj_00284F10_a0;
+typedef struct Obj_00285C10_a0 Obj_00285C10_a0;
+typedef struct Obj_00285D90_a0 Obj_00285D90_a0;
+typedef struct Obj_00285EF0_a0 Obj_00285EF0_a0;
+typedef struct Obj_00286E70_a0 Obj_00286E70_a0;
+typedef struct Obj_00286FD0_a0 Obj_00286FD0_a0;
+typedef struct Obj_00287060_a0 Obj_00287060_a0;
+typedef struct Obj_002870D0_a0 Obj_002870D0_a0;
+typedef struct Obj_00287110_a0 Obj_00287110_a0;
+typedef struct Obj_002872A0_a0 Obj_002872A0_a0;
+typedef struct Obj_002878B0_a0 Obj_002878B0_a0;
+typedef struct Obj_00287A70_a0 Obj_00287A70_a0;
+typedef struct Obj_002889C0_a0 Obj_002889C0_a0;
+typedef struct Obj_00288AF0_ret Obj_00288AF0_ret;
+typedef struct Obj_00288BF0_a0 Obj_00288BF0_a0;
+typedef struct Obj_00288E70_a0 Obj_00288E70_a0;
+typedef struct Obj_00289210_a0 Obj_00289210_a0;
+typedef struct Obj_00289380_a0 Obj_00289380_a0;
+typedef struct Obj_002893F0_a0 Obj_002893F0_a0;
+typedef struct Obj_002898F0_a0 Obj_002898F0_a0;
+typedef struct Obj_00289BE0_a0 Obj_00289BE0_a0;
+typedef struct Obj_00289DF0_a0 Obj_00289DF0_a0;
+typedef struct Obj_00289F30_a0 Obj_00289F30_a0;
+typedef struct Obj_0028A0A0_a0 Obj_0028A0A0_a0;
+typedef struct Obj_0028A300_a0 Obj_0028A300_a0;
+typedef struct Obj_0028A480_a0 Obj_0028A480_a0;
+typedef struct Obj_0028A730_a0 Obj_0028A730_a0;
+typedef struct Obj_0028AAA0_a0 Obj_0028AAA0_a0;
+typedef struct Obj_0028AD20_a0 Obj_0028AD20_a0;
+typedef struct Obj_0028AE60_a0 Obj_0028AE60_a0;
+typedef struct Obj_0028AFB0_a0 Obj_0028AFB0_a0;
+typedef struct Obj_0028B270_a0 Obj_0028B270_a0;
+typedef struct Obj_0028B380_a0 Obj_0028B380_a0;
+typedef struct Obj_0028B720_a0 Obj_0028B720_a0;
+typedef struct Obj_0028B9B0_a0 Obj_0028B9B0_a0;
+typedef struct Obj_0028BDB0_a0 Obj_0028BDB0_a0;
+typedef struct Obj_0028BEB0_a0 Obj_0028BEB0_a0;
+typedef struct Obj_0028C0F0_a0 Obj_0028C0F0_a0;
+typedef struct Obj_0028C250_a0 Obj_0028C250_a0;
+typedef struct Obj_0028C310_a0 Obj_0028C310_a0;
+typedef struct Obj_0028C3E0_a0 Obj_0028C3E0_a0;
+typedef struct Obj_0028C4C0_a0 Obj_0028C4C0_a0;
+typedef struct Obj_0028CCE0_a0 Obj_0028CCE0_a0;
+typedef struct Obj_0028CE10_a0 Obj_0028CE10_a0;
+typedef struct Obj_0028CEF0_a0 Obj_0028CEF0_a0;
+typedef struct Obj_0028D1E0_a0 Obj_0028D1E0_a0;
+typedef struct Obj_0028D4D0_a0 Obj_0028D4D0_a0;
+typedef struct Obj_0028DE30_a0 Obj_0028DE30_a0;
+typedef struct Obj_0028DEA0_a0 Obj_0028DEA0_a0;
+typedef struct Obj_0028DFC0_a1 Obj_0028DFC0_a1;
+typedef struct Obj_0028E5D0_a0 Obj_0028E5D0_a0;
+typedef struct Obj_0028E640_a0 Obj_0028E640_a0;
+typedef struct Obj_0028E790_a0 Obj_0028E790_a0;
+typedef struct Obj_0028EB40_a0 Obj_0028EB40_a0;
+typedef struct Obj_0028EB80_a0 Obj_0028EB80_a0;
+typedef struct Obj_0028EB90_a0 Obj_0028EB90_a0;
+typedef struct Obj_0028EBB0_a0 Obj_0028EBB0_a0;
+typedef struct Obj_0028EBB0_a2 Obj_0028EBB0_a2;
+typedef struct Obj_002904C0_a0 Obj_002904C0_a0;
+typedef struct Obj_00290780_a0 Obj_00290780_a0;
+typedef struct Obj_002925A0_ret Obj_002925A0_ret;
+typedef struct Obj_00293E80_a0 Obj_00293E80_a0;
+typedef struct Obj_00295300_a0 Obj_00295300_a0;
+typedef struct Obj_00297C60_a0 Obj_00297C60_a0;
+typedef struct Obj_00298420_a0 Obj_00298420_a0;
+typedef struct Obj_002984A0_a0 Obj_002984A0_a0;
+typedef struct Obj_00298CC0_a3 Obj_00298CC0_a3;
+typedef struct Obj_00298E30_a0 Obj_00298E30_a0;
+typedef struct Obj_0029B290_a0 Obj_0029B290_a0;
+typedef struct Obj_0029B550_a0 Obj_0029B550_a0;
+typedef struct Obj_0029BA80_a0 Obj_0029BA80_a0;
+typedef struct Obj_0029C110_a0 Obj_0029C110_a0;
+typedef struct Obj_0029C290_a0 Obj_0029C290_a0;
+typedef struct Obj_0029C2E0_a0 Obj_0029C2E0_a0;
+typedef struct Obj_0029C680_a0 Obj_0029C680_a0;
+typedef struct Obj_0029C730_a0 Obj_0029C730_a0;
+typedef struct Obj_0029C9B0_a0 Obj_0029C9B0_a0;
+typedef struct Obj_0029CA40_a0 Obj_0029CA40_a0;
+typedef struct Obj_0029CC20_a0 Obj_0029CC20_a0;
+typedef struct Obj_0029DB00_a0 Obj_0029DB00_a0;
+typedef struct Obj_0029E870_a0 Obj_0029E870_a0;
+typedef struct Obj_0029E870_ret Obj_0029E870_ret;
+typedef struct Obj_0029F070_a0 Obj_0029F070_a0;
+typedef struct Obj_0029F180_a0 Obj_0029F180_a0;
+typedef struct Obj_0029F180_a1 Obj_0029F180_a1;
+typedef struct Obj_0029F350_a0 Obj_0029F350_a0;
+typedef struct Obj_0029F350_a1 Obj_0029F350_a1;
+typedef struct Obj_0029F730_a0 Obj_0029F730_a0;
+typedef struct Obj_0029F830_a0 Obj_0029F830_a0;
+typedef struct Obj_0029FA90_a0 Obj_0029FA90_a0;
+typedef struct Obj_002A0700_a2 Obj_002A0700_a2;
+typedef struct Obj_002A09C0_a0 Obj_002A09C0_a0;
+typedef struct Obj_002A09F0_a2 Obj_002A09F0_a2;
+typedef struct Obj_002A0AD0_a2 Obj_002A0AD0_a2;
+typedef struct Obj_002A1690_a0 Obj_002A1690_a0;
+typedef struct Obj_002A1700_a0 Obj_002A1700_a0;
+typedef struct Obj_002A17D0_a0 Obj_002A17D0_a0;
+typedef struct Obj_002A18A0_a0 Obj_002A18A0_a0;
+typedef struct Obj_002A19B0_a0 Obj_002A19B0_a0;
+typedef struct Obj_002A1DB0_a0 Obj_002A1DB0_a0;
+typedef struct Obj_002A2020_a3 Obj_002A2020_a3;
+typedef struct Obj_002A21F0_a0 Obj_002A21F0_a0;
+typedef struct Obj_002A24B0_a0 Obj_002A24B0_a0;
+typedef struct Obj_002A2730_a1 Obj_002A2730_a1;
+typedef struct Obj_002A2890_a1 Obj_002A2890_a1;
+typedef struct Obj_002A2BB0_a0 Obj_002A2BB0_a0;
+typedef struct Obj_002A2C70_a0 Obj_002A2C70_a0;
+typedef struct Obj_002A2E50_a0 Obj_002A2E50_a0;
+typedef struct Obj_002A3020_a1 Obj_002A3020_a1;
+typedef struct Obj_002A3080_a1 Obj_002A3080_a1;
+typedef struct Obj_002A3190_a0 Obj_002A3190_a0;
+typedef struct Obj_002A3190_a1 Obj_002A3190_a1;
+typedef struct Obj_002A3910_a1 Obj_002A3910_a1;
+typedef struct Obj_002A3A40_a0 Obj_002A3A40_a0;
+typedef struct Obj_002A3C30_a1 Obj_002A3C30_a1;
+typedef struct Obj_002A3CD0_a0 Obj_002A3CD0_a0;
+typedef struct Obj_002A3CD0_a1 Obj_002A3CD0_a1;
+typedef struct Obj_002A3E10_a0 Obj_002A3E10_a0;
+typedef struct Obj_002A3E10_a1 Obj_002A3E10_a1;
+typedef struct Obj_002A3E60_a1 Obj_002A3E60_a1;
+typedef struct Obj_002A4530_a1 Obj_002A4530_a1;
+typedef struct Obj_002A4580_a1 Obj_002A4580_a1;
+typedef struct Obj_002A4620_a1 Obj_002A4620_a1;
+typedef struct Obj_002A46C0_a1 Obj_002A46C0_a1;
+typedef struct Obj_002A4710_a1 Obj_002A4710_a1;
+typedef struct Obj_002A4760_a1 Obj_002A4760_a1;
+typedef struct Obj_002A47B0_a1 Obj_002A47B0_a1;
+typedef struct Obj_002A47E0_a1 Obj_002A47E0_a1;
+typedef struct Obj_002A4830_a1 Obj_002A4830_a1;
+typedef struct Obj_002A4860_a0 Obj_002A4860_a0;
+typedef struct Obj_002A48A0_a0 Obj_002A48A0_a0;
+typedef struct Obj_002A48F0_a1 Obj_002A48F0_a1;
+typedef struct Obj_002A4940_a1 Obj_002A4940_a1;
+typedef struct Obj_002A4AD0_a0 Obj_002A4AD0_a0;
+typedef struct Obj_002A4AD0_a1 Obj_002A4AD0_a1;
+typedef struct Obj_002A4BD0_a1 Obj_002A4BD0_a1;
+typedef struct Obj_002A4E20_a1 Obj_002A4E20_a1;
+typedef struct Obj_002A4EC0_a1 Obj_002A4EC0_a1;
+typedef struct Obj_002A4F10_a0 Obj_002A4F10_a0;
+typedef struct Obj_002A4F70_a1 Obj_002A4F70_a1;
+typedef struct Obj_002A5030_a0 Obj_002A5030_a0;
+typedef struct Obj_002A5030_a1 Obj_002A5030_a1;
+typedef struct Obj_002A52B0_a0 Obj_002A52B0_a0;
+typedef struct Obj_002A52B0_a1 Obj_002A52B0_a1;
+typedef struct Obj_002A5330_a0 Obj_002A5330_a0;
+typedef struct Obj_002A5420_a0 Obj_002A5420_a0;
+typedef struct Obj_002A5790_a0 Obj_002A5790_a0;
+typedef struct Obj_002A5D80_a0 Obj_002A5D80_a0;
+typedef struct Obj_002A5F50_a0 Obj_002A5F50_a0;
+typedef struct Obj_002A6210_a0 Obj_002A6210_a0;
+typedef struct Obj_002A6DB0_a0 Obj_002A6DB0_a0;
+typedef struct Obj_002A6E40_a0 Obj_002A6E40_a0;
+typedef struct Obj_002A7400_a0 Obj_002A7400_a0;
+typedef struct Obj_002A75C0_a0 Obj_002A75C0_a0;
+typedef struct Obj_002A7820_a0 Obj_002A7820_a0;
+typedef struct Obj_002A7940_a0 Obj_002A7940_a0;
+typedef struct Obj_002A7B50_a0 Obj_002A7B50_a0;
+typedef struct Obj_002A7CB0_a0 Obj_002A7CB0_a0;
+typedef struct Obj_002A7F70_a0 Obj_002A7F70_a0;
+typedef struct Obj_002A8CE0_a1 Obj_002A8CE0_a1;
+typedef struct Obj_002AB690_a0 Obj_002AB690_a0;
+typedef struct Obj_002ABA10_a1 Obj_002ABA10_a1;
+typedef struct Obj_002ABA70_a0 Obj_002ABA70_a0;
+typedef struct Obj_002ABA70_a1 Obj_002ABA70_a1;
+typedef struct Obj_002ABAF0_a0 Obj_002ABAF0_a0;
+typedef struct Obj_002ABC00_a0 Obj_002ABC00_a0;
+typedef struct Obj_002ABC00_a1 Obj_002ABC00_a1;
+typedef struct Obj_002ABCB0_a0 Obj_002ABCB0_a0;
+typedef struct Obj_002ABCB0_a1 Obj_002ABCB0_a1;
+typedef struct Obj_002ABE50_a0 Obj_002ABE50_a0;
+typedef struct Obj_002ABE50_a1 Obj_002ABE50_a1;
+typedef struct Obj_002AC190_a0 Obj_002AC190_a0;
+typedef struct Obj_002AC190_a1 Obj_002AC190_a1;
+typedef struct Obj_002AC3D0_a0 Obj_002AC3D0_a0;
+typedef struct Obj_002AC790_a0 Obj_002AC790_a0;
+typedef struct Obj_002AC790_a1 Obj_002AC790_a1;
+typedef struct Obj_002AC9F0_a0 Obj_002AC9F0_a0;
+typedef struct Obj_002AC9F0_a1 Obj_002AC9F0_a1;
+typedef struct Obj_002ACDB0_a0 Obj_002ACDB0_a0;
+typedef struct Obj_002ACDB0_a1 Obj_002ACDB0_a1;
+typedef struct Obj_002AD180_a0 Obj_002AD180_a0;
+typedef struct Obj_002AD180_a1 Obj_002AD180_a1;
+typedef struct Obj_002AD610_a0 Obj_002AD610_a0;
+typedef struct Obj_002ADB70_a0 Obj_002ADB70_a0;
+typedef struct Obj_002ADB70_a1 Obj_002ADB70_a1;
+typedef struct Obj_002ADE10_a0 Obj_002ADE10_a0;
+typedef struct Obj_002ADE10_a1 Obj_002ADE10_a1;
+typedef struct Obj_002AE380_a0 Obj_002AE380_a0;
+typedef struct Obj_002AE380_a1 Obj_002AE380_a1;
+typedef struct Obj_002AE810_a0 Obj_002AE810_a0;
+typedef struct Obj_002AE970_a0 Obj_002AE970_a0;
+typedef struct Obj_002AE970_a1 Obj_002AE970_a1;
+typedef struct Obj_002AEA40_a1 Obj_002AEA40_a1;
+typedef struct Obj_002AEDC0_a0 Obj_002AEDC0_a0;
+typedef struct Obj_002AEFD0_a0 Obj_002AEFD0_a0;
+typedef struct Obj_002AF040_a0 Obj_002AF040_a0;
+typedef struct Obj_002AF040_a1 Obj_002AF040_a1;
+typedef struct Obj_002AF0A0_a0 Obj_002AF0A0_a0;
+typedef struct Obj_002AF0A0_a1 Obj_002AF0A0_a1;
+typedef struct Obj_002AF220_a0 Obj_002AF220_a0;
+typedef struct Obj_002AF220_a1 Obj_002AF220_a1;
+typedef struct Obj_002AF420_a0 Obj_002AF420_a0;
+typedef struct Obj_002AF420_a1 Obj_002AF420_a1;
+typedef struct Obj_002AF8E0_a0 Obj_002AF8E0_a0;
+typedef struct Obj_002AF8E0_a1 Obj_002AF8E0_a1;
+typedef struct Obj_002AFB20_a0 Obj_002AFB20_a0;
+typedef struct Obj_002AFB20_a1 Obj_002AFB20_a1;
+typedef struct Obj_002AFCA0_a1 Obj_002AFCA0_a1;
+typedef struct Obj_002AFCE0_a0 Obj_002AFCE0_a0;
+typedef struct Obj_002AFD80_a0 Obj_002AFD80_a0;
+typedef struct Obj_002AFD80_a1 Obj_002AFD80_a1;
+typedef struct Obj_002AFE00_a0 Obj_002AFE00_a0;
+typedef struct Obj_002B0000_a0 Obj_002B0000_a0;
+typedef struct Obj_002B0190_a0 Obj_002B0190_a0;
+typedef struct Obj_002B0190_a1 Obj_002B0190_a1;
+typedef struct Obj_002B0290_a0 Obj_002B0290_a0;
+typedef struct Obj_002B0390_a0 Obj_002B0390_a0;
+typedef struct Obj_002B04F0_a0 Obj_002B04F0_a0;
+typedef struct Obj_002B0590_a0 Obj_002B0590_a0;
+typedef struct Obj_002B0CA0_a0 Obj_002B0CA0_a0;
+typedef struct Obj_002B1590_a0 Obj_002B1590_a0;
+typedef struct Obj_002B16B0_a0 Obj_002B16B0_a0;
+typedef struct Obj_002B1B10_a0 Obj_002B1B10_a0;
+typedef struct Obj_002B1E90_a1 Obj_002B1E90_a1;
+typedef struct Obj_002B2400_a0 Obj_002B2400_a0;
+typedef struct Obj_002B2C20_a0 Obj_002B2C20_a0;
+typedef struct Obj_002B2D00_a0 Obj_002B2D00_a0;
+typedef struct Obj_002B2D50_a0 Obj_002B2D50_a0;
+typedef struct Obj_002B2DA0_a0 Obj_002B2DA0_a0;
+typedef struct Obj_002B2E40_a0 Obj_002B2E40_a0;
+typedef struct Obj_002B3BA0_a0 Obj_002B3BA0_a0;
+typedef struct Obj_002B3C40_a0 Obj_002B3C40_a0;
+typedef struct Obj_002B3D90_a0 Obj_002B3D90_a0;
+typedef struct Obj_002B4680_a0 Obj_002B4680_a0;
+typedef struct Obj_002B47D0_a0 Obj_002B47D0_a0;
+typedef struct Obj_002B4950_a0 Obj_002B4950_a0;
+typedef struct Obj_002B4AF0_a2 Obj_002B4AF0_a2;
+typedef struct Obj_002B5620_a0 Obj_002B5620_a0;
+typedef struct Obj_002B58A0_a0 Obj_002B58A0_a0;
+typedef struct Obj_002B5A40_a0 Obj_002B5A40_a0;
+typedef struct Obj_002B5B30_a0 Obj_002B5B30_a0;
+typedef struct Obj_002B5CB0_a0 Obj_002B5CB0_a0;
+typedef struct Obj_002B5D20_a0 Obj_002B5D20_a0;
+typedef struct Obj_002B5DC0_a0 Obj_002B5DC0_a0;
+typedef struct Obj_002B61E0_a0 Obj_002B61E0_a0;
+typedef struct Obj_002B6C30_a0 Obj_002B6C30_a0;
+typedef struct Obj_002B6DC0_a0 Obj_002B6DC0_a0;
+typedef struct Obj_002B7140_a0 Obj_002B7140_a0;
+typedef struct Obj_002B7180_a0 Obj_002B7180_a0;
+typedef struct Obj_002B71C0_a0 Obj_002B71C0_a0;
+typedef struct Obj_002B71E0_a0 Obj_002B71E0_a0;
+typedef struct Obj_002B7340_a0 Obj_002B7340_a0;
+typedef struct Obj_002B7800_a0 Obj_002B7800_a0;
+typedef struct Obj_002B7930_a0 Obj_002B7930_a0;
+typedef struct Obj_002B7A60_a0 Obj_002B7A60_a0;
+typedef struct Obj_002B7DC0_a0 Obj_002B7DC0_a0;
+typedef struct Obj_002B7F00_a0 Obj_002B7F00_a0;
+typedef struct Obj_002B8070_a0 Obj_002B8070_a0;
+typedef struct Obj_002B8260_a0 Obj_002B8260_a0;
+typedef struct Obj_002B8410_a0 Obj_002B8410_a0;
+typedef struct Obj_002B84F0_a0 Obj_002B84F0_a0;
+typedef struct Obj_002B8540_a0 Obj_002B8540_a0;
+typedef struct Obj_002B85F0_a0 Obj_002B85F0_a0;
+typedef struct Obj_002B89E0_a0 Obj_002B89E0_a0;
+typedef struct Obj_002B8B50_a0 Obj_002B8B50_a0;
+typedef struct Obj_002B8C20_a0 Obj_002B8C20_a0;
+typedef struct Obj_002B8C70_a0 Obj_002B8C70_a0;
+typedef struct Obj_002B8D20_a0 Obj_002B8D20_a0;
+typedef struct Obj_002B91F0_a0 Obj_002B91F0_a0;
+typedef struct Obj_002B92E0_a0 Obj_002B92E0_a0;
+typedef struct Obj_002B93D0_a0 Obj_002B93D0_a0;
+typedef struct Obj_002BA2A0_a0 Obj_002BA2A0_a0;
+typedef struct Obj_002BA610_a0 Obj_002BA610_a0;
+typedef struct Obj_002BB5F0_a0 Obj_002BB5F0_a0;
+typedef struct Obj_002BB650_a0 Obj_002BB650_a0;
+typedef struct Obj_002BB890_a0 Obj_002BB890_a0;
+typedef struct Obj_002BBA30_a0 Obj_002BBA30_a0;
+typedef struct Obj_002BBCB0_a0 Obj_002BBCB0_a0;
+typedef struct Obj_002BC000_a0 Obj_002BC000_a0;
+typedef struct Obj_002BC090_a0 Obj_002BC090_a0;
+typedef struct Obj_002BC120_a0 Obj_002BC120_a0;
+typedef struct Obj_002BC250_a0 Obj_002BC250_a0;
+typedef struct Obj_002BC7E0_a0 Obj_002BC7E0_a0;
+typedef struct Obj_002BC920_a0 Obj_002BC920_a0;
+typedef struct Obj_002BCA30_a0 Obj_002BCA30_a0;
+typedef struct Obj_002BCAE0_a0 Obj_002BCAE0_a0;
+typedef struct Obj_002BCBE0_a0 Obj_002BCBE0_a0;
+typedef struct Obj_002BCCD0_a0 Obj_002BCCD0_a0;
+typedef struct Obj_002BD400_a0 Obj_002BD400_a0;
+typedef struct Obj_002BD6B0_a0 Obj_002BD6B0_a0;
+typedef struct Obj_002BDD10_a0 Obj_002BDD10_a0;
+typedef struct Obj_002BDF50_a1 Obj_002BDF50_a1;
+typedef struct Obj_002BE320_a0 Obj_002BE320_a0;
+typedef struct Obj_002BE530_a0 Obj_002BE530_a0;
+typedef struct Obj_002BEF00_a0 Obj_002BEF00_a0;
+typedef struct Obj_002BF850_a0 Obj_002BF850_a0;
+typedef struct Obj_002BFC00_a0 Obj_002BFC00_a0;
+typedef struct Obj_002BFFD0_a0 Obj_002BFFD0_a0;
+typedef struct Obj_002C0220_a0 Obj_002C0220_a0;
+typedef struct Obj_002C02C0_a0 Obj_002C02C0_a0;
+typedef struct Obj_002C03E0_a0 Obj_002C03E0_a0;
+typedef struct Obj_002C04B0_a0 Obj_002C04B0_a0;
+typedef struct Obj_002C0860_a0 Obj_002C0860_a0;
+typedef struct Obj_002C0FC0_a0 Obj_002C0FC0_a0;
+typedef struct Obj_002C1160_a0 Obj_002C1160_a0;
+typedef struct Obj_002C1320_a0 Obj_002C1320_a0;
+typedef struct Obj_002C15E0_a0 Obj_002C15E0_a0;
+typedef struct Obj_002C1720_a0 Obj_002C1720_a0;
+typedef struct Obj_002C1860_a0 Obj_002C1860_a0;
+typedef struct Obj_002C1A00_a0 Obj_002C1A00_a0;
+typedef struct Obj_002C1AA0_a0 Obj_002C1AA0_a0;
+typedef struct Obj_002C1BC0_a0 Obj_002C1BC0_a0;
+typedef struct Obj_002C1CF0_a0 Obj_002C1CF0_a0;
+typedef struct Obj_002C1E10_a0 Obj_002C1E10_a0;
+typedef struct Obj_002C1F90_a0 Obj_002C1F90_a0;
+typedef struct Obj_002C2470_a0 Obj_002C2470_a0;
+typedef struct Obj_002C2560_a0 Obj_002C2560_a0;
+typedef struct Obj_002C27B0_a0 Obj_002C27B0_a0;
+typedef struct Obj_002C28A0_a0 Obj_002C28A0_a0;
+typedef struct Obj_002C29A0_a0 Obj_002C29A0_a0;
+typedef struct Obj_002C2FF0_a0 Obj_002C2FF0_a0;
+typedef struct Obj_002C3120_a0 Obj_002C3120_a0;
+typedef struct Obj_002C3220_a0 Obj_002C3220_a0;
+typedef struct Obj_002C32C0_a0 Obj_002C32C0_a0;
+typedef struct Obj_002C3A10_a0 Obj_002C3A10_a0;
+typedef struct Obj_002C3B40_a0 Obj_002C3B40_a0;
+typedef struct Obj_002C3D20_a0 Obj_002C3D20_a0;
+typedef struct Obj_002C63C0_a0 Obj_002C63C0_a0;
+typedef struct Obj_002C63C0_a1 Obj_002C63C0_a1;
+typedef struct Obj_002C63C0_a2 Obj_002C63C0_a2;
+typedef struct Obj_002C6EF0_a1 Obj_002C6EF0_a1;
+typedef struct Obj_002C6EF0_a2 Obj_002C6EF0_a2;
+typedef struct Obj_002C7E00_a0 Obj_002C7E00_a0;
+typedef struct Obj_002C7E00_a1 Obj_002C7E00_a1;
+typedef struct Obj_002C7E00_a2 Obj_002C7E00_a2;
+typedef struct Obj_002C8A80_a0 Obj_002C8A80_a0;
+typedef struct Obj_002C8A80_a1 Obj_002C8A80_a1;
+typedef struct Obj_002C8A80_a2 Obj_002C8A80_a2;
+typedef struct Obj_002C9B20_a0 Obj_002C9B20_a0;
+typedef struct Obj_002C9BC0_a0 Obj_002C9BC0_a0;
+typedef struct Obj_002CA7D0_a0 Obj_002CA7D0_a0;
+typedef struct Obj_002CC120_a0 Obj_002CC120_a0;
+typedef struct Obj_002CC760_a0 Obj_002CC760_a0;
+typedef struct Obj_002CC840_a0 Obj_002CC840_a0;
+typedef struct Obj_002CC840_a1 Obj_002CC840_a1;
+typedef struct Obj_002CCFD0_a0 Obj_002CCFD0_a0;
+typedef struct Obj_002CD0C0_a0 Obj_002CD0C0_a0;
+typedef struct Obj_002CD1B0_a0 Obj_002CD1B0_a0;
+typedef struct Obj_002CD2D0_a0 Obj_002CD2D0_a0;
+typedef struct Obj_002CD480_a0 Obj_002CD480_a0;
+typedef struct Obj_002CD9E0_a0 Obj_002CD9E0_a0;
+typedef struct Obj_002CDA30_a0 Obj_002CDA30_a0;
+typedef struct Obj_002CDB80_a0 Obj_002CDB80_a0;
+typedef struct Obj_002CDD00_a0 Obj_002CDD00_a0;
+typedef struct Obj_002CDD50_a0 Obj_002CDD50_a0;
+typedef struct Obj_002CE0A0_a0 Obj_002CE0A0_a0;
+typedef struct Obj_002CE2A0_a0 Obj_002CE2A0_a0;
+typedef struct Obj_002CE3D0_a0 Obj_002CE3D0_a0;
+typedef struct Obj_002CE500_a0 Obj_002CE500_a0;
+typedef struct Obj_002CE7E0_a0 Obj_002CE7E0_a0;
+typedef struct Obj_002CE980_a0 Obj_002CE980_a0;
+typedef struct Obj_002CF180_a0 Obj_002CF180_a0;
+typedef struct Obj_002CF3B0_a0 Obj_002CF3B0_a0;
+typedef struct Obj_002CFA90_a0 Obj_002CFA90_a0;
+typedef struct Obj_002D2AD0_a0 Obj_002D2AD0_a0;
+typedef struct Obj_002D2AD0_a1 Obj_002D2AD0_a1;
+typedef struct Obj_002D4530_a0 Obj_002D4530_a0;
+typedef struct Obj_002D4530_a1 Obj_002D4530_a1;
+typedef struct Obj_002DEFF0_a0 Obj_002DEFF0_a0;
+typedef struct Obj_002DFE20_a0 Obj_002DFE20_a0;
+typedef struct Obj_002DFEC0_a0 Obj_002DFEC0_a0;
+typedef struct Obj_002E1BD0_a0 Obj_002E1BD0_a0;
+typedef struct Obj_002E1F90_a0 Obj_002E1F90_a0;
+typedef struct Obj_002E2040_a0 Obj_002E2040_a0;
+typedef struct Obj_002E2290_a0 Obj_002E2290_a0;
+typedef struct Obj_002E2630_a0 Obj_002E2630_a0;
+typedef struct Obj_002E2690_a0 Obj_002E2690_a0;
+typedef struct Obj_002E2700_a0 Obj_002E2700_a0;
+typedef struct Obj_002E2850_a0 Obj_002E2850_a0;
+typedef struct Obj_002E2E50_a0 Obj_002E2E50_a0;
+typedef struct Obj_002E2F30_a0 Obj_002E2F30_a0;
+typedef struct Obj_002E35A0_a0 Obj_002E35A0_a0;
+typedef struct Obj_002E37C0_a0 Obj_002E37C0_a0;
+typedef struct Obj_002E3980_a0 Obj_002E3980_a0;
+typedef struct Obj_002E3A50_a0 Obj_002E3A50_a0;
+typedef struct Obj_002E44A0_a0 Obj_002E44A0_a0;
+typedef struct Obj_002E5040_a0 Obj_002E5040_a0;
+typedef struct Obj_002E5170_a0 Obj_002E5170_a0;
+typedef struct Obj_002E54A0_a0 Obj_002E54A0_a0;
+typedef struct Obj_002E5600_a0 Obj_002E5600_a0;
+typedef struct Obj_002E5690_a0 Obj_002E5690_a0;
+typedef struct Obj_002E57A0_a0 Obj_002E57A0_a0;
+typedef struct Obj_002E5840_a0 Obj_002E5840_a0;
+typedef struct Obj_002E5980_a0 Obj_002E5980_a0;
+typedef struct Obj_002E5B10_a0 Obj_002E5B10_a0;
+typedef struct Obj_002E5C20_a0 Obj_002E5C20_a0;
+typedef struct Obj_002E6280_a0 Obj_002E6280_a0;
+typedef struct Obj_002E6420_a0 Obj_002E6420_a0;
+typedef struct Obj_002E6590_a0 Obj_002E6590_a0;
+typedef struct Obj_002E7400_a0 Obj_002E7400_a0;
+typedef struct Obj_002E75F0_a0 Obj_002E75F0_a0;
+typedef struct Obj_002E7630_a0 Obj_002E7630_a0;
+typedef struct Obj_002E76C0_a0 Obj_002E76C0_a0;
+typedef struct Obj_002E7770_a0 Obj_002E7770_a0;
+typedef struct Obj_002E7850_a0 Obj_002E7850_a0;
+typedef struct Obj_002E78E0_a0 Obj_002E78E0_a0;
+typedef struct Obj_002E7960_a0 Obj_002E7960_a0;
+typedef struct Obj_002E7A00_a0 Obj_002E7A00_a0;
+typedef struct Obj_002E7A90_a0 Obj_002E7A90_a0;
+typedef struct Obj_002E7B40_a0 Obj_002E7B40_a0;
+typedef struct Obj_002E7C20_a0 Obj_002E7C20_a0;
+typedef struct Obj_002E7CB0_a0 Obj_002E7CB0_a0;
+typedef struct Obj_002E7D60_a0 Obj_002E7D60_a0;
+typedef struct Obj_002E7E40_a0 Obj_002E7E40_a0;
+typedef struct Obj_002E7ED0_a0 Obj_002E7ED0_a0;
+typedef struct Obj_002E7F80_a0 Obj_002E7F80_a0;
+typedef struct Obj_002E8060_a0 Obj_002E8060_a0;
+typedef struct Obj_002E80F0_a0 Obj_002E80F0_a0;
+typedef struct Obj_002E8190_a0 Obj_002E8190_a0;
+typedef struct Obj_002E8270_a0 Obj_002E8270_a0;
+typedef struct Obj_002E8340_a0 Obj_002E8340_a0;
+typedef struct Obj_002E8540_a0 Obj_002E8540_a0;
+typedef struct Obj_002E8830_a0 Obj_002E8830_a0;
+typedef struct Obj_002E8830_a3 Obj_002E8830_a3;
+typedef struct Obj_002E8980_a0 Obj_002E8980_a0;
+typedef struct Obj_002E8B40_a0 Obj_002E8B40_a0;
+typedef struct Obj_002E8C80_a0 Obj_002E8C80_a0;
+typedef struct Obj_002E8C80_a3 Obj_002E8C80_a3;
+typedef struct Obj_002E8DB0_a0 Obj_002E8DB0_a0;
+typedef struct Obj_002E95C0_a0 Obj_002E95C0_a0;
+typedef struct Obj_002EB890_a0 Obj_002EB890_a0;
+typedef struct Obj_002EBEA0_a0 Obj_002EBEA0_a0;
+typedef struct Obj_002EC270_a0 Obj_002EC270_a0;
+typedef struct Obj_002EC3B0_a0 Obj_002EC3B0_a0;
+typedef struct Obj_002EC850_a0 Obj_002EC850_a0;
+typedef struct Obj_002EC960_a0 Obj_002EC960_a0;
+typedef struct Obj_002ECBA0_a0 Obj_002ECBA0_a0;
+typedef struct Obj_002ECBD0_a0 Obj_002ECBD0_a0;
+typedef struct Obj_002ECE20_a0 Obj_002ECE20_a0;
+typedef struct Obj_002ECFD0_a0 Obj_002ECFD0_a0;
+typedef struct Obj_002EDE90_a0 Obj_002EDE90_a0;
+typedef struct Obj_002EE100_a0 Obj_002EE100_a0;
+typedef struct Obj_002EE1C0_a0 Obj_002EE1C0_a0;
+typedef struct Obj_002EE360_a0 Obj_002EE360_a0;
+typedef struct Obj_002EE5C0_a0 Obj_002EE5C0_a0;
+typedef struct Obj_002EE7A0_a0 Obj_002EE7A0_a0;
+typedef struct Obj_002EE9F0_a0 Obj_002EE9F0_a0;
+typedef struct Obj_002EF390_a0 Obj_002EF390_a0;
+typedef struct Obj_002EF400_a0 Obj_002EF400_a0;
+typedef struct Obj_002EF440_a0 Obj_002EF440_a0;
+typedef struct Obj_002EF4C0_a0 Obj_002EF4C0_a0;
+typedef struct Obj_002EF540_a0 Obj_002EF540_a0;
+typedef struct Obj_002EF680_a0 Obj_002EF680_a0;
+typedef struct Obj_002EF7C0_a0 Obj_002EF7C0_a0;
+typedef struct Obj_002F00E0_a0 Obj_002F00E0_a0;
+typedef struct Obj_002F0160_a0 Obj_002F0160_a0;
+typedef struct Obj_002F03A0_a0 Obj_002F03A0_a0;
+typedef struct Obj_002F03C0_ret Obj_002F03C0_ret;
+typedef struct Obj_002F0960_a0 Obj_002F0960_a0;
+typedef struct Obj_002F0B00_a0 Obj_002F0B00_a0;
+typedef struct Obj_002F0D70_a0 Obj_002F0D70_a0;
+typedef struct Obj_002F0FD0_a0 Obj_002F0FD0_a0;
+typedef struct Obj_002F10F0_a0 Obj_002F10F0_a0;
+typedef struct Obj_002F1300_a0 Obj_002F1300_a0;
+typedef struct Obj_002F1500_a0 Obj_002F1500_a0;
+typedef struct Obj_002F1650_a0 Obj_002F1650_a0;
+typedef struct Obj_002F21B0_a0 Obj_002F21B0_a0;
+typedef struct Obj_002F2350_a0 Obj_002F2350_a0;
+typedef struct Obj_002F24A0_a0 Obj_002F24A0_a0;
+typedef struct Obj_002F2AF0_a0 Obj_002F2AF0_a0;
+typedef struct Obj_002F2C90_a0 Obj_002F2C90_a0;
+typedef struct Obj_002F2F00_a0 Obj_002F2F00_a0;
+typedef struct Obj_002F3020_a0 Obj_002F3020_a0;
+typedef struct Obj_002F3210_a0 Obj_002F3210_a0;
+typedef struct Obj_002F3C60_a0 Obj_002F3C60_a0;
+typedef struct Obj_002F3E00_a0 Obj_002F3E00_a0;
+typedef struct Obj_002F3F50_a0 Obj_002F3F50_a0;
+typedef struct Obj_002F4330_a0 Obj_002F4330_a0;
+typedef struct Obj_002F4460_a0 Obj_002F4460_a0;
+typedef struct Obj_002F44E0_a0 Obj_002F44E0_a0;
+typedef struct Obj_002F4780_a0 Obj_002F4780_a0;
+typedef struct Obj_002F4880_a0 Obj_002F4880_a0;
+typedef struct Obj_002F4A70_a0 Obj_002F4A70_a0;
+typedef struct Obj_002F4E40_a0 Obj_002F4E40_a0;
+typedef struct Obj_002F4F70_a0 Obj_002F4F70_a0;
+typedef struct Obj_002F5120_a0 Obj_002F5120_a0;
+typedef struct Obj_002F5260_a0 Obj_002F5260_a0;
+typedef struct Obj_002F57E0_a0 Obj_002F57E0_a0;
+typedef struct Obj_002F57E0_a1 Obj_002F57E0_a1;
+typedef struct Obj_002F66E0_a0 Obj_002F66E0_a0;
+typedef struct Obj_002F69E0_a0 Obj_002F69E0_a0;
+typedef struct Obj_002F6E40_a0 Obj_002F6E40_a0;
+typedef struct Obj_002F6E40_a1 Obj_002F6E40_a1;
+typedef struct Obj_002F72A0_a0 Obj_002F72A0_a0;
+typedef struct Obj_002F75A0_a2 Obj_002F75A0_a2;
+typedef struct Obj_002F8860_a0 Obj_002F8860_a0;
+typedef struct Obj_002F8A40_a0 Obj_002F8A40_a0;
+typedef struct Obj_002F8C60_a0 Obj_002F8C60_a0;
+typedef struct Obj_002F8EB0_a0 Obj_002F8EB0_a0;
+typedef struct Obj_002F9060_a0 Obj_002F9060_a0;
+typedef struct Obj_002F92C0_a0 Obj_002F92C0_a0;
+typedef struct Obj_002F92E0_a0 Obj_002F92E0_a0;
+typedef struct Obj_002F9510_a0 Obj_002F9510_a0;
+typedef struct Obj_002F9540_a0 Obj_002F9540_a0;
+typedef struct Obj_002F9710_a1 Obj_002F9710_a1;
+typedef struct Obj_002F9870_a0 Obj_002F9870_a0;
+typedef struct Obj_002FBA80_a0 Obj_002FBA80_a0;
+typedef struct Obj_002FBAE0_a0 Obj_002FBAE0_a0;
+typedef struct Obj_002FBD90_a0 Obj_002FBD90_a0;
+typedef struct Obj_002FBE20_a0 Obj_002FBE20_a0;
+typedef struct Obj_002FBF40_a0 Obj_002FBF40_a0;
+typedef struct Obj_002FBFD0_a0 Obj_002FBFD0_a0;
+typedef struct Obj_002FC510_a0 Obj_002FC510_a0;
+typedef struct Obj_002FC660_a0 Obj_002FC660_a0;
+typedef struct Obj_002FE7A0_a0 Obj_002FE7A0_a0;
+typedef struct Obj_00300400_a0 Obj_00300400_a0;
+typedef struct Obj_00300550_a0 Obj_00300550_a0;
+typedef struct Obj_00300610_a0 Obj_00300610_a0;
+typedef struct Obj_00300670_a0 Obj_00300670_a0;
+typedef struct Obj_00300760_a0 Obj_00300760_a0;
+typedef struct Obj_00300800_a0 Obj_00300800_a0;
+typedef struct Obj_00300B60_a0 Obj_00300B60_a0;
+typedef struct Obj_00300CA0_a0 Obj_00300CA0_a0;
+typedef struct Obj_00301700_a0 Obj_00301700_a0;
+typedef struct Obj_00301820_a0 Obj_00301820_a0;
+typedef struct Obj_003019A0_a0 Obj_003019A0_a0;
+typedef struct Obj_00302450_a0 Obj_00302450_a0;
+typedef struct Obj_00303A30_a0 Obj_00303A30_a0;
+typedef struct Obj_00304970_a0 Obj_00304970_a0;
+typedef struct Obj_00304CF0_a0 Obj_00304CF0_a0;
+typedef struct Obj_00305130_a0 Obj_00305130_a0;
+typedef struct Obj_00305130_a1 Obj_00305130_a1;
+typedef struct Obj_00305130_a2 Obj_00305130_a2;
+typedef struct Obj_003053D0_a0 Obj_003053D0_a0;
+typedef struct Obj_003053D0_a1 Obj_003053D0_a1;
+typedef struct Obj_00306500_a0 Obj_00306500_a0;
+typedef struct Obj_00306620_a0 Obj_00306620_a0;
+typedef struct Obj_003066F0_a0 Obj_003066F0_a0;
+typedef struct Obj_003067A0_a0 Obj_003067A0_a0;
+typedef struct Obj_003068E0_a0 Obj_003068E0_a0;
+typedef struct Obj_00306BF0_a0 Obj_00306BF0_a0;
+typedef struct Obj_00306D60_a0 Obj_00306D60_a0;
+typedef struct Obj_00306F70_a0 Obj_00306F70_a0;
+typedef struct Obj_00307380_a0 Obj_00307380_a0;
+typedef struct Obj_003075B0_a0 Obj_003075B0_a0;
+typedef struct Obj_00307AF0_a0 Obj_00307AF0_a0;
+typedef struct Obj_00307D50_a0 Obj_00307D50_a0;
+typedef struct Obj_00307E40_a0 Obj_00307E40_a0;
+typedef struct Obj_00307F10_a0 Obj_00307F10_a0;
+typedef struct Obj_00308070_a0 Obj_00308070_a0;
+typedef struct Obj_00308130_a0 Obj_00308130_a0;
+typedef struct Obj_003083E0_a0 Obj_003083E0_a0;
+typedef struct Obj_00308450_a0 Obj_00308450_a0;
+typedef struct Obj_00308500_a0 Obj_00308500_a0;
+typedef struct Obj_00308AF0_a0 Obj_00308AF0_a0;
+typedef struct Obj_00308BD0_a0 Obj_00308BD0_a0;
+typedef struct Obj_00308C40_a0 Obj_00308C40_a0;
+typedef struct Obj_00308D50_a0 Obj_00308D50_a0;
+typedef struct Obj_00308DA0_a0 Obj_00308DA0_a0;
+typedef struct Obj_00308E40_a0 Obj_00308E40_a0;
+typedef struct Obj_00308EB0_a0 Obj_00308EB0_a0;
+typedef struct Obj_00309000_a0 Obj_00309000_a0;
+typedef struct Obj_00309050_a0 Obj_00309050_a0;
+typedef struct Obj_003090F0_a0 Obj_003090F0_a0;
+typedef struct Obj_00309250_a0 Obj_00309250_a0;
+typedef struct Obj_003095A0_a0 Obj_003095A0_a0;
+typedef struct Obj_00309680_a0 Obj_00309680_a0;
+typedef struct Obj_00309E40_a0 Obj_00309E40_a0;
+typedef struct Obj_00309FA0_a0 Obj_00309FA0_a0;
+typedef struct Obj_0030A120_a0 Obj_0030A120_a0;
+typedef struct Obj_0030A3C0_a0 Obj_0030A3C0_a0;
+typedef struct Obj_0030A540_a0 Obj_0030A540_a0;
+typedef struct Obj_0030A5E0_a0 Obj_0030A5E0_a0;
+typedef struct Obj_0030A950_a0 Obj_0030A950_a0;
+typedef struct Obj_0030AA40_a0 Obj_0030AA40_a0;
+typedef struct Obj_0030B2E0_a0 Obj_0030B2E0_a0;
+typedef struct Obj_0030BD30_a0 Obj_0030BD30_a0;
+typedef struct Obj_0030BF10_a0 Obj_0030BF10_a0;
+typedef struct Obj_0030BFC0_a0 Obj_0030BFC0_a0;
+typedef struct Obj_0030C0E0_a0 Obj_0030C0E0_a0;
+typedef struct Obj_0030C870_a0 Obj_0030C870_a0;
+typedef struct Obj_0030C8F0_a0 Obj_0030C8F0_a0;
+typedef struct Obj_0030C9C0_a0 Obj_0030C9C0_a0;
+typedef struct Obj_0030CD80_a0 Obj_0030CD80_a0;
+typedef struct Obj_0030CF60_a0 Obj_0030CF60_a0;
+typedef struct Obj_0030D140_a0 Obj_0030D140_a0;
+typedef struct Obj_0030D630_a0 Obj_0030D630_a0;
+typedef struct Obj_0030D7D0_a0 Obj_0030D7D0_a0;
+typedef struct Obj_0030D970_a0 Obj_0030D970_a0;
+typedef struct Obj_0030DB10_a0 Obj_0030DB10_a0;
+typedef struct Obj_0030DC70_a0 Obj_0030DC70_a0;
+typedef struct Obj_0030E170_a0 Obj_0030E170_a0;
+typedef struct Obj_0030E220_a0 Obj_0030E220_a0;
+typedef struct Obj_0030E290_a0 Obj_0030E290_a0;
+typedef struct Obj_0030E330_a0 Obj_0030E330_a0;
+typedef struct Obj_0030E3F0_a0 Obj_0030E3F0_a0;
+typedef struct Obj_0030E4D0_a0 Obj_0030E4D0_a0;
+typedef struct Obj_0030E5B0_a0 Obj_0030E5B0_a0;
+typedef struct Obj_0030E630_a0 Obj_0030E630_a0;
+typedef struct Obj_0030E690_a0 Obj_0030E690_a0;
+typedef struct Obj_0030E890_a0 Obj_0030E890_a0;
+typedef struct Obj_0030EAE0_a0 Obj_0030EAE0_a0;
+typedef struct Obj_0030EDA0_a0 Obj_0030EDA0_a0;
+typedef struct Obj_0030EFF0_a0 Obj_0030EFF0_a0;
+typedef struct Obj_0030F270_a0 Obj_0030F270_a0;
+typedef struct Obj_0030F350_a0 Obj_0030F350_a0;
+typedef struct Obj_0030F420_a0 Obj_0030F420_a0;
+typedef struct Obj_0030F560_a0 Obj_0030F560_a0;
+typedef struct Obj_0030F650_a0 Obj_0030F650_a0;
+typedef struct Obj_0030F790_a0 Obj_0030F790_a0;
+typedef struct Obj_0030F8D0_a0 Obj_0030F8D0_a0;
+typedef struct Obj_0030F9C0_a0 Obj_0030F9C0_a0;
+typedef struct Obj_0030FB00_a0 Obj_0030FB00_a0;
+typedef struct Obj_0030FF30_a0 Obj_0030FF30_a0;
+typedef struct Obj_00310080_a0 Obj_00310080_a0;
+typedef struct Obj_00310450_a0 Obj_00310450_a0;
+typedef struct Obj_00310640_a0 Obj_00310640_a0;
+typedef struct Obj_g004508F0 Obj_g004508F0;
+typedef struct Obj_g00450B60 Obj_g00450B60;
+typedef struct Obj_g005687D0 Obj_g005687D0;
+typedef struct Obj_g00568C90 Obj_g00568C90;
+typedef struct Obj_g0058A090 Obj_g0058A090;
+typedef struct OrderedResourceDescriptor OrderedResourceDescriptor;
+typedef struct OrderedResourceRecord OrderedResourceRecord;
+typedef struct OrderedResourceRecord_a0 OrderedResourceRecord_a0;
+typedef struct PassesCharacterRender PassesCharacterRender;
+typedef struct PlanetCollectionRecord PlanetCollectionRecord;
+typedef struct PlanetCollectionRecord_a2 PlanetCollectionRecord_a2;
+typedef struct PlanetCollectionRecords PlanetCollectionRecords;
+typedef struct PlanetContextResource PlanetContextResource;
+typedef struct PlanetElementRecord PlanetElementRecord;
+typedef struct PollCharacterRender PollCharacterRender;
+typedef struct PositiveDescriptorPattern PositiveDescriptorPattern;
+typedef struct PriorityOrderedRecord PriorityOrderedRecord;
+typedef struct Quaternion Quaternion;
+typedef struct QuaternionSandwichOptional QuaternionSandwichOptional;
+typedef struct QuaternionSandwichOptional_a0 QuaternionSandwichOptional_a0;
+typedef struct QuaternionSandwichOptional_a1 QuaternionSandwichOptional_a1;
+typedef struct QuaternionSandwichOptional_a3 QuaternionSandwichOptional_a3;
+typedef struct QuaternionTransformVu QuaternionTransformVu;
+typedef struct QueryCharacterAction QueryCharacterAction;
+typedef struct QueryCharacterAnimation QueryCharacterAnimation;
+typedef struct QueryCharacterAnimation2 QueryCharacterAnimation2;
+typedef struct QueryCharacterAnimation3 QueryCharacterAnimation3;
+typedef struct QueryCharacterAnimation4 QueryCharacterAnimation4;
+typedef struct QueryCharacterAnimation_a0 QueryCharacterAnimation_a0;
+typedef struct QueryCharacterCollision QueryCharacterCollision;
+typedef struct QueryCharacterRelative QueryCharacterRelative;
+typedef struct QueryCharacterRender QueryCharacterRender;
+typedef struct QueryCharacterScript QueryCharacterScript;
+typedef struct QueryCharacterScript2 QueryCharacterScript2;
+typedef struct QueryCharacterScript3 QueryCharacterScript3;
+typedef struct QueryCharacterScript4 QueryCharacterScript4;
+typedef struct QueryCharacterScript_a0 QueryCharacterScript_a0;
+typedef struct QueryCollisionHeight QueryCollisionHeight;
+typedef struct QueryCollisionSegment QueryCollisionSegment;
+typedef struct QueryRenderAnimation QueryRenderAnimation;
+typedef struct RaiseCharacterStatus RaiseCharacterStatus;
+typedef struct Rebuild Rebuild;
+typedef struct RebuildInputState RebuildInputState;
+typedef struct Rec Rec;
+typedef struct ReconcileAtrEffect ReconcileAtrEffect;
+typedef struct Record Record;
+typedef struct RecordCharacterAnimation RecordCharacterAnimation;
+typedef struct RecordMinus RecordMinus;
+typedef struct Record_4 Record_4;
+typedef struct RefreshCharacterRender RefreshCharacterRender;
+typedef struct RelocateMddResource RelocateMddResource;
+typedef struct RelocateResourceBlob RelocateResourceBlob;
+typedef struct RelocateResourceBlock RelocateResourceBlock;
+typedef struct RelocateResourceGraph RelocateResourceGraph;
+typedef struct RelocateResourceHeader RelocateResourceHeader;
+typedef struct RelocateResourceTree RelocateResourceTree;
+typedef struct Render Render;
+typedef struct RenderActiveList RenderActiveList;
+typedef struct RenderActiveListEntry RenderActiveListEntry;
+typedef struct RenderAnimationNode RenderAnimationNode;
+typedef struct RenderAnimationNode_a0 RenderAnimationNode_a0;
+typedef struct RenderColorRecord RenderColorRecord;
+typedef struct RenderContext RenderContext;
+typedef struct RenderEffect RenderEffect;
+typedef struct RenderFloatQuad RenderFloatQuad;
+typedef struct RenderGlobalScene RenderGlobalScene;
+typedef struct RenderHyperControl RenderHyperControl;
+typedef struct RenderNode RenderNode;
+typedef struct RenderParameterBlock RenderParameterBlock;
+typedef struct RenderPositionVector RenderPositionVector;
+typedef struct RenderRecordNode RenderRecordNode;
+typedef struct RenderRecordsSource RenderRecordsSource;
+typedef struct RenderResourceContext RenderResourceContext;
+typedef struct RenderResourceRecord RenderResourceRecord;
+typedef struct RenderResourceRecord_a1 RenderResourceRecord_a1;
+typedef struct RenderSceneResource RenderSceneResource;
+typedef struct RenderSceneTransition RenderSceneTransition;
+typedef struct RenderSceneTransition_a3 RenderSceneTransition_a3;
+typedef struct RenderStateRecord RenderStateRecord;
+typedef struct RenderTrackKey RenderTrackKey;
+typedef struct RenderTrackRecord RenderTrackRecord;
+typedef struct Render_a1 Render_a1;
+typedef struct Render_a3 Render_a3;
+typedef struct ReplaceScriptThread ReplaceScriptThread;
+typedef struct Resource Resource;
+typedef struct ResourceDescriptorRecord ResourceDescriptorRecord;
+typedef struct ResourceDescriptorRecord_20 ResourceDescriptorRecord_20;
+typedef struct ResourceDescriptorRecord_20_2C ResourceDescriptorRecord_20_2C;
+typedef struct ResourceDescriptorStorage ResourceDescriptorStorage;
+typedef struct ResourceHeader ResourceHeader;
+typedef struct ResourceTransformMatrix ResourceTransformMatrix;
+typedef struct ResourceTransformObject ResourceTransformObject;
+typedef struct ResourceTranslationContext ResourceTranslationContext;
+typedef struct ResourceTreeCharacter ResourceTreeCharacter;
+typedef struct ResourceTreeCharacter_a1 ResourceTreeCharacter_a1;
+typedef struct Resource_30 Resource_30;
+typedef struct Resource_a1 Resource_a1;
+typedef struct RollCharacterAnimation RollCharacterAnimation;
+typedef struct SampleDualKeyframe SampleDualKeyframe;
+typedef struct SampleDualKeyframe_a1 SampleDualKeyframe_a1;
+typedef struct SampleEffectTrack SampleEffectTrack;
+typedef struct SampleKeyframeCurve SampleKeyframeCurve;
+typedef struct SampleMotionParameter SampleMotionParameter;
+typedef struct SampleRenderEffect SampleRenderEffect;
+typedef struct SampleRenderEffect2 SampleRenderEffect2;
+typedef struct SampleRenderEffect_a1 SampleRenderEffect_a1;
+typedef struct SampleRenderSegment SampleRenderSegment;
+typedef struct SampleRenderTrack SampleRenderTrack;
+typedef struct SampleRenderTrack2 SampleRenderTrack2;
+typedef struct SampleRenderTrack3 SampleRenderTrack3;
+typedef struct SampleRenderTrack_a0 SampleRenderTrack_a0;
+typedef struct SampleRenderTrack_a1 SampleRenderTrack_a1;
+typedef struct SampleShortTime SampleShortTime;
+typedef struct SampleTransformChannel SampleTransformChannel;
+typedef struct SampleTransformChannel_a1 SampleTransformChannel_a1;
+typedef struct SampleTransformChannel_a2 SampleTransformChannel_a2;
+typedef struct Scene Scene;
+typedef struct SceneEffectRender SceneEffectRender;
+typedef struct SceneEffectRender_30 SceneEffectRender_30;
+typedef struct SceneEffectTrack SceneEffectTrack;
+typedef struct SceneFollowupCallback SceneFollowupCallback;
+typedef struct SceneRenderDma SceneRenderDma;
+typedef struct SceneRenderState SceneRenderState;
+typedef struct SceneRuntimeHandoff SceneRuntimeHandoff;
+typedef struct SceneRuntimeResource SceneRuntimeResource;
+typedef struct SceneTransitionCallback SceneTransitionCallback;
+typedef struct SceneTransitionOverlay SceneTransitionOverlay;
+typedef struct SceneTransitionOverlay2 SceneTransitionOverlay2;
+typedef struct SceneTransitionOverlay3 SceneTransitionOverlay3;
+typedef struct SceneTransitionOverlay4 SceneTransitionOverlay4;
+typedef struct SceneTransitionOverlay5 SceneTransitionOverlay5;
+typedef struct SceneTransitionOverlay_a0 SceneTransitionOverlay_a0;
+typedef struct ScreenVibrationController ScreenVibrationController;
+typedef struct ScreenVibrationController2 ScreenVibrationController2;
+typedef struct ScreenVibrationController_a0 ScreenVibrationController_a0;
+typedef struct Script Script;
+typedef struct ScriptAudioRoute ScriptAudioRoute;
+typedef struct ScriptFloatOperand ScriptFloatOperand;
+typedef struct ScriptForward ScriptForward;
+typedef struct ScriptForward_a1 ScriptForward_a1;
+typedef struct ScriptOperandFloat ScriptOperandFloat;
+typedef struct ScriptOperandToken ScriptOperandToken;
+typedef struct ScriptOperandToken10 ScriptOperandToken10;
+typedef struct ScriptOperandToken11 ScriptOperandToken11;
+typedef struct ScriptOperandToken12 ScriptOperandToken12;
+typedef struct ScriptOperandToken13 ScriptOperandToken13;
+typedef struct ScriptOperandToken14 ScriptOperandToken14;
+typedef struct ScriptOperandToken15 ScriptOperandToken15;
+typedef struct ScriptOperandToken16 ScriptOperandToken16;
+typedef struct ScriptOperandToken17 ScriptOperandToken17;
+typedef struct ScriptOperandToken18 ScriptOperandToken18;
+typedef struct ScriptOperandToken2 ScriptOperandToken2;
+typedef struct ScriptOperandToken3 ScriptOperandToken3;
+typedef struct ScriptOperandToken4 ScriptOperandToken4;
+typedef struct ScriptOperandToken5 ScriptOperandToken5;
+typedef struct ScriptOperandToken6 ScriptOperandToken6;
+typedef struct ScriptOperandToken7 ScriptOperandToken7;
+typedef struct ScriptOperandToken8 ScriptOperandToken8;
+typedef struct ScriptOperandToken9 ScriptOperandToken9;
+typedef struct ScriptRouteState ScriptRouteState;
+typedef struct ScriptVmContext ScriptVmContext;
+typedef struct ScriptVmThread ScriptVmThread;
+typedef struct ScriptVmThread_a0 ScriptVmThread_a0;
+typedef struct ShortTimeTrack ShortTimeTrack;
+typedef struct ShortTimeTrack_a0 ShortTimeTrack_a0;
+typedef struct Shot Shot;
+typedef struct Shot_78 Shot_78;
+typedef struct ShouldCharacterAnimation ShouldCharacterAnimation;
+typedef struct SignedMotionKey SignedMotionKey;
+typedef struct SignedMotionKey_a0 SignedMotionKey_a0;
+typedef struct SimulateCharacterCloth SimulateCharacterCloth;
+typedef struct SnapshotCharacterAnimation SnapshotCharacterAnimation;
+typedef struct SolveMotionChain SolveMotionChain;
+typedef struct SpawnScriptChild SpawnScriptChild;
+typedef struct SpecialCharacterMotion SpecialCharacterMotion;
+typedef struct StoryHandoff StoryHandoff;
+typedef struct Tcb Tcb;
+typedef struct TcbCallbackSource TcbCallbackSource;
+typedef struct TcbRecord TcbRecord;
+typedef struct TickFade TickFade;
+typedef struct TickSceneEffect TickSceneEffect;
+typedef struct TickSceneEffect2 TickSceneEffect2;
+typedef struct TickSceneEffect3 TickSceneEffect3;
+typedef struct TickSceneEffect4 TickSceneEffect4;
+typedef struct TickSceneEffect5 TickSceneEffect5;
+typedef struct TickSceneEffect_a0 TickSceneEffect_a0;
+typedef struct TickSceneRuntime TickSceneRuntime;
+typedef struct TransferCharacterModel TransferCharacterModel;
+typedef struct TransferCharacterModel_a1 TransferCharacterModel_a1;
+typedef struct Transform Transform;
+typedef struct TransformChannelKey TransformChannelKey;
+typedef struct TransformChannelSample TransformChannelSample;
+typedef struct TransformMatrixContext TransformMatrixContext;
+typedef struct TransformMatrixContext_a2 TransformMatrixContext_a2;
+typedef struct TransformPositionRejected TransformPositionRejected;
+typedef struct TransformRecord50 TransformRecord50;
+typedef struct TransformRecordSelection TransformRecordSelection;
+typedef struct TransformResourceList TransformResourceList;
+typedef struct TransformResourcePackets TransformResourcePackets;
+typedef struct TransformSceneMatrix TransformSceneMatrix;
+typedef struct TransformSceneMatrix_a1 TransformSceneMatrix_a1;
+typedef struct TransformView TransformView;
+typedef struct Transition Transition;
+typedef struct Transition2 Transition2;
+typedef struct Transition3 Transition3;
+typedef struct Transition4 Transition4;
+typedef struct Transition5 Transition5;
+typedef struct Transition6 Transition6;
+typedef struct Transition7 Transition7;
+typedef struct Transition8 Transition8;
+typedef struct TransitionSceneRuntime TransitionSceneRuntime;
+typedef struct Transition_a0 Transition_a0;
+typedef struct UnlinkRecycleAnimation UnlinkRecycleAnimation;
+typedef struct UnlinkTcbRecord UnlinkTcbRecord;
+typedef struct ViewMatrixDirection ViewMatrixDirection;
+typedef struct ViewTransformParameters ViewTransformParameters;
+typedef struct ViewportTransformMatrix ViewportTransformMatrix;
+typedef struct ViewportTransformMatrix_a1 ViewportTransformMatrix_a1;
+typedef struct VuMatrixStack VuMatrixStack;
+typedef struct WeightedVecState WeightedVecState;
+typedef struct YieldScriptThread YieldScriptThread;
+
+/* 0x64 bytes; used by 1 functions; e.g. arg:001C21C0:arg0 */
+struct AdjacentDescriptorPattern {
+    u8 pad_0[0x50];
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0xc];
+    s32 unk_60; /* 0x60 */
+};
+typedef char dbz_size_check_AdjacentDescriptorPattern[1 - 2 * (sizeof(AdjacentDescriptorPattern) != 0x64)];
+
+/* 0x418 bytes; used by 1 functions; e.g. arg:001C2340:arg0 */
+struct AdjacentMinusDescriptor {
+    u8 pad_0[0x50];
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s32 unk_58; /* 0x58 */
+    u8 pad_5C[0x3b8];
+    s32 unk_414; /* 0x414 */
+};
+typedef char dbz_size_check_AdjacentMinusDescriptor[1 - 2 * (sizeof(AdjacentMinusDescriptor) != 0x418)];
+
+/* 0x130 bytes; used by 1 functions; e.g. ret:0012F230@001303E0 */
+struct AlignedBlock {
+    s128 unk_0; /* 0x0 */
+    s128 unk_10; /* 0x10 */
+    s128 unk_20; /* 0x20 */
+    s128 unk_30; /* 0x30 */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s64 unk_48; /* 0x48 */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s64 unk_58; /* 0x58 */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s64 unk_68; /* 0x68 */
+    s32 unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    s64 unk_78; /* 0x78 */
+    s32 unk_80; /* 0x80 */
+    s32 unk_84; /* 0x84 */
+    s64 unk_88; /* 0x88 */
+    s32 unk_90; /* 0x90 */
+    s32 unk_94; /* 0x94 */
+    s64 unk_98; /* 0x98 */
+    s32 unk_A0; /* 0xa0 */
+    s32 unk_A4; /* 0xa4 */
+    s64 unk_A8; /* 0xa8 */
+    s32 unk_B0; /* 0xb0 */
+    s32 unk_B4; /* 0xb4 */
+    s64 unk_B8; /* 0xb8 */
+    s64 unk_C0; /* 0xc0 */
+    s64 unk_C8; /* 0xc8 */
+    s64 unk_D0; /* 0xd0 */
+    s64 unk_D8; /* 0xd8 */
+    s64 unk_E0; /* 0xe0 */
+    s64 unk_E8; /* 0xe8 */
+    s32 unk_F0; /* 0xf0 */
+    u8 pad_F4[0x4];
+    s64 unk_F8; /* 0xf8 */
+    s16 unk_100; /* 0x100 */
+    s16 unk_102; /* 0x102 */
+    s32 unk_104; /* 0x104 */
+    s64 unk_108; /* 0x108 */
+    s8 unk_110; /* 0x110 */
+    s8 unk_111; /* 0x111 */
+    s8 unk_112; /* 0x112 */
+    s8 unk_113; /* 0x113 */
+    s32 unk_114; /* 0x114 */
+    s64 unk_118; /* 0x118 */
+    s16 unk_120; /* 0x120 */
+    s16 unk_122; /* 0x122 */
+    s32 unk_124; /* 0x124 */
+    s64 unk_128; /* 0x128 */
+};
+typedef char dbz_size_check_AlignedBlock[1 - 2 * (sizeof(AlignedBlock) != 0x130)];
+
+/* 0x8 bytes; used by 1 functions; e.g. ret:0012F230@00210C20, ret:0012F230@00210C20[0x4], ret:0012F230@00210C20[0x4][0x4] */
+struct AlignedBlock10 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_AlignedBlock10[1 - 2 * (sizeof(AlignedBlock10) != 0x8)];
+
+/* 0x2c bytes; used by 1 functions; e.g. ret:0012F230@0022C1D0 */
+struct AlignedBlock11 {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x20];
+    f32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_AlignedBlock11[1 - 2 * (sizeof(AlignedBlock11) != 0x2c)];
+
+/* 0xa0 bytes; used by 1 functions; e.g. ret:0012F230@002E1DF0 */
+struct AlignedBlock12 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x8];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s64 unk_18; /* 0x18 */
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    s64 unk_28; /* 0x28 */
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s64 unk_38; /* 0x38 */
+    s64 unk_40; /* 0x40 */
+    u8 pad_48[0x8];
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s64 unk_58; /* 0x58 */
+    s64 unk_60; /* 0x60 */
+    s64 unk_68; /* 0x68 */
+    s64 unk_70; /* 0x70 */
+    s64 unk_78; /* 0x78 */
+    s64 unk_80; /* 0x80 */
+    s64 unk_88; /* 0x88 */
+    s64 unk_90; /* 0x90 */
+    s64 unk_98; /* 0x98 */
+};
+typedef char dbz_size_check_AlignedBlock12[1 - 2 * (sizeof(AlignedBlock12) != 0xa0)];
+
+/* 0x60 bytes; used by 1 functions; e.g. ret:0012F230@001308A0 */
+struct AlignedBlock2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s128 unk_10; /* 0x10 */
+    u8 pad_20[0x8];
+    s64 unk_28; /* 0x28 */
+    s64 unk_30; /* 0x30 */
+    s64 unk_38; /* 0x38 */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s64 unk_48; /* 0x48 */
+    s64 unk_50; /* 0x50 */
+    s64 unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_AlignedBlock2[1 - 2 * (sizeof(AlignedBlock2) != 0x60)];
+
+/* 0x60 bytes; used by 1 functions; e.g. ret:0012F230@00130AE0 */
+struct AlignedBlock3 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s128 unk_10; /* 0x10 */
+    u8 pad_20[0x8];
+    s64 unk_28; /* 0x28 */
+    s64 unk_30; /* 0x30 */
+    s64 unk_38; /* 0x38 */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s64 unk_48; /* 0x48 */
+    s64 unk_50; /* 0x50 */
+    s64 unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_AlignedBlock3[1 - 2 * (sizeof(AlignedBlock3) != 0x60)];
+
+/* 0x100 bytes; used by 1 functions; e.g. ret:0012F230@00131200 */
+struct AlignedBlock4 {
+    s128 unk_0; /* 0x0 */
+    s128 unk_10; /* 0x10 */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s64 unk_28; /* 0x28 */
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s64 unk_38; /* 0x38 */
+    s64 unk_40; /* 0x40 */
+    s64 unk_48; /* 0x48 */
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s64 unk_58; /* 0x58 */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s64 unk_68; /* 0x68 */
+    s32 unk_70; /* 0x70 */
+    u8 pad_74[0x4];
+    s64 unk_78; /* 0x78 */
+    s64 unk_80; /* 0x80 */
+    s64 unk_88; /* 0x88 */
+    s32 unk_90; /* 0x90 */
+    u8 pad_94[0x4];
+    s64 unk_98; /* 0x98 */
+    s64 unk_A0; /* 0xa0 */
+    s64 unk_A8; /* 0xa8 */
+    s64 unk_B0; /* 0xb0 */
+    s64 unk_B8; /* 0xb8 */
+    s64 unk_C0; /* 0xc0 */
+    s64 unk_C8; /* 0xc8 */
+    s64 unk_D0; /* 0xd0 */
+    s64 unk_D8; /* 0xd8 */
+    s64 unk_E0; /* 0xe0 */
+    s64 unk_E8; /* 0xe8 */
+    s64 unk_F0; /* 0xf0 */
+    s64 unk_F8; /* 0xf8 */
+};
+typedef char dbz_size_check_AlignedBlock4[1 - 2 * (sizeof(AlignedBlock4) != 0x100)];
+
+/* 0x100 bytes; used by 1 functions; e.g. ret:0012F230@00131700 */
+struct AlignedBlock5 {
+    s128 unk_0; /* 0x0 */
+    s128 unk_10; /* 0x10 */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s64 unk_28; /* 0x28 */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s64 unk_38; /* 0x38 */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s64 unk_48; /* 0x48 */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s64 unk_58; /* 0x58 */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s64 unk_68; /* 0x68 */
+    s32 unk_70; /* 0x70 */
+    u8 pad_74[0x4];
+    s64 unk_78; /* 0x78 */
+    s64 unk_80; /* 0x80 */
+    s64 unk_88; /* 0x88 */
+    s32 unk_90; /* 0x90 */
+    s32 unk_94; /* 0x94 */
+    s64 unk_98; /* 0x98 */
+    s32 unk_A0; /* 0xa0 */
+    u8 pad_A4[0x4];
+    s64 unk_A8; /* 0xa8 */
+    s32 unk_B0; /* 0xb0 */
+    u8 pad_B4[0x4];
+    s64 unk_B8; /* 0xb8 */
+    s32 unk_C0; /* 0xc0 */
+    u8 pad_C4[0x4];
+    s64 unk_C8; /* 0xc8 */
+    s32 unk_D0; /* 0xd0 */
+    u8 pad_D4[0x4];
+    s64 unk_D8; /* 0xd8 */
+    s32 unk_E0; /* 0xe0 */
+    u8 pad_E4[0x4];
+    s64 unk_E8; /* 0xe8 */
+    s32 unk_F0; /* 0xf0 */
+    s32 unk_F4; /* 0xf4 */
+    s64 unk_F8; /* 0xf8 */
+};
+typedef char dbz_size_check_AlignedBlock5[1 - 2 * (sizeof(AlignedBlock5) != 0x100)];
+
+/* 0x40 bytes; used by 1 functions; e.g. ret:0012F230@00133780 */
+struct AlignedBlock6 {
+    s64 unk_0; /* 0x0 */
+    s64 unk_8; /* 0x8 */
+    s128 unk_10; /* 0x10 */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s64 unk_28; /* 0x28 */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s64 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_AlignedBlock6[1 - 2 * (sizeof(AlignedBlock6) != 0x40)];
+
+/* 0x70 bytes; used by 1 functions; e.g. ret:0012F230@00133B50 */
+struct AlignedBlock7 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+    u8 pad_54[0xc];
+    s16 unk_60; /* 0x60 */
+    s16 unk_62; /* 0x62 */
+    s32 unk_64; /* 0x64 */
+    s64 unk_68; /* 0x68 */
+};
+typedef char dbz_size_check_AlignedBlock7[1 - 2 * (sizeof(AlignedBlock7) != 0x70)];
+
+/* 0x10 bytes; used by 1 functions; e.g. ret:0012F230@002009B0, ret:0012F230@002009B0[0x10] */
+struct AlignedBlock8 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_AlignedBlock8[1 - 2 * (sizeof(AlignedBlock8) != 0x10)];
+
+/* 0x8 bytes; used by 1 functions; e.g. ret:0012F230@00210240, ret:0012F230@00210240[0x4], ret:0012F230@00210240[0x4][0x4] */
+struct AlignedBlock9 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_AlignedBlock9[1 - 2 * (sizeof(AlignedBlock9) != 0x8)];
+
+/* 0x18 bytes; used by 1 functions; e.g. ret:0012F260, g:0047022C>0x0, arg:001A4AF0:arg0>0x260 */
+struct AlignedBlock_ret {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_AlignedBlock_ret[1 - 2 * (sizeof(AlignedBlock_ret) != 0x18)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:00219E70:arg0 */
+struct AnimationEventSelector {
+    s16 unk_0; /* 0x0 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_AnimationEventSelector[1 - 2 * (sizeof(AnimationEventSelector) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:00219CF0:arg0 */
+struct AnimationEventSubscription {
+    u8 pad_0[0x2];
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_AnimationEventSubscription[1 - 2 * (sizeof(AnimationEventSubscription) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:0021A030:arg0 */
+struct AnimationEventSubscription_a0 {
+    u16 unk_0; /* 0x0 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_AnimationEventSubscription_a0[1 - 2 * (sizeof(AnimationEventSubscription_a0) != 0x4)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001CFB80:arg0 */
+struct AppendCharacterAnimation {
+    u8 pad_0[0x2];
+    s16 unk_2; /* 0x2 */
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_AppendCharacterAnimation[1 - 2 * (sizeof(AppendCharacterAnimation) != 0x8)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:0022CF70:arg0 */
+struct AppendRenderRecord {
+    u8 pad_0[0x28];
+    f32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_AppendRenderRecord[1 - 2 * (sizeof(AppendRenderRecord) != 0x2c)];
+
+/* 0x2c bytes; used by 2 functions; e.g. arg:00139090:arg1, lvar:00138390:0xd4, lvar:00138390:0xd8 */
+struct AppendResourceState {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+    s8 * unk_18; /* 0x18 */
+    u8 pad_1C[0xc];
+    s32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_AppendResourceState[1 - 2 * (sizeof(AppendResourceState) != 0x2c)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:00137560:arg1 */
+struct AppendVuRender {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_AppendVuRender[1 - 2 * (sizeof(AppendVuRender) != 0x8)];
+
+/* 0x2f bytes; used by 1 functions; e.g. arg:001D4850:arg0 */
+struct AreCharacterAuxiliary {
+    u8 pad_0[0x2c];
+    s8 unk_2C; /* 0x2c */
+    s8 unk_2D; /* 0x2d */
+    s8 unk_2E; /* 0x2e */
+};
+typedef char dbz_size_check_AreCharacterAuxiliary[1 - 2 * (sizeof(AreCharacterAuxiliary) != 0x2f)];
+
+/* 0x74 bytes; used by 1 functions; e.g. arg:0021A930:arg0 */
+struct AsyncCleanupCallback {
+    u8 pad_0[0x72];
+    s16 unk_72; /* 0x72 */
+};
+typedef char dbz_size_check_AsyncCleanupCallback[1 - 2 * (sizeof(AsyncCleanupCallback) != 0x74)];
+
+/* 0x74 bytes; used by 1 functions; e.g. arg:0021A970:arg0 */
+struct AsyncManagerCallback {
+    u8 pad_0[0x72];
+    s16 unk_72; /* 0x72 */
+};
+typedef char dbz_size_check_AsyncManagerCallback[1 - 2 * (sizeof(AsyncManagerCallback) != 0x74)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0021A950:arg0 */
+struct AsyncTcbFrame {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_AsyncTcbFrame[1 - 2 * (sizeof(AsyncTcbFrame) != 0x34)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:0021AA50:arg0, stack:0021AE10:0x20, stack:0021AEE0:0x30 */
+struct AsyncThroughManager {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    u8 pad_34[0x2c];
+};
+typedef char dbz_size_check_AsyncThroughManager[1 - 2 * (sizeof(AsyncThroughManager) != 0x60)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002C6930:arg0 */
+struct AtrEffect {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x10];
+    f32 unk_20; /* 0x20 */
+    u8 pad_24[0x14];
+    s16 unk_38; /* 0x38 */
+    u8 pad_3A[0x4];
+    s16 unk_3E; /* 0x3e */
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0x18];
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0x2];
+};
+typedef char dbz_size_check_AtrEffect[1 - 2 * (sizeof(AtrEffect) != 0x60)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002C9950:arg0 */
+struct AtrEffect10 {
+    u8 pad_0[0x18];
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x22];
+    s16 unk_3E; /* 0x3e */
+};
+typedef char dbz_size_check_AtrEffect10[1 - 2 * (sizeof(AtrEffect10) != 0x40)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002C99E0:arg0 */
+struct AtrEffect11 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x14];
+    s32 unk_24; /* 0x24 */
+    u8 pad_28[0x8];
+    s64 unk_30; /* 0x30 */
+    u8 pad_38[0x6];
+    s16 unk_3E; /* 0x3e */
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0xc];
+    s64 unk_50; /* 0x50 */
+    u8 pad_58[0x4];
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0x2];
+};
+typedef char dbz_size_check_AtrEffect11[1 - 2 * (sizeof(AtrEffect11) != 0x60)];
+
+/* 0x88 bytes; used by 1 functions; e.g. arg:002C9EF0:arg0, ret:00215320>0x20, arg:002525A0:arg1>0x24 */
+struct AtrEffect12 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    ResourceDescriptorRecord_20_2C * unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x28];
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s16 unk_68; /* 0x68 */
+    u8 pad_6A[0x1a];
+    s16 unk_84; /* 0x84 */
+    u8 pad_86[0x2];
+};
+typedef char dbz_size_check_AtrEffect12[1 - 2 * (sizeof(AtrEffect12) != 0x88)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002C6BF0:arg0 */
+struct AtrEffect2 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x20];
+    s64 unk_30; /* 0x30 */
+    u8 pad_38[0x6];
+    s16 unk_3E; /* 0x3e */
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0xc];
+    s64 unk_50; /* 0x50 */
+    u8 pad_58[0x4];
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0x2];
+};
+typedef char dbz_size_check_AtrEffect2[1 - 2 * (sizeof(AtrEffect2) != 0x60)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002C72E0:arg0 */
+struct AtrEffect3 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    Transform * unk_14; /* 0x14 */
+    u8 pad_18[0x8];
+    f32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    u8 pad_28[0x10];
+    s16 unk_38; /* 0x38 */
+    u8 pad_3A[0x4];
+    s16 unk_3E; /* 0x3e */
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0x18];
+    s16 unk_5C; /* 0x5c */
+    s16 unk_5E; /* 0x5e */
+};
+typedef char dbz_size_check_AtrEffect3[1 - 2 * (sizeof(AtrEffect3) != 0x60)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002C7C50:arg0 */
+struct AtrEffect4 {
+    u8 pad_0[0x18];
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x22];
+    s16 unk_3E; /* 0x3e */
+};
+typedef char dbz_size_check_AtrEffect4[1 - 2 * (sizeof(AtrEffect4) != 0x40)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002C7CE0:arg0 */
+struct AtrEffect5 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x10];
+    s32 unk_24; /* 0x24 */
+    u8 pad_28[0x8];
+    s64 unk_30; /* 0x30 */
+    u8 pad_38[0x6];
+    s16 unk_3E; /* 0x3e */
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0xc];
+    s64 unk_50; /* 0x50 */
+    u8 pad_58[0x4];
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0x2];
+};
+typedef char dbz_size_check_AtrEffect5[1 - 2 * (sizeof(AtrEffect5) != 0x60)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002C8670:arg0 */
+struct AtrEffect6 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x10];
+    f32 unk_20; /* 0x20 */
+    u8 pad_24[0x14];
+    s16 unk_38; /* 0x38 */
+    u8 pad_3A[0x4];
+    s16 unk_3E; /* 0x3e */
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0x18];
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0x2];
+};
+typedef char dbz_size_check_AtrEffect6[1 - 2 * (sizeof(AtrEffect6) != 0x60)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002C88A0:arg0 */
+struct AtrEffect7 {
+    u8 pad_0[0x18];
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x22];
+    s16 unk_3E; /* 0x3e */
+};
+typedef char dbz_size_check_AtrEffect7[1 - 2 * (sizeof(AtrEffect7) != 0x40)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002C8930:arg0 */
+struct AtrEffect8 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x20];
+    s64 unk_30; /* 0x30 */
+    u8 pad_38[0x6];
+    s16 unk_3E; /* 0x3e */
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0xc];
+    s64 unk_50; /* 0x50 */
+    u8 pad_58[0x4];
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0x2];
+};
+typedef char dbz_size_check_AtrEffect8[1 - 2 * (sizeof(AtrEffect8) != 0x60)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002C9120:arg0 */
+struct AtrEffect9 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x10];
+    f32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    u8 pad_28[0x10];
+    s16 unk_38; /* 0x38 */
+    u8 pad_3A[0x4];
+    s16 unk_3E; /* 0x3e */
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0x18];
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0x2];
+};
+typedef char dbz_size_check_AtrEffect9[1 - 2 * (sizeof(AtrEffect9) != 0x60)];
+
+/* 0x24 bytes; used by 1 functions; e.g. arg:002C9AF0:arg0 */
+struct AtrEffectRetirement {
+    u8 pad_0[0x20];
+    s8 * unk_20; /* 0x20 */
+};
+typedef char dbz_size_check_AtrEffectRetirement[1 - 2 * (sizeof(AtrEffectRetirement) != 0x24)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002C6B60:arg0 */
+struct AtrEffect_a0 {
+    u8 pad_0[0x18];
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x22];
+    s16 unk_3E; /* 0x3e */
+};
+typedef char dbz_size_check_AtrEffect_a0[1 - 2 * (sizeof(AtrEffect_a0) != 0x40)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002C9EF0:arg1 */
+struct AtrEffect_a1 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    u8 pad_18[0x8];
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    u8 pad_28[0x4];
+    s16 unk_2C; /* 0x2c */
+    s16 unk_2E; /* 0x2e */
+};
+typedef char dbz_size_check_AtrEffect_a1[1 - 2 * (sizeof(AtrEffect_a1) != 0x30)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:0012D2E0:arg2, arg:0012D2E0:arg2[0x4] */
+struct AudioRoutes {
+    s16 unk_0; /* 0x0 */
+    u16 unk_2; /* 0x2 */
+};
+typedef char dbz_size_check_AudioRoutes[1 - 2 * (sizeof(AudioRoutes) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:00219BC0:arg0 */
+struct AverageAnimationEvent {
+    u8 pad_0[0x2];
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_AverageAnimationEvent[1 - 2 * (sizeof(AverageAnimationEvent) != 0x4)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EAE70:arg0 */
+struct BranchHandoff {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_BranchHandoff[1 - 2 * (sizeof(BranchHandoff) != 0x20)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:001F5F50:arg0 */
+struct CallbackRecordAddress {
+    u8 pad_0[0x24];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_CallbackRecordAddress[1 - 2 * (sizeof(CallbackRecordAddress) != 0x2c)];
+
+/* 0x2014 bytes; used by 54 functions; e.g. arg:001B1E80:arg0, arg:001C8050:arg0, arg:001C80E0:arg0 */
+struct Character {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x28];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0x88];
+    s32 unk_D0; /* 0xd0 */
+    s32 unk_D4; /* 0xd4 */
+    s32 unk_D8; /* 0xd8 */
+    s32 unk_DC; /* 0xdc */
+    u8 pad_E0[0x20];
+    s32 unk_100; /* 0x100 */
+    f32 unk_104; /* 0x104 */
+    s32 unk_108; /* 0x108 */
+    u8 pad_10C[0x18];
+    s32 unk_124; /* 0x124 */
+    u8 pad_128[0x528];
+    s32 unk_650; /* 0x650 */
+    u8 pad_654[0x4];
+    s32 unk_658; /* 0x658 */
+    u8 pad_65C[0x514];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x8];
+    s32 unk_B7C; /* 0xb7c */
+    u8 pad_B80[0x8];
+    s8 * unk_B88; /* 0xb88 */
+    u8 pad_B8C[0x10];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x4];
+    s32 unk_BA4; /* 0xba4 */
+    s32 unk_BA8; /* 0xba8 */
+    u8 pad_BAC[0x4];
+    s8 * unk_BB0; /* 0xbb0 */
+    u8 pad_BB4[0xf8];
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x540];
+    s32 unk_11FC; /* 0x11fc */
+    u8 pad_1200[0x150];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x3ca];
+    s32 unk_1770; /* 0x1770 */
+    u8 pad_1774[0x2c];
+    s8 * unk_17A0; /* 0x17a0 */
+    s32 unk_17A4; /* 0x17a4 */
+    s32 unk_17A8; /* 0x17a8 */
+    u8 pad_17AC[0x24];
+    f32 unk_17D0; /* 0x17d0 */
+    u8 pad_17D4[0x10];
+    f32 unk_17E4; /* 0x17e4 */
+    u8 pad_17E8[0x4];
+    s32 unk_17EC; /* 0x17ec */
+    u8 pad_17F0[0x20];
+    s32 unk_1810; /* 0x1810 */
+    s32 unk_1814; /* 0x1814 */
+    u8 pad_1818[0x4];
+    s16 unk_181C; /* 0x181c */
+    s16 unk_181E; /* 0x181e */
+    u8 pad_1820[0x8];
+    s32 unk_1828; /* 0x1828 */
+    s32 unk_182C; /* 0x182c */
+    u8 pad_1830[0x4];
+    f32 unk_1834; /* 0x1834 */
+    f32 unk_1838; /* 0x1838 */
+    s8 unk_183C; /* 0x183c */
+    u8 pad_183D[0x27];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x3c];
+    f32 unk_18A4; /* 0x18a4 */
+    u8 pad_18A8[0x1b0];
+    s16 unk_1A58; /* 0x1a58 */
+    s16 unk_1A5A; /* 0x1a5a */
+    s16 unk_1A5C; /* 0x1a5c */
+    u8 pad_1A5E[0x5e];
+    s16 unk_1ABC; /* 0x1abc */
+    u8 pad_1ABE[0xa];
+    s8 * unk_1AC8; /* 0x1ac8 */
+    u8 pad_1ACC[0x2];
+    s16 unk_1ACE; /* 0x1ace */
+    s16 unk_1AD0; /* 0x1ad0 */
+    u8 pad_1AD2[0x4];
+    s16 unk_1AD6; /* 0x1ad6 */
+    s32 unk_1AD8; /* 0x1ad8 */
+    s32 unk_1ADC; /* 0x1adc */
+    u8 pad_1AE0[0x214];
+    s8 * unk_1CF4; /* 0x1cf4 */
+    s8 * unk_1CF8; /* 0x1cf8 */
+    s32 unk_1CFC; /* 0x1cfc */
+    u8 pad_1D00[0xb4];
+    u16 unk_1DB4; /* 0x1db4 */
+    u8 pad_1DB6[0x142];
+    File * unk_1EF8; /* 0x1ef8 */
+    u8 pad_1EFC[0xfc];
+    s8 unk_1FF8; /* 0x1ff8 */
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0xb];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Character[1 - 2 * (sizeof(Character) != 0x2014)];
+
+/* 0x2010 bytes; used by 18 functions; e.g. arg:001E3C70:arg0, arg:00248E00:arg2, arg:00249100:arg2 */
+struct Character2 {
+    u8 pad_0[0x774];
+    f32 unk_774; /* 0x774 */
+    u8 pad_778[0x410];
+    s8 * unk_B88; /* 0xb88 */
+    u8 pad_B8C[0x10];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x7b0];
+    s32 unk_1350; /* 0x1350 */
+    Character2 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x44c];
+    s16 unk_17A4; /* 0x17a4 */
+    u8 pad_17A6[0x72];
+    f32 unk_1818; /* 0x1818 */
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x86];
+    f32 unk_18A4; /* 0x18a4 */
+    u8 pad_18A8[0x454];
+    s32 unk_1CFC; /* 0x1cfc */
+    u8 pad_1D00[0x2f8];
+    s8 unk_1FF8; /* 0x1ff8 */
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x14];
+    s8 unk_200E; /* 0x200e */
+    u8 pad_200F[0x1];
+};
+typedef char dbz_size_check_Character2[1 - 2 * (sizeof(Character2) != 0x2010)];
+
+/* 0x201c bytes; used by 16 functions; e.g. arg:001B24E0:arg0, arg:001BBC60:arg0, arg:001D9290:arg0 */
+struct Character3 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x40];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb28];
+    s32 unk_B70; /* 0xb70 */
+    s8 * unk_B74; /* 0xb74 */
+    u8 pad_B78[0x24];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x4];
+    s32 unk_BA4; /* 0xba4 */
+    s32 unk_BA8; /* 0xba8 */
+    u8 pad_BAC[0x8];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xa0];
+    s32 unk_C58; /* 0xc58 */
+    u8 pad_C5C[0x8];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x34];
+    s32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x4];
+    f32 unk_CA4; /* 0xca4 */
+    f32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x1];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0x692];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0xe];
+    s32 unk_13B4; /* 0x13b4 */
+    u8 pad_13B8[0x3b8];
+    s32 unk_1770; /* 0x1770 */
+    u8 pad_1774[0x2c];
+    s8 * unk_17A0; /* 0x17a0 */
+    u8 pad_17A4[0x8];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0xc];
+    f32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x4];
+    f32 unk_17C4; /* 0x17c4 */
+    u8 pad_17C8[0x54];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x26];
+    f32 unk_1844; /* 0x1844 */
+    f32 unk_1848; /* 0x1848 */
+    u8 pad_184C[0x14];
+    f32 unk_1860; /* 0x1860 */
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x78];
+    s32 unk_18E0; /* 0x18e0 */
+    u8 pad_18E4[0x104];
+    s16 unk_19E8; /* 0x19e8 */
+    s16 unk_19EA; /* 0x19ea */
+    s16 unk_19EC; /* 0x19ec */
+    s16 unk_19EE; /* 0x19ee */
+    s16 unk_19F0; /* 0x19f0 */
+    u8 pad_19F2[0x66];
+    s16 unk_1A58; /* 0x1a58 */
+    s16 unk_1A5A; /* 0x1a5a */
+    s16 unk_1A5C; /* 0x1a5c */
+    u8 pad_1A5E[0x12];
+    s32 unk_1A70; /* 0x1a70 */
+    u8 pad_1A74[0x30];
+    s32 unk_1AA4; /* 0x1aa4 */
+    u8 pad_1AA8[0x248];
+    s32 unk_1CF0; /* 0x1cf0 */
+    u8 pad_1CF4[0x4];
+    s8 * unk_1CF8; /* 0x1cf8 */
+    u8 pad_1CFC[0xb8];
+    u16 unk_1DB4; /* 0x1db4 */
+    u8 pad_1DB6[0x202];
+    f32 unk_1FB8; /* 0x1fb8 */
+    u8 pad_1FBC[0x7];
+    s8 unk_1FC3; /* 0x1fc3 */
+    u8 pad_1FC4[0x4];
+    s8 unk_1FC8; /* 0x1fc8 */
+    u8 pad_1FC9[0x1d];
+    s16 unk_1FE6; /* 0x1fe6 */
+    s16 unk_1FE8; /* 0x1fe8 */
+    u8 pad_1FEA[0x4];
+    s16 unk_1FEE; /* 0x1fee */
+    s16 unk_1FF0; /* 0x1ff0 */
+    u8 pad_1FF2[0x2];
+    s32 unk_1FF4; /* 0x1ff4 */
+    u8 pad_1FF8[0x1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x1];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x1];
+    s8 unk_1FFF; /* 0x1fff */
+    s8 unk_2000; /* 0x2000 */
+    s8 unk_2001; /* 0x2001 */
+    s8 unk_2002; /* 0x2002 */
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    s8 unk_2005; /* 0x2005 */
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x5];
+    s8 unk_200C; /* 0x200c */
+    s8 unk_200D; /* 0x200d */
+    u8 pad_200E[0x2];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    s8 unk_2012; /* 0x2012 */
+    u8 pad_2013[0x4];
+    s8 unk_2017; /* 0x2017 */
+    s8 unk_2018; /* 0x2018 */
+    s8 unk_2019; /* 0x2019 */
+    s8 unk_201A; /* 0x201a */
+    s8 unk_201B; /* 0x201b */
+};
+typedef char dbz_size_check_Character3[1 - 2 * (sizeof(Character3) != 0x201c)];
+
+/* 0x2014 bytes; used by 15 functions; e.g. arg:001BF730:arg0, arg:001C09A0:arg0, arg:001C2A00:arg0 */
+struct Character4 {
+    u8 pad_0[0xd0];
+    s32 unk_D0; /* 0xd0 */
+    s32 unk_D4; /* 0xd4 */
+    s32 unk_D8; /* 0xd8 */
+    s32 unk_DC; /* 0xdc */
+    u8 pad_E0[0x60];
+    s32 unk_140; /* 0x140 */
+    u8 pad_144[0x9a0];
+    s16 unk_AE4; /* 0xae4 */
+    u8 pad_AE6[0x8a];
+    s32 unk_B70; /* 0xb70 */
+    s8 * unk_B74; /* 0xb74 */
+    u8 pad_B78[0x24];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x4];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x8];
+    s8 * unk_BB0; /* 0xbb0 */
+    u8 pad_BB4[0xe8];
+    s32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0xc];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x5];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0x692];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x2];
+    s32 unk_13A8; /* 0x13a8 */
+    s32 unk_13AC; /* 0x13ac */
+    s32 unk_13B0; /* 0x13b0 */
+    s32 unk_13B4; /* 0x13b4 */
+    s32 unk_13B8; /* 0x13b8 */
+    u8 pad_13BC[0x3c4];
+    f32 unk_1780; /* 0x1780 */
+    f32 unk_1784; /* 0x1784 */
+    f32 unk_1788; /* 0x1788 */
+    u8 pad_178C[0x20];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x10];
+    s32 unk_17C0; /* 0x17c0 */
+    u8 pad_17C4[0xc];
+    f32 unk_17D0; /* 0x17d0 */
+    f32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0x18];
+    Character7 * unk_17F0; /* 0x17f0 */
+    s8 * unk_17F4; /* 0x17f4 */
+    s16 unk_17F8; /* 0x17f8 */
+    s16 unk_17FA; /* 0x17fa */
+    u16 unk_17FC; /* 0x17fc */
+    u8 pad_17FE[0x2];
+    f32 unk_1800; /* 0x1800 */
+    f32 unk_1804; /* 0x1804 */
+    u8 pad_1808[0x4];
+    f32 unk_180C; /* 0x180c */
+    f32 unk_1810; /* 0x1810 */
+    f32 unk_1814; /* 0x1814 */
+    u8 pad_1818[0x6];
+    s16 unk_181E; /* 0x181e */
+    u8 pad_1820[0x8];
+    f32 unk_1828; /* 0x1828 */
+    u8 pad_182C[0x8];
+    s32 unk_1834; /* 0x1834 */
+    s32 unk_1838; /* 0x1838 */
+    s8 unk_183C; /* 0x183c */
+    u8 pad_183D[0x2];
+    s8 unk_183F; /* 0x183f */
+    s32 unk_1840; /* 0x1840 */
+    u8 pad_1844[0x1c];
+    s32 unk_1860; /* 0x1860 */
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0xfc];
+    s8 unk_1964; /* 0x1964 */
+    s8 unk_1965; /* 0x1965 */
+    u8 pad_1966[0xda];
+    f32 unk_1A40; /* 0x1a40 */
+    u8 pad_1A44[0x8];
+    s32 unk_1A4C; /* 0x1a4c */
+    s32 unk_1A50; /* 0x1a50 */
+    u8 pad_1A54[0x50];
+    s32 unk_1AA4; /* 0x1aa4 */
+    u8 pad_1AA8[0x248];
+    s32 unk_1CF0; /* 0x1cf0 */
+    u8 pad_1CF4[0x4];
+    s8 * unk_1CF8; /* 0x1cf8 */
+    s32 unk_1CFC; /* 0x1cfc */
+    u8 pad_1D00[0xb8];
+    s32 unk_1DB8; /* 0x1db8 */
+    u8 pad_1DBC[0x23c];
+    s8 unk_1FF8; /* 0x1ff8 */
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x1];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x6];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+    s8 unk_2008; /* 0x2008 */
+    u8 pad_2009[0xa];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_Character4[1 - 2 * (sizeof(Character4) != 0x2014)];
+
+/* 0x2014 bytes; used by 6 functions; e.g. arg:001C4000:arg0, arg:001D6170:arg0, arg:001DA170:arg0 */
+struct Character5 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x1c];
+    s32 unk_64; /* 0x64 */
+    u8 pad_68[0xa58];
+    s8 * unk_AC0; /* 0xac0 */
+    u8 pad_AC4[0x8];
+    s8 unk_ACC; /* 0xacc */
+    u8 pad_ACD[0xd7];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x8];
+    s8 * unk_BB0; /* 0xbb0 */
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xf4];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6a2];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x38];
+    f32 unk_1390; /* 0x1390 */
+    f32 unk_1394; /* 0x1394 */
+    u8 pad_1398[0x428];
+    f32 unk_17C0; /* 0x17c0 */
+    u8 pad_17C4[0x8];
+    s32 unk_17CC; /* 0x17cc */
+    s32 unk_17D0; /* 0x17d0 */
+    u8 pad_17D4[0x26c];
+    f32 unk_1A40; /* 0x1a40 */
+    f32 unk_1A44; /* 0x1a44 */
+    u8 pad_1A48[0x10];
+    s16 unk_1A58; /* 0x1a58 */
+    u8 pad_1A5A[0x86];
+    s8 * unk_1AE0; /* 0x1ae0 */
+    u8 pad_1AE4[0x210];
+    s8 * unk_1CF4; /* 0x1cf4 */
+    u8 pad_1CF8[0x4];
+    s32 unk_1CFC; /* 0x1cfc */
+    u8 pad_1D00[0x2b8];
+    f32 unk_1FB8; /* 0x1fb8 */
+    u8 pad_1FBC[0x34];
+    s16 unk_1FF0; /* 0x1ff0 */
+    u8 pad_1FF2[0x7];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x9];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0x3];
+    s8 unk_2007; /* 0x2007 */
+    u8 pad_2008[0x6];
+    s8 unk_200E; /* 0x200e */
+    s8 unk_200F; /* 0x200f */
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x3];
+};
+typedef char dbz_size_check_Character5[1 - 2 * (sizeof(Character5) != 0x2014)];
+
+/* 0x18 bytes; used by 5 functions; e.g. arg:0021ABC0:arg0, arg:0021ACC0:arg0, arg:0021ADB0:arg0 */
+struct Character6 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+};
+typedef char dbz_size_check_Character6[1 - 2 * (sizeof(Character6) != 0x18)];
+
+/* 0x2020 bytes; used by 4 functions; e.g. arg:001D6470:arg0, arg:001D8BD0:arg0, arg:001E0200:arg0 */
+struct Character7 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x138];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x698];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    s8 * unk_1358; /* 0x1358 */
+    u8 pad_135C[0x48];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x3b2];
+    s32 unk_1758; /* 0x1758 */
+    s32 unk_175C; /* 0x175c */
+    u8 pad_1760[0x40];
+    s8 * unk_17A0; /* 0x17a0 */
+    u8 pad_17A4[0x8];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x10];
+    f32 unk_17C0; /* 0x17c0 */
+    f32 unk_17C4; /* 0x17c4 */
+    u8 pad_17C8[0x9c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x1a8];
+    s32 unk_1A10; /* 0x1a10 */
+    u8 pad_1A14[0x10];
+    s32 unk_1A24; /* 0x1a24 */
+    u8 pad_1A28[0x4];
+    s32 unk_1A2C; /* 0x1a2c */
+    u8 pad_1A30[0x2c4];
+    s8 * unk_1CF4; /* 0x1cf4 */
+    u8 pad_1CF8[0x4];
+    s32 unk_1CFC; /* 0x1cfc */
+    u8 pad_1D00[0x1e8];
+    s32 unk_1EE8; /* 0x1ee8 */
+    u8 pad_1EEC[0xcc];
+    f32 unk_1FB8; /* 0x1fb8 */
+    u8 pad_1FBC[0x1e];
+    s8 unk_1FDA; /* 0x1fda */
+    u8 pad_1FDB[0x9];
+    s8 unk_1FE4; /* 0x1fe4 */
+    u8 pad_1FE5[0x13];
+    s8 unk_1FF8; /* 0x1ff8 */
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x5];
+    s8 unk_2001; /* 0x2001 */
+    u8 pad_2002[0x2];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x4];
+    s8 unk_200B; /* 0x200b */
+    u8 pad_200C[0x4];
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x4];
+    s8 unk_2015; /* 0x2015 */
+    u8 pad_2016[0x5];
+    s8 unk_201B; /* 0x201b */
+    s8 unk_201C; /* 0x201c */
+    s8 unk_201D; /* 0x201d */
+    u8 pad_201E[0x2];
+};
+typedef char dbz_size_check_Character7[1 - 2 * (sizeof(Character7) != 0x2020)];
+
+/* 0xcb4 bytes; used by 1 functions; e.g. arg:001C7590:arg0 */
+struct CharacterActionState {
+    u8 pad_0[0xcb2];
+    u16 unk_CB2; /* 0xcb2 */
+};
+typedef char dbz_size_check_CharacterActionState[1 - 2 * (sizeof(CharacterActionState) != 0xcb4)];
+
+/* 0xcb4 bytes; used by 1 functions; e.g. arg:001C75B0:arg0 */
+struct CharacterActionState_a0 {
+    u8 pad_0[0xcb2];
+    u16 unk_CB2; /* 0xcb2 */
+};
+typedef char dbz_size_check_CharacterActionState_a0[1 - 2 * (sizeof(CharacterActionState_a0) != 0xcb4)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:001C9440:arg0 */
+struct CharacterActionTransition {
+    u8 pad_0[0x10];
+    s16 unk_10; /* 0x10 */
+    u8 pad_12[0x2];
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    u8 pad_18[0x6];
+    s16 unk_1E; /* 0x1e */
+    u8 pad_20[0x4];
+    u32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    u8 pad_2C[0x8];
+    s16 unk_34; /* 0x34 */
+    s16 unk_36; /* 0x36 */
+    s16 unk_38; /* 0x38 */
+    s16 unk_3A; /* 0x3a */
+    s16 unk_3C; /* 0x3c */
+    s16 unk_3E; /* 0x3e */
+    s16 unk_40; /* 0x40 */
+    s16 unk_42; /* 0x42 */
+};
+typedef char dbz_size_check_CharacterActionTransition[1 - 2 * (sizeof(CharacterActionTransition) != 0x44)];
+
+/* 0x674 bytes; used by 4 functions; e.g. arg:001E5C20:arg0, arg:001E62C0:arg0, arg:001E7240:arg0 */
+struct CharacterAnimation {
+    u8 pad_0[0x47e];
+    s8 unk_47E; /* 0x47e */
+    s8 unk_47F; /* 0x47f */
+    s8 unk_480; /* 0x480 */
+    u8 pad_481[0x7];
+    f32 unk_488; /* 0x488 */
+    u8 pad_48C[0x8];
+    s16 unk_494; /* 0x494 */
+    u8 pad_496[0x2];
+    s16 unk_498; /* 0x498 */
+    u8 pad_49A[0xe];
+    s16 unk_4A8; /* 0x4a8 */
+    s16 unk_4AA; /* 0x4aa */
+    s16 unk_4AC; /* 0x4ac */
+    u8 pad_4AE[0xe];
+    s16 unk_4BC; /* 0x4bc */
+    u8 pad_4BE[0xe];
+    s16 unk_4CC; /* 0x4cc */
+    u8 pad_4CE[0x2e];
+    s16 unk_4FC; /* 0x4fc */
+    u8 pad_4FE[0xe];
+    s16 unk_50C; /* 0x50c */
+    s16 unk_50E; /* 0x50e */
+    s16 unk_510; /* 0x510 */
+    s16 unk_512; /* 0x512 */
+    u8 pad_514[0x10];
+    s8 * unk_524; /* 0x524 */
+    u8 pad_528[0x8];
+    TransferCharacterModel_a1 * unk_530; /* 0x530 */
+    u8 pad_534[0x4];
+    s8 * unk_538; /* 0x538 */
+    s8 * unk_53C; /* 0x53c */
+    TransferCharacterModel * unk_540; /* 0x540 */
+    u8 pad_544[0x4];
+    s32 unk_548; /* 0x548 */
+    s32 unk_54C; /* 0x54c */
+    u8 pad_550[0x18];
+    Character3 * unk_568; /* 0x568 */
+    u8 pad_56C[0x98];
+    s32 unk_604; /* 0x604 */
+    s32 unk_608; /* 0x608 */
+    u8 pad_60C[0x18];
+    s32 unk_624; /* 0x624 */
+    u8 pad_628[0x4];
+    s32 unk_62C; /* 0x62c */
+    s32 unk_630; /* 0x630 */
+    s32 unk_634; /* 0x634 */
+    s32 unk_638; /* 0x638 */
+    s32 unk_63C; /* 0x63c */
+    s32 unk_640; /* 0x640 */
+    f32 unk_644; /* 0x644 */
+    s32 unk_648; /* 0x648 */
+    f32 unk_64C; /* 0x64c */
+    u8 pad_650[0x4];
+    f32 unk_654; /* 0x654 */
+    f32 unk_658; /* 0x658 */
+    u8 pad_65C[0xc];
+    f32 unk_668; /* 0x668 */
+    s8 unk_66C; /* 0x66c */
+    u8 pad_66D[0x2];
+    s8 unk_66F; /* 0x66f */
+    s8 unk_670; /* 0x670 */
+    s8 unk_671; /* 0x671 */
+    u8 pad_672[0x2];
+};
+typedef char dbz_size_check_CharacterAnimation[1 - 2 * (sizeof(CharacterAnimation) != 0x674)];
+
+/* 0x30 bytes; used by 3 functions; e.g. arg:001CE560:arg1, arg:001CE5B0:arg1, arg:001CE610:arg1 */
+struct CharacterAnimationAction {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationAction[1 - 2 * (sizeof(CharacterAnimationAction) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CD5B0:arg1 */
+struct CharacterAnimationAction2 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationAction2[1 - 2 * (sizeof(CharacterAnimationAction2) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CEF00:arg1 */
+struct CharacterAnimationAction3 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationAction3[1 - 2 * (sizeof(CharacterAnimationAction3) != 0x30)];
+
+/* 0x30 bytes; used by 15 functions; e.g. arg:001CF4A0:arg1, arg:001CF4F0:arg1, arg:001CF530:arg1 */
+struct CharacterAnimationActionCommandContext {
+    s32 reserved_00_2c; /* 0x0 */
+    u8 pad_4[0x28];
+    u32 argument_words_address; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationActionCommandContext[1 - 2 * (sizeof(CharacterAnimationActionCommandContext) != 0x30)];
+
+/* 0x2010 bytes; used by 1 functions; e.g. arg:001E3460:arg0 */
+struct CharacterAnimationAction_a0 {
+    u8 pad_0[0xcac];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6a2];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x4f4];
+    f32 unk_1848; /* 0x1848 */
+    u8 pad_184C[0x248];
+    s32 unk_1A94; /* 0x1a94 */
+    u8 pad_1A98[0x18];
+    s32 unk_1AB0; /* 0x1ab0 */
+    u8 pad_1AB4[0x54d];
+    s8 unk_2001; /* 0x2001 */
+    s8 unk_2002; /* 0x2002 */
+    u8 pad_2003[0xa];
+    s8 unk_200D; /* 0x200d */
+    u8 pad_200E[0x2];
+};
+typedef char dbz_size_check_CharacterAnimationAction_a0[1 - 2 * (sizeof(CharacterAnimationAction_a0) != 0x2010)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CD640:arg1, arg:001CD6A0:arg1, tbl:00449D70:arg1 */
+struct CharacterAnimationAction_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationAction_a1[1 - 2 * (sizeof(CharacterAnimationAction_a1) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001D0990:arg1, arg:001BB310:arg0>0xae0, arg:001BB310:arg0>0xb74 */
+struct CharacterAnimationCallback {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x14];
+    s32 unk_28; /* 0x28 */
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationCallback[1 - 2 * (sizeof(CharacterAnimationCallback) != 0x30)];
+
+/* 0x1c0 bytes; used by 1 functions; e.g. arg:001D0990:arg0 */
+struct CharacterAnimationCallback_a0 {
+    u8 pad_0[0x1bc];
+    s32 unk_1BC; /* 0x1bc */
+};
+typedef char dbz_size_check_CharacterAnimationCallback_a0[1 - 2 * (sizeof(CharacterAnimationCallback_a0) != 0x1c0)];
+
+/* 0x2014 bytes; used by 2 functions; e.g. arg:001BCA80:arg0, arg:001E3240:arg0 */
+struct CharacterAnimationCommand {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x276];
+    s32 unk_1A94; /* 0x1a94 */
+    u8 pad_1A98[0x561];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_CharacterAnimationCommand[1 - 2 * (sizeof(CharacterAnimationCommand) != 0x2014)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CD7A0:arg1, arg:001CD850:arg1, tbl:00449D4C:arg1 */
+struct CharacterAnimationCommand_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationCommand_a1[1 - 2 * (sizeof(CharacterAnimationCommand_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CF030:arg1 */
+struct CharacterAnimationConstraint {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationConstraint[1 - 2 * (sizeof(CharacterAnimationConstraint) != 0x30)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001E4FA0:arg0 */
+struct CharacterAnimationConstraint_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x1c];
+    s32 unk_64; /* 0x64 */
+    u8 pad_68[0x1c];
+    f32 unk_84; /* 0x84 */
+    u8 pad_88[0xb0c];
+    s8 * unk_B94; /* 0xb94 */
+    u8 pad_B98[0x1461];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_CharacterAnimationConstraint_a0[1 - 2 * (sizeof(CharacterAnimationConstraint_a0) != 0x1ffc)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:00233E50:arg0 */
+struct CharacterAnimationController {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x28];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x4];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x8];
+    s8 * unk_BB0; /* 0xbb0 */
+    u8 pad_BB4[0xa4];
+    f32 unk_C58; /* 0xc58 */
+    u8 pad_C5C[0x50];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0xa];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x694];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x448];
+    s8 * unk_17A0; /* 0x17a0 */
+    u8 pad_17A4[0x2c];
+    f32 unk_17D0; /* 0x17d0 */
+    f32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0x8];
+    f32 unk_17E0; /* 0x17e0 */
+    u8 pad_17E4[0x64];
+    f32 unk_1848; /* 0x1848 */
+    u8 pad_184C[0x1d4];
+    f32 unk_1A20; /* 0x1a20 */
+    u8 pad_1A24[0x14];
+    s16 unk_1A38; /* 0x1a38 */
+    u8 pad_1A3A[0x6];
+    f32 unk_1A40; /* 0x1a40 */
+    u8 pad_1A44[0x2b4];
+    s8 * unk_1CF8; /* 0x1cf8 */
+    u8 pad_1CFC[0x2d9];
+    s8 unk_1FD5; /* 0x1fd5 */
+    s8 unk_1FD6; /* 0x1fd6 */
+    u8 pad_1FD7[0x39];
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x3];
+};
+typedef char dbz_size_check_CharacterAnimationController[1 - 2 * (sizeof(CharacterAnimationController) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001DFC80:arg0 */
+struct CharacterAnimationDelta {
+    u8 pad_0[0x17d0];
+    f32 unk_17D0; /* 0x17d0 */
+    f32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0xc];
+    f32 unk_17E4; /* 0x17e4 */
+    u8 pad_17E8[0x4];
+    s32 unk_17EC; /* 0x17ec */
+    u8 pad_17F0[0x250];
+    f32 unk_1A40; /* 0x1a40 */
+    u8 pad_1A44[0x5b4];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x17];
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x2];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_CharacterAnimationDelta[1 - 2 * (sizeof(CharacterAnimationDelta) != 0x2014)];
+
+/* 0x420 bytes; used by 1 functions; e.g. arg:001C24C0:arg0 */
+struct CharacterAnimationDescriptor {
+    u8 pad_0[0x58];
+    s32 unk_58; /* 0x58 */
+    u8 pad_5C[0x4];
+    s32 unk_60; /* 0x60 */
+    u8 pad_64[0x3ac];
+    s32 unk_410; /* 0x410 */
+    u8 pad_414[0x8];
+    s32 unk_41C; /* 0x41c */
+};
+typedef char dbz_size_check_CharacterAnimationDescriptor[1 - 2 * (sizeof(CharacterAnimationDescriptor) != 0x420)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001DFE60:arg0 */
+struct CharacterAnimationDistance {
+    u8 pad_0[0xba4];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x8];
+    s8 * unk_BB0; /* 0xbb0 */
+    u8 pad_BB4[0x7a0];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x478];
+    f32 unk_17D0; /* 0x17d0 */
+    f32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0x8];
+    f32 unk_17E0; /* 0x17e0 */
+    u8 pad_17E4[0x70];
+    f32 unk_1854; /* 0x1854 */
+    u8 pad_1858[0x1c8];
+    f32 unk_1A20; /* 0x1a20 */
+    u8 pad_1A24[0x1c];
+    f32 unk_1A40; /* 0x1a40 */
+    u8 pad_1A44[0x2b4];
+    s8 * unk_1CF8; /* 0x1cf8 */
+    u8 pad_1CFC[0x2d9];
+    s8 unk_1FD5; /* 0x1fd5 */
+    s8 unk_1FD6; /* 0x1fd6 */
+    s8 unk_1FD7; /* 0x1fd7 */
+    u8 pad_1FD8[0x20];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x11];
+    s8 unk_200A; /* 0x200a */
+    u8 pad_200B[0x5];
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x3];
+};
+typedef char dbz_size_check_CharacterAnimationDistance[1 - 2 * (sizeof(CharacterAnimationDistance) != 0x2014)];
+
+/* 0x248 bytes; used by 11 functions; e.g. arg:001D0730:arg0, arg:001D0860:arg0, arg:001D0A20:arg0 */
+struct CharacterAnimationEvent {
+    u8 pad_0[0x180];
+    CharacterAnimationEvent * unk_180; /* 0x180 */
+    s8 * unk_184; /* 0x184 */
+    s8 * unk_188; /* 0x188 */
+    s8 * unk_18C; /* 0x18c */
+    s8 * unk_190; /* 0x190 */
+    s8 * unk_194; /* 0x194 */
+    s8 * unk_198; /* 0x198 */
+    s8 * unk_19C; /* 0x19c */
+    s8 * unk_1A0; /* 0x1a0 */
+    u8 pad_1A4[0x4];
+    s8 unk_1A8; /* 0x1a8 */
+    s8 unk_1A9; /* 0x1a9 */
+    s8 unk_1AA; /* 0x1aa */
+    s8 unk_1AB; /* 0x1ab */
+    s8 unk_1AC; /* 0x1ac */
+    s8 unk_1AD; /* 0x1ad */
+    s8 unk_1AE; /* 0x1ae */
+    s8 unk_1AF; /* 0x1af */
+    s8 unk_1B0; /* 0x1b0 */
+    u8 pad_1B1[0x3];
+    s32 unk_1B4; /* 0x1b4 */
+    s32 unk_1B8; /* 0x1b8 */
+    f32 unk_1BC; /* 0x1bc */
+    CharacterAnimationEvent_a1 * unk_1C0; /* 0x1c0 */
+    s16 unk_1C4; /* 0x1c4 */
+    s16 unk_1C6; /* 0x1c6 */
+    s16 unk_1C8; /* 0x1c8 */
+    u8 pad_1CA[0xe];
+    s16 unk_1D8; /* 0x1d8 */
+    s16 unk_1DA; /* 0x1da */
+    s16 unk_1DC; /* 0x1dc */
+    u8 pad_1DE[0xe];
+    s16 unk_1EC; /* 0x1ec */
+    u8 pad_1EE[0xe];
+    s16 unk_1FC; /* 0x1fc */
+    u8 pad_1FE[0xe];
+    s32 unk_20C; /* 0x20c */
+    u8 pad_210[0x1c];
+    s16 unk_22C; /* 0x22c */
+    u8 pad_22E[0xe];
+    s16 unk_23C; /* 0x23c */
+    s16 unk_23E; /* 0x23e */
+    s16 unk_240; /* 0x240 */
+    s16 unk_242; /* 0x242 */
+    f32 unk_244; /* 0x244 */
+};
+typedef char dbz_size_check_CharacterAnimationEvent[1 - 2 * (sizeof(CharacterAnimationEvent) != 0x248)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001CFF90:arg0 */
+struct CharacterAnimationEvent2 {
+    u8 pad_0[0x2];
+    s16 unk_2; /* 0x2 */
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CharacterAnimationEvent2[1 - 2 * (sizeof(CharacterAnimationEvent2) != 0x8)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001D00C0:arg0 */
+struct CharacterAnimationEvent3 {
+    u8 pad_0[0x2];
+    s16 unk_2; /* 0x2 */
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CharacterAnimationEvent3[1 - 2 * (sizeof(CharacterAnimationEvent3) != 0x8)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001D01C0:arg0 */
+struct CharacterAnimationEvent4 {
+    u8 pad_0[0x2];
+    s16 unk_2; /* 0x2 */
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CharacterAnimationEvent4[1 - 2 * (sizeof(CharacterAnimationEvent4) != 0x8)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001D02C0:arg0 */
+struct CharacterAnimationEvent5 {
+    u8 pad_0[0x2];
+    s16 unk_2; /* 0x2 */
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CharacterAnimationEvent5[1 - 2 * (sizeof(CharacterAnimationEvent5) != 0x8)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001D05D0:arg0 */
+struct CharacterAnimationEvent6 {
+    u8 pad_0[0x2];
+    s16 unk_2; /* 0x2 */
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CharacterAnimationEvent6[1 - 2 * (sizeof(CharacterAnimationEvent6) != 0x8)];
+
+/* 0xba8 bytes; used by 1 functions; e.g. arg:001DF420:arg0 */
+struct CharacterAnimationEvent7 {
+    u8 pad_0[0xba4];
+    s32 unk_BA4; /* 0xba4 */
+};
+typedef char dbz_size_check_CharacterAnimationEvent7[1 - 2 * (sizeof(CharacterAnimationEvent7) != 0xba8)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001CFE50:arg0 */
+struct CharacterAnimationEvent_a0 {
+    u8 pad_0[0x2];
+    s16 unk_2; /* 0x2 */
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CharacterAnimationEvent_a0[1 - 2 * (sizeof(CharacterAnimationEvent_a0) != 0x8)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001D0A20:arg1, arg:001D0A20:arg0>0x1c0 */
+struct CharacterAnimationEvent_a1 {
+    u8 pad_0[0x28];
+    s32 unk_28; /* 0x28 */
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationEvent_a1[1 - 2 * (sizeof(CharacterAnimationEvent_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. ret:001D06F0 */
+struct CharacterAnimationEvent_ret {
+    u8 pad_0[0x20];
+    s8 * unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s32 unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationEvent_ret[1 - 2 * (sizeof(CharacterAnimationEvent_ret) != 0x30)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001D03E0:arg0 */
+struct CharacterAnimationEvents {
+    u8 pad_0[0x2];
+    s16 unk_2; /* 0x2 */
+    EnqueueCharacterAnimation * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CharacterAnimationEvents[1 - 2 * (sizeof(CharacterAnimationEvents) != 0x8)];
+
+/* 0x670 bytes; used by 1 functions; e.g. arg:001E7BE0:arg0 */
+struct CharacterAnimationFrame {
+    u8 pad_0[0x450];
+    s8 * unk_450; /* 0x450 */
+    s8 * unk_454; /* 0x454 */
+    s8 * unk_458; /* 0x458 */
+    s8 * unk_45C; /* 0x45c */
+    s8 * unk_460; /* 0x460 */
+    s8 * unk_464; /* 0x464 */
+    s8 * unk_468; /* 0x468 */
+    s8 * unk_46C; /* 0x46c */
+    s32 unk_470; /* 0x470 */
+    u8 pad_474[0x4];
+    s8 unk_478; /* 0x478 */
+    s8 unk_479; /* 0x479 */
+    s8 unk_47A; /* 0x47a */
+    s8 unk_47B; /* 0x47b */
+    s8 unk_47C; /* 0x47c */
+    s8 unk_47D; /* 0x47d */
+    s8 unk_47E; /* 0x47e */
+    s8 unk_47F; /* 0x47f */
+    s8 unk_480; /* 0x480 */
+    u8 pad_481[0x3];
+    f32 unk_484; /* 0x484 */
+    s32 unk_488; /* 0x488 */
+    s32 unk_48C; /* 0x48c */
+    u8 pad_490[0x4];
+    s16 unk_494; /* 0x494 */
+    u8 pad_496[0x7e];
+    s32 unk_514; /* 0x514 */
+    u8 pad_518[0xc];
+    s8 * unk_524; /* 0x524 */
+    u8 pad_528[0x10];
+    s8 * unk_538; /* 0x538 */
+    u8 pad_53C[0x2c];
+    s8 * unk_568; /* 0x568 */
+    u8 pad_56C[0x9c];
+    f32 unk_608; /* 0x608 */
+    s32 unk_60C; /* 0x60c */
+    f32 unk_610; /* 0x610 */
+    s32 unk_614; /* 0x614 */
+    s32 unk_618; /* 0x618 */
+    u8 pad_61C[0x8];
+    s32 unk_624; /* 0x624 */
+    f32 unk_628; /* 0x628 */
+    s32 unk_62C; /* 0x62c */
+    f32 unk_630; /* 0x630 */
+    u8 pad_634[0x8];
+    f32 unk_63C; /* 0x63c */
+    u8 pad_640[0xc];
+    f32 unk_64C; /* 0x64c */
+    f32 unk_650; /* 0x650 */
+    u8 pad_654[0x12];
+    s16 unk_666; /* 0x666 */
+    u8 pad_668[0x4];
+    s8 unk_66C; /* 0x66c */
+    u8 pad_66D[0x3];
+};
+typedef char dbz_size_check_CharacterAnimationFrame[1 - 2 * (sizeof(CharacterAnimationFrame) != 0x670)];
+
+/* 0x17a8 bytes; used by 1 functions; e.g. arg:001E5230:arg0 */
+struct CharacterAnimationMatrix {
+    u8 pad_0[0x17a4];
+    s32 unk_17A4; /* 0x17a4 */
+};
+typedef char dbz_size_check_CharacterAnimationMatrix[1 - 2 * (sizeof(CharacterAnimationMatrix) != 0x17a8)];
+
+/* 0x1ddc bytes; used by 1 functions; e.g. arg:001E53B0:arg0, arg:001E53B0:arg0[0x4] */
+struct CharacterAnimationParameter {
+    u8 pad_0[0x1db8];
+    s8 * unk_1DB8; /* 0x1db8 */
+    u8 pad_1DBC[0x1c];
+    f32 unk_1DD8; /* 0x1dd8 */
+};
+typedef char dbz_size_check_CharacterAnimationParameter[1 - 2 * (sizeof(CharacterAnimationParameter) != 0x1ddc)];
+
+/* 0x56c bytes; used by 1 functions; e.g. arg:001E5C10:arg0 */
+struct CharacterAnimationParent {
+    u8 pad_0[0x548];
+    s32 unk_548; /* 0x548 */
+    u8 pad_54C[0x1c];
+    s32 unk_568; /* 0x568 */
+};
+typedef char dbz_size_check_CharacterAnimationParent[1 - 2 * (sizeof(CharacterAnimationParent) != 0x56c)];
+
+/* 0x2014 bytes; used by 2 functions; e.g. arg:001BDB20:arg0, arg:001E3200:arg0 */
+struct CharacterAnimationPending {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xa8];
+    f32 unk_C60; /* 0xc60 */
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x34];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x12];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x6e8];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x12];
+    s32 unk_13B8; /* 0x13b8 */
+    u8 pad_13BC[0x488];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x22c];
+    s32 unk_1A94; /* 0x1a94 */
+    u8 pad_1A98[0x561];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x1];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x6];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_CharacterAnimationPending[1 - 2 * (sizeof(CharacterAnimationPending) != 0x2014)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:001CAFB0:arg0 */
+struct CharacterAnimationPlay {
+    u8 pad_0[0x3c];
+    CharacterAnimationTrack2 * unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_CharacterAnimationPlay[1 - 2 * (sizeof(CharacterAnimationPlay) != 0x44)];
+
+/* 0x654 bytes; used by 1 functions; e.g. arg:001E7F00:arg0 */
+struct CharacterAnimationPlayback {
+    u8 pad_0[0x450];
+    s8 * unk_450; /* 0x450 */
+    s32 unk_454; /* 0x454 */
+    s32 unk_458; /* 0x458 */
+    s32 unk_45C; /* 0x45c */
+    s8 * unk_460; /* 0x460 */
+    s8 * unk_464; /* 0x464 */
+    s8 * unk_468; /* 0x468 */
+    s8 * unk_46C; /* 0x46c */
+    s32 unk_470; /* 0x470 */
+    u8 pad_474[0x4];
+    s8 unk_478; /* 0x478 */
+    s8 unk_479; /* 0x479 */
+    s8 unk_47A; /* 0x47a */
+    s8 unk_47B; /* 0x47b */
+    s8 unk_47C; /* 0x47c */
+    s8 unk_47D; /* 0x47d */
+    s8 unk_47E; /* 0x47e */
+    s8 unk_47F; /* 0x47f */
+    s8 unk_480; /* 0x480 */
+    u8 pad_481[0x3];
+    f32 unk_484; /* 0x484 */
+    s32 unk_488; /* 0x488 */
+    f32 unk_48C; /* 0x48c */
+    u8 pad_490[0x4];
+    s16 unk_494; /* 0x494 */
+    u8 pad_496[0x7e];
+    s32 unk_514; /* 0x514 */
+    u8 pad_518[0xc];
+    s8 * unk_524; /* 0x524 */
+    u8 pad_528[0x10];
+    s8 * unk_538; /* 0x538 */
+    u8 pad_53C[0xc8];
+    s32 unk_604; /* 0x604 */
+    f32 unk_608; /* 0x608 */
+    s32 unk_60C; /* 0x60c */
+    f32 unk_610; /* 0x610 */
+    s32 unk_614; /* 0x614 */
+    s32 unk_618; /* 0x618 */
+    u8 pad_61C[0xc];
+    f32 unk_628; /* 0x628 */
+    u8 pad_62C[0x4];
+    f32 unk_630; /* 0x630 */
+    u8 pad_634[0x8];
+    f32 unk_63C; /* 0x63c */
+    u8 pad_640[0x10];
+    s32 unk_650; /* 0x650 */
+};
+typedef char dbz_size_check_CharacterAnimationPlayback[1 - 2 * (sizeof(CharacterAnimationPlayback) != 0x654)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001E3C70:arg1, stack:00249100:0x70 */
+struct CharacterAnimationPosition {
+    u8 pad_0[0x4];
+    f32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CharacterAnimationPosition[1 - 2 * (sizeof(CharacterAnimationPosition) != 0x8)];
+
+/* 0x1354 bytes; used by 1 functions; e.g. arg:00235B60:arg0 */
+struct CharacterAnimationRandom {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+};
+typedef char dbz_size_check_CharacterAnimationRandom[1 - 2 * (sizeof(CharacterAnimationRandom) != 0x1354)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:00243BD0:arg0 */
+struct CharacterAnimationRecord {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_CharacterAnimationRecord[1 - 2 * (sizeof(CharacterAnimationRecord) != 0x18)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CEE80:arg1 */
+struct CharacterAnimationRotation {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationRotation[1 - 2 * (sizeof(CharacterAnimationRotation) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CE2A0:arg1, arg:001CE4E0:arg1, tbl:00449CB0:arg1 */
+struct CharacterAnimationScript {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationScript[1 - 2 * (sizeof(CharacterAnimationScript) != 0x30)];
+
+/* 0x2018 bytes; used by 1 functions; e.g. arg:001D92B0:arg0 */
+struct CharacterAnimationSelection {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    CharacterCompletionState * unk_1354; /* 0x1354 */
+    s8 * unk_1358; /* 0x1358 */
+    u8 pad_135C[0x6fc];
+    s16 unk_1A58; /* 0x1a58 */
+    u8 pad_1A5A[0x5bb];
+    s8 unk_2015; /* 0x2015 */
+    u8 pad_2016[0x2];
+};
+typedef char dbz_size_check_CharacterAnimationSelection[1 - 2 * (sizeof(CharacterAnimationSelection) != 0x2018)];
+
+/* 0x63c bytes; used by 1 functions; e.g. arg:001E80B0:arg0 */
+struct CharacterAnimationSequence {
+    u8 pad_0[0x474];
+    s8 * unk_474; /* 0x474 */
+    u8 pad_478[0xa8];
+    s32 unk_520; /* 0x520 */
+    s8 * unk_524; /* 0x524 */
+    u8 pad_528[0x40];
+    s8 * unk_568; /* 0x568 */
+    u8 pad_56C[0x98];
+    s32 unk_604; /* 0x604 */
+    u8 pad_608[0x1c];
+    s32 unk_624; /* 0x624 */
+    u8 pad_628[0x4];
+    s32 unk_62C; /* 0x62c */
+    u8 pad_630[0x4];
+    s32 unk_634; /* 0x634 */
+    s32 unk_638; /* 0x638 */
+};
+typedef char dbz_size_check_CharacterAnimationSequence[1 - 2 * (sizeof(CharacterAnimationSequence) != 0x63c)];
+
+/* 0x678 bytes; used by 2 functions; e.g. arg:001E5AD0:arg0, arg:001E8290:arg0 */
+struct CharacterAnimationState {
+    u8 pad_0[0x450];
+    s8 * unk_450; /* 0x450 */
+    s8 * unk_454; /* 0x454 */
+    s8 * unk_458; /* 0x458 */
+    s8 * unk_45C; /* 0x45c */
+    s8 * unk_460; /* 0x460 */
+    s8 * unk_464; /* 0x464 */
+    s8 * unk_468; /* 0x468 */
+    s8 * unk_46C; /* 0x46c */
+    s32 unk_470; /* 0x470 */
+    Resource_a1 * unk_474; /* 0x474 */
+    s8 unk_478; /* 0x478 */
+    s8 unk_479; /* 0x479 */
+    s8 unk_47A; /* 0x47a */
+    s8 unk_47B; /* 0x47b */
+    s8 unk_47C; /* 0x47c */
+    s8 unk_47D; /* 0x47d */
+    s8 unk_47E; /* 0x47e */
+    s8 unk_47F; /* 0x47f */
+    s8 unk_480; /* 0x480 */
+    u8 pad_481[0x3];
+    s32 unk_484; /* 0x484 */
+    s32 unk_488; /* 0x488 */
+    s32 unk_48C; /* 0x48c */
+    s32 unk_490; /* 0x490 */
+    s16 unk_494; /* 0x494 */
+    u8 pad_496[0x7e];
+    s32 unk_514; /* 0x514 */
+    u8 pad_518[0x14];
+    s8 * unk_52C; /* 0x52c */
+    s8 * unk_530; /* 0x530 */
+    s32 unk_534; /* 0x534 */
+    MotionMatricesName * unk_538; /* 0x538 */
+    s8 * unk_53C; /* 0x53c */
+    s32 unk_540; /* 0x540 */
+    s32 unk_544; /* 0x544 */
+    u8 pad_548[0x4];
+    s32 unk_54C; /* 0x54c */
+    u8 pad_550[0x4];
+    s32 unk_554; /* 0x554 */
+    u8 pad_558[0x10];
+    s8 * unk_568; /* 0x568 */
+    u8 pad_56C[0x84];
+    s32 unk_5F0; /* 0x5f0 */
+    u8 pad_5F4[0x4];
+    s64 unk_5F8; /* 0x5f8 */
+    s32 unk_600; /* 0x600 */
+    u8 pad_604[0x3c];
+    s32 unk_640; /* 0x640 */
+    s32 unk_644; /* 0x644 */
+    s32 unk_648; /* 0x648 */
+    s32 unk_64C; /* 0x64c */
+    u8 pad_650[0x4];
+    s32 unk_654; /* 0x654 */
+    s32 unk_658; /* 0x658 */
+    u8 pad_65C[0x10];
+    s8 unk_66C; /* 0x66c */
+    s8 unk_66D; /* 0x66d */
+    s8 unk_66E; /* 0x66e */
+    u8 pad_66F[0x1];
+    s8 unk_670; /* 0x670 */
+    s8 unk_671; /* 0x671 */
+    s8 unk_672; /* 0x672 */
+    s8 unk_673; /* 0x673 */
+    s8 unk_674; /* 0x674 */
+    u8 pad_675[0x3];
+};
+typedef char dbz_size_check_CharacterAnimationState[1 - 2 * (sizeof(CharacterAnimationState) != 0x678)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CEF60:arg1 */
+struct CharacterAnimationState2 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationState2[1 - 2 * (sizeof(CharacterAnimationState2) != 0x30)];
+
+/* 0x19e8 bytes; used by 1 functions; e.g. arg:001D9B20:arg0 */
+struct CharacterAnimationState3 {
+    u8 pad_0[0x19e6];
+    s8 unk_19E6; /* 0x19e6 */
+    s8 unk_19E7; /* 0x19e7 */
+};
+typedef char dbz_size_check_CharacterAnimationState3[1 - 2 * (sizeof(CharacterAnimationState3) != 0x19e8)];
+
+/* 0x670 bytes; used by 2 functions; e.g. arg:001E6E90:arg0, arg:001E6890:arg0>0x30 */
+struct CharacterAnimationState_a0 {
+    u8 pad_0[0x52c];
+    CharacterLight8 * unk_52C; /* 0x52c */
+    u8 pad_530[0x18];
+    s32 unk_548; /* 0x548 */
+    u8 pad_54C[0x1c];
+    s8 * unk_568; /* 0x568 */
+    u8 pad_56C[0x84];
+    s32 unk_5F0; /* 0x5f0 */
+    u8 pad_5F4[0x4];
+    s64 unk_5F8; /* 0x5f8 */
+    s32 unk_600; /* 0x600 */
+    u8 pad_604[0x48];
+    f32 unk_64C; /* 0x64c */
+    u8 pad_650[0x1d];
+    s8 unk_66D; /* 0x66d */
+    u8 pad_66E[0x2];
+};
+typedef char dbz_size_check_CharacterAnimationState_a0[1 - 2 * (sizeof(CharacterAnimationState_a0) != 0x670)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CED20:arg1 */
+struct CharacterAnimationState_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationState_a1[1 - 2 * (sizeof(CharacterAnimationState_a1) != 0x30)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001C3120:arg0, stack:001C3120:0x58>0x0 */
+struct CharacterAnimationStatus {
+    u8 pad_0[0xc58];
+    f32 unk_C58; /* 0xc58 */
+    u8 pad_C5C[0x48];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x8];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x69c];
+    CharacterTimedState2 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x400];
+    s32 unk_1758; /* 0x1758 */
+    s32 unk_175C; /* 0x175c */
+    u8 pad_1760[0x40];
+    s8 * unk_17A0; /* 0x17a0 */
+    u8 pad_17A4[0xc0];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x793];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x1];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x6];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x8];
+    s8 unk_200F; /* 0x200f */
+    u8 pad_2010[0x3];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_CharacterAnimationStatus[1 - 2 * (sizeof(CharacterAnimationStatus) != 0x2014)];
+
+/* 0x670 bytes; used by 1 functions; e.g. arg:001E7180:arg0 */
+struct CharacterAnimationTrack {
+    u8 pad_0[0x540];
+    s8 * unk_540; /* 0x540 */
+    u8 pad_544[0xfc];
+    s32 unk_640; /* 0x640 */
+    f32 unk_644; /* 0x644 */
+    s32 unk_648; /* 0x648 */
+    u8 pad_64C[0x20];
+    s8 unk_66C; /* 0x66c */
+    u8 pad_66D[0x3];
+};
+typedef char dbz_size_check_CharacterAnimationTrack[1 - 2 * (sizeof(CharacterAnimationTrack) != 0x670)];
+
+/* 0x670 bytes; used by 1 functions; e.g. arg:001E73E0:arg0, arg:001CAFB0:arg0>0x3c */
+struct CharacterAnimationTrack2 {
+    u8 pad_0[0x530];
+    TransferCharacterModel_a1 * unk_530; /* 0x530 */
+    u8 pad_534[0xc];
+    TransferCharacterModel * unk_540; /* 0x540 */
+    u8 pad_544[0xfc];
+    s32 unk_640; /* 0x640 */
+    s32 unk_644; /* 0x644 */
+    s32 unk_648; /* 0x648 */
+    u8 pad_64C[0x20];
+    s8 unk_66C; /* 0x66c */
+    u8 pad_66D[0x3];
+};
+typedef char dbz_size_check_CharacterAnimationTrack2[1 - 2 * (sizeof(CharacterAnimationTrack2) != 0x670)];
+
+/* 0x670 bytes; used by 1 functions; e.g. arg:001E73C0:arg0 */
+struct CharacterAnimationTrack_a0 {
+    u8 pad_0[0x640];
+    s32 unk_640; /* 0x640 */
+    s32 unk_644; /* 0x644 */
+    s32 unk_648; /* 0x648 */
+    u8 pad_64C[0x20];
+    s8 unk_66C; /* 0x66c */
+    u8 pad_66D[0x3];
+};
+typedef char dbz_size_check_CharacterAnimationTrack_a0[1 - 2 * (sizeof(CharacterAnimationTrack_a0) != 0x670)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CF0A0:arg1 */
+struct CharacterAnimationTransform {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterAnimationTransform[1 - 2 * (sizeof(CharacterAnimationTransform) != 0x30)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001E5040:arg0 */
+struct CharacterAnimationTransform_a0 {
+    u8 pad_0[0x40];
+    f32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+    u8 pad_4C[0x18];
+    f32 unk_64; /* 0x64 */
+    u8 pad_68[0x1c];
+    f32 unk_84; /* 0x84 */
+    u8 pad_88[0xb00];
+    s8 * unk_B88; /* 0xb88 */
+    u8 pad_B8C[0x8];
+    s8 * unk_B94; /* 0xb94 */
+    u8 pad_B98[0x1c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xbec];
+    s32 unk_17A4; /* 0x17a4 */
+    u8 pad_17A8[0xbc];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_CharacterAnimationTransform_a0[1 - 2 * (sizeof(CharacterAnimationTransform_a0) != 0x1ffc)];
+
+/* 0x1d00 bytes; used by 1 functions; e.g. arg:001E1850:arg0 */
+struct CharacterAnimationTransition {
+    u8 pad_0[0xba4];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x1154];
+    s32 unk_1CFC; /* 0x1cfc */
+};
+typedef char dbz_size_check_CharacterAnimationTransition[1 - 2 * (sizeof(CharacterAnimationTransition) != 0x1d00)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001E2B00:arg0, stack:001E2B00:0x30>0x0, stack:001E2B00:0x38>0x0 */
+struct CharacterAnimationTransition_a0 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x50];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0xe];
+    s32 unk_13B4; /* 0x13b4 */
+    u8 pad_13B8[0x4a8];
+    s32 unk_1860; /* 0x1860 */
+    u8 pad_1864[0x240];
+    s32 unk_1AA4; /* 0x1aa4 */
+    u8 pad_1AA8[0x248];
+    s32 unk_1CF0; /* 0x1cf0 */
+    u8 pad_1CF4[0x8];
+    s32 unk_1CFC; /* 0x1cfc */
+    u8 pad_1D00[0x313];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_CharacterAnimationTransition_a0[1 - 2 * (sizeof(CharacterAnimationTransition_a0) != 0x2014)];
+
+/* 0x1a40 bytes; used by 1 functions; e.g. arg:001E39F0:arg0 */
+struct CharacterAnimationVariant {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x7e0];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x6e2];
+    s16 unk_1A3A; /* 0x1a3a */
+    s16 unk_1A3C; /* 0x1a3c */
+    u8 pad_1A3E[0x2];
+};
+typedef char dbz_size_check_CharacterAnimationVariant[1 - 2 * (sizeof(CharacterAnimationVariant) != 0x1a40)];
+
+/* 0x670 bytes; used by 1 functions; e.g. arg:001E7070:arg0 */
+struct CharacterAnimationVariant2 {
+    u8 pad_0[0x2c0];
+    s32 unk_2C0; /* 0x2c0 */
+    s32 unk_2C4; /* 0x2c4 */
+    Resource_a1 * unk_2C8; /* 0x2c8 */
+    u8 pad_2CC[0x260];
+    s32 unk_52C; /* 0x52c */
+    u8 pad_530[0x1c];
+    s32 unk_54C; /* 0x54c */
+    s32 unk_550; /* 0x550 */
+    s32 unk_554; /* 0x554 */
+    s32 unk_558; /* 0x558 */
+    s32 unk_55C; /* 0x55c */
+    s8 * unk_560; /* 0x560 */
+    s32 unk_564; /* 0x564 */
+    s8 * unk_568; /* 0x568 */
+    u8 pad_56C[0x100];
+    s8 unk_66C; /* 0x66c */
+    u8 pad_66D[0x3];
+};
+typedef char dbz_size_check_CharacterAnimationVariant2[1 - 2 * (sizeof(CharacterAnimationVariant2) != 0x670)];
+
+/* 0x1a34 bytes; used by 1 functions; e.g. arg:001E3AA0:arg0 */
+struct CharacterAnimationVariant_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x7e0];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x6d8];
+    s16 unk_1A30; /* 0x1a30 */
+    s16 unk_1A32; /* 0x1a32 */
+};
+typedef char dbz_size_check_CharacterAnimationVariant_a0[1 - 2 * (sizeof(CharacterAnimationVariant_a0) != 0x1a34)];
+
+/* 0x1966 bytes; used by 1 functions; e.g. arg:001D9BF0:arg0 */
+struct CharacterAnimation_a0 {
+    u8 pad_0[0x1964];
+    s8 unk_1964; /* 0x1964 */
+    s8 unk_1965; /* 0x1965 */
+};
+typedef char dbz_size_check_CharacterAnimation_a0[1 - 2 * (sizeof(CharacterAnimation_a0) != 0x1966)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:00219340:arg0 */
+struct CharacterAudioResource {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_CharacterAudioResource[1 - 2 * (sizeof(CharacterAudioResource) != 0xc)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00219410:arg0 */
+struct CharacterAudioResource2 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_CharacterAudioResource2[1 - 2 * (sizeof(CharacterAudioResource2) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00219470:arg0 */
+struct CharacterAudioResource3 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_CharacterAudioResource3[1 - 2 * (sizeof(CharacterAudioResource3) != 0x10)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:00219390:arg0, proven:CharacterAudioResource_a0 */
+struct CharacterAudioResource_a0 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    s32 unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_CharacterAudioResource_a0[1 - 2 * (sizeof(CharacterAudioResource_a0) != 0x1c)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:001D4710:arg0, arg:001C9610:arg0>0x58, arg:001C9910:arg0>0x58 */
+struct CharacterAuxiliaryResource {
+    u8 pad_0[0x2c];
+    s8 unk_2C; /* 0x2c */
+    s8 unk_2D; /* 0x2d */
+    s8 unk_2E; /* 0x2e */
+    u8 pad_2F[0x1];
+    s32 unk_30; /* 0x30 */
+    CharacterAuxiliaryResource_a2 * unk_34; /* 0x34 */
+    u8 pad_38[0x4];
+    s32 unk_3C; /* 0x3c */
+    s8 unk_40; /* 0x40 */
+    s8 unk_41; /* 0x41 */
+    u8 pad_42[0x2];
+};
+typedef char dbz_size_check_CharacterAuxiliaryResource[1 - 2 * (sizeof(CharacterAuxiliaryResource) != 0x44)];
+
+/* 0x3 bytes; used by 1 functions; e.g. arg:001D4970:arg0, ret:0013AAB0>0x38 */
+struct CharacterAuxiliaryResource_a0 {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+};
+typedef char dbz_size_check_CharacterAuxiliaryResource_a0[1 - 2 * (sizeof(CharacterAuxiliaryResource_a0) != 0x3)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001D4710:arg2, arg:001D4710:arg0>0x34 */
+struct CharacterAuxiliaryResource_a2 {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CharacterAuxiliaryResource_a2[1 - 2 * (sizeof(CharacterAuxiliaryResource_a2) != 0x8)];
+
+/* 0x42 bytes; used by 1 functions; e.g. arg:001D41F0:arg0 */
+struct CharacterAuxiliaryResources {
+    u8 pad_0[0x41];
+    s8 unk_41; /* 0x41 */
+};
+typedef char dbz_size_check_CharacterAuxiliaryResources[1 - 2 * (sizeof(CharacterAuxiliaryResources) != 0x42)];
+
+/* 0x80 bytes; used by 1 functions; e.g. arg:001D25B0:arg0, proven:CharacterClothComponent */
+struct CharacterClothComponent {
+    CharacterClothRenderData * cloth_grid; /* 0x0 */
+    s8 * sample_storage; /* 0x4 */
+    u8 pad_8[0x40];
+    s32 source_height; /* 0x48 */
+    s32 palette_matrix_index; /* 0x4c */
+    u32 opaque_50; /* 0x50 */
+    s32 output_matrix_index_a; /* 0x54 */
+    s8 * output_vector_a; /* 0x58 */
+    s32 output_matrix_index_b; /* 0x5c */
+    s8 * output_vector_b; /* 0x60 */
+    s32 source_width; /* 0x64 */
+    s8 * source_record; /* 0x68 */
+    s8 * runtime_context; /* 0x6c */
+    s8 * render_resource_context; /* 0x70 */
+    u8 pad_74[0xc];
+};
+typedef char dbz_size_check_CharacterClothComponent[1 - 2 * (sizeof(CharacterClothComponent) != 0x80)];
+
+/* 0x74 bytes; used by 1 functions; e.g. arg:001D2750:arg0 */
+struct CharacterClothComponent2 {
+    CharacterClothSolver * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x40];
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0xc];
+    s32 unk_58; /* 0x58 */
+    u8 pad_5C[0x4];
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s8 * unk_68; /* 0x68 */
+    Resource * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+};
+typedef char dbz_size_check_CharacterClothComponent2[1 - 2 * (sizeof(CharacterClothComponent2) != 0x74)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001D2B40:arg0, ret:0013AAB0>0x68 */
+struct CharacterClothComponent3 {
+    s16 unk_0; /* 0x0 */
+    s16 unk_2; /* 0x2 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_CharacterClothComponent3[1 - 2 * (sizeof(CharacterClothComponent3) != 0x20)];
+
+/* 0x70 bytes; used by 1 functions; e.g. arg:001D2340:arg0 */
+struct CharacterClothComponent_a0 {
+    SimulateCharacterCloth * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x40];
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    u8 pad_50[0x4];
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+};
+typedef char dbz_size_check_CharacterClothComponent_a0[1 - 2 * (sizeof(CharacterClothComponent_a0) != 0x70)];
+
+/* 0x70 bytes; used by 1 functions; e.g. arg:001D16F0:arg0, arg:001D25B0:arg0>0x0 */
+struct CharacterClothRenderData {
+    u8 pad_0[0x54];
+    s8 * vertex_records; /* 0x54 */
+    u8 pad_58[0x8];
+    u32 opaque_render_parameter_60; /* 0x60 */
+    s32 opaque_render_parameter_64; /* 0x64 */
+    s16 vertex_columns; /* 0x68 */
+    s16 vertex_rows; /* 0x6a */
+    s16 unk_6C; /* 0x6c */
+    s16 unk_6E; /* 0x6e */
+};
+typedef char dbz_size_check_CharacterClothRenderData[1 - 2 * (sizeof(CharacterClothRenderData) != 0x70)];
+
+/* 0x70 bytes; used by 2 functions; e.g. arg:001D1B80:arg0, arg:001D2750:arg0>0x0 */
+struct CharacterClothSolver {
+    u8 pad_0[0x48];
+    f32 unk_48; /* 0x48 */
+    f32 unk_4C; /* 0x4c */
+    s8 * unk_50; /* 0x50 */
+    s8 * unk_54; /* 0x54 */
+    u8 pad_58[0x4];
+    s32 unk_5C; /* 0x5c */
+    u8 pad_60[0xc];
+    s16 unk_6C; /* 0x6c */
+    s16 unk_6E; /* 0x6e */
+};
+typedef char dbz_size_check_CharacterClothSolver[1 - 2 * (sizeof(CharacterClothSolver) != 0x70)];
+
+/* 0x1a08 bytes; used by 2 functions; e.g. arg:001C4C10:arg0, arg:001E4CE0:arg0 */
+struct CharacterCollisionSpacing {
+    u8 pad_0[0x84];
+    f32 unk_84; /* 0x84 */
+    u8 pad_88[0xc];
+    f32 unk_94; /* 0x94 */
+    u8 pad_98[0xb1c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xf4];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6a6];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x6ac];
+    f32 unk_1A04; /* 0x1a04 */
+};
+typedef char dbz_size_check_CharacterCollisionSpacing[1 - 2 * (sizeof(CharacterCollisionSpacing) != 0x1a08)];
+
+/* 0x2014 bytes; used by 2 functions; e.g. arg:001D9480:arg0, arg:001D92B0:arg0>0x1354 */
+struct CharacterCompletionState {
+    u8 pad_0[0xba4];
+    s32 unk_BA4; /* 0xba4 */
+    s32 unk_BA8; /* 0xba8 */
+    u8 pad_BAC[0x7a4];
+    s32 unk_1350; /* 0x1350 */
+    s32 unk_1354; /* 0x1354 */
+    u8 pad_1358[0x468];
+    f32 unk_17C0; /* 0x17c0 */
+    u8 pad_17C4[0x1c];
+    s32 unk_17E0; /* 0x17e0 */
+    u8 pad_17E4[0xb0];
+    s32 unk_1894; /* 0x1894 */
+    s32 unk_1898; /* 0x1898 */
+    u8 pad_189C[0x1ac];
+    s32 unk_1A48; /* 0x1a48 */
+    u8 pad_1A4C[0x74];
+    s32 unk_1AC0; /* 0x1ac0 */
+    s32 unk_1AC4; /* 0x1ac4 */
+    u8 pad_1AC8[0x22c];
+    s8 * unk_1CF4; /* 0x1cf4 */
+    u8 pad_1CF8[0x1f0];
+    s32 unk_1EE8; /* 0x1ee8 */
+    u8 pad_1EEC[0xed];
+    s8 unk_1FD9; /* 0x1fd9 */
+    s8 unk_1FDA; /* 0x1fda */
+    u8 pad_1FDB[0x9];
+    s8 unk_1FE4; /* 0x1fe4 */
+    u8 pad_1FE5[0x13];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x16];
+    s8 unk_200F; /* 0x200f */
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x3];
+};
+typedef char dbz_size_check_CharacterCompletionState[1 - 2 * (sizeof(CharacterCompletionState) != 0x2014)];
+
+/* 0x1e14 bytes; used by 1 functions; e.g. arg:001C82C0:arg0, arg:001C82C0:arg0[0x1c] */
+struct CharacterComponent {
+    u8 pad_0[0x1df8];
+    s32 unk_1DF8; /* 0x1df8 */
+    s32 unk_1DFC; /* 0x1dfc */
+    s32 unk_1E00; /* 0x1e00 */
+    s32 unk_1E04; /* 0x1e04 */
+    s32 unk_1E08; /* 0x1e08 */
+    s32 unk_1E0C; /* 0x1e0c */
+    s32 unk_1E10; /* 0x1e10 */
+};
+typedef char dbz_size_check_CharacterComponent[1 - 2 * (sizeof(CharacterComponent) != 0x1e14)];
+
+/* 0x2f bytes; used by 1 functions; e.g. arg:001D4210:arg0 */
+struct CharacterComponent2 {
+    u8 pad_0[0x2c];
+    s8 unk_2C; /* 0x2c */
+    u8 pad_2D[0x1];
+    s8 unk_2E; /* 0x2e */
+};
+typedef char dbz_size_check_CharacterComponent2[1 - 2 * (sizeof(CharacterComponent2) != 0x2f)];
+
+/* 0x42 bytes; used by 1 functions; e.g. arg:001D43F0:arg0 */
+struct CharacterComponent3 {
+    u8 pad_0[0x2c];
+    s8 unk_2C; /* 0x2c */
+    u8 pad_2D[0x1];
+    s8 unk_2E; /* 0x2e */
+    u8 pad_2F[0x12];
+    s8 unk_41; /* 0x41 */
+};
+typedef char dbz_size_check_CharacterComponent3[1 - 2 * (sizeof(CharacterComponent3) != 0x42)];
+
+/* 0x2f bytes; used by 1 functions; e.g. arg:001D4620:arg0, arg:001C9840:arg0>0x58 */
+struct CharacterComponentContainer {
+    u8 pad_0[0x2c];
+    s8 unk_2C; /* 0x2c */
+    s8 unk_2D; /* 0x2d */
+    s8 unk_2E; /* 0x2e */
+};
+typedef char dbz_size_check_CharacterComponentContainer[1 - 2 * (sizeof(CharacterComponentContainer) != 0x2f)];
+
+/* 0x1e14 bytes; used by 1 functions; e.g. arg:001C8500:arg0, arg:001C8500:arg0[0x1c] */
+struct CharacterComponent_a0 {
+    u8 pad_0[0x1df8];
+    s32 unk_1DF8; /* 0x1df8 */
+    Resource_a1 * unk_1DFC; /* 0x1dfc */
+    u8 pad_1E00[0xc];
+    s8 * unk_1E0C; /* 0x1e0c */
+    s32 unk_1E10; /* 0x1e10 */
+};
+typedef char dbz_size_check_CharacterComponent_a0[1 - 2 * (sizeof(CharacterComponent_a0) != 0x1e14)];
+
+/* 0x1894 bytes; used by 1 functions; e.g. arg:001E4E20:arg0, stack:001E4E20:0x40>0x0 */
+struct CharacterContactQuery {
+    u8 pad_0[0x650];
+    s32 unk_650; /* 0x650 */
+    u8 pad_654[0x4];
+    s32 unk_658; /* 0x658 */
+    u8 pad_65C[0x520];
+    CharacterLight8 * unk_B7C; /* 0xb7c */
+    u8 pad_B80[0xcc4];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x48];
+    f32 unk_1890; /* 0x1890 */
+};
+typedef char dbz_size_check_CharacterContactQuery[1 - 2 * (sizeof(CharacterContactQuery) != 0x1894)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:001D0E40:arg0 */
+struct CharacterFileResource {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    s32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_CharacterFileResource[1 - 2 * (sizeof(CharacterFileResource) != 0x2c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001D0F80:arg0 */
+struct CharacterFileResource2 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterFileResource2[1 - 2 * (sizeof(CharacterFileResource2) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:001D0FC0:arg0 */
+struct CharacterFileResource3 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_CharacterFileResource3[1 - 2 * (sizeof(CharacterFileResource3) != 0x14)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:001D0EA0:arg0, proven:CharacterFileResource_a0 */
+struct CharacterFileResource_a0 {
+    Descriptor * unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    CharacterFileResource_a1 * unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    Resource_a1 * unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    Resource_a1 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_CharacterFileResource_a0[1 - 2 * (sizeof(CharacterFileResource_a0) != 0x2c)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001D0EA0:arg1, proven:CharacterFileResource_a1, arg:001D0EA0:arg0>0x10 */
+struct CharacterFileResource_a1 {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CharacterFileResource_a1[1 - 2 * (sizeof(CharacterFileResource_a1) != 0x8)];
+
+/* 0x1850 bytes; used by 1 functions; e.g. arg:001E3430:arg0 */
+struct CharacterFrameState {
+    u8 pad_0[0x184c];
+    s32 unk_184C; /* 0x184c */
+};
+typedef char dbz_size_check_CharacterFrameState[1 - 2 * (sizeof(CharacterFrameState) != 0x1850)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:001D7450:arg0 */
+struct CharacterHyperControl {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_CharacterHyperControl[1 - 2 * (sizeof(CharacterHyperControl) != 0x48)];
+
+/* 0x58 bytes; used by 1 functions; e.g. arg:001AA860:arg0 */
+struct CharacterInputMapping {
+    u8 pad_0[0x44];
+    s16 unk_44; /* 0x44 */
+    u8 pad_46[0x2];
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+};
+typedef char dbz_size_check_CharacterInputMapping[1 - 2 * (sizeof(CharacterInputMapping) != 0x58)];
+
+/* 0x38 bytes; used by 12 functions; e.g. arg:00236750:arg0, arg:002367B0:arg0, arg:00236830:arg0 */
+struct CharacterLight {
+    Character_a0 * unk_0; /* 0x0 */
+    Character_a0 * unk_4; /* 0x4 */
+    TcbCallbackSource * unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x4];
+    TransformChannelSample * unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_CharacterLight[1 - 2 * (sizeof(CharacterLight) != 0x38)];
+
+/* 0xc bytes; used by 2 functions; e.g. arg:00237840:arg0, g:00470570>0x0>0x268, arg:001CA780:arg0>0x1c */
+struct CharacterLight2 {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    u16 unk_8; /* 0x8 */
+    u8 pad_A[0x2];
+};
+typedef char dbz_size_check_CharacterLight2[1 - 2 * (sizeof(CharacterLight2) != 0xc)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002373E0:arg1 */
+struct CharacterLight3 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_CharacterLight3[1 - 2 * (sizeof(CharacterLight3) != 0x14)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002374B0:arg1 */
+struct CharacterLight4 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_CharacterLight4[1 - 2 * (sizeof(CharacterLight4) != 0x14)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:00237580:arg1 */
+struct CharacterLight5 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_CharacterLight5[1 - 2 * (sizeof(CharacterLight5) != 0x14)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:00237610:arg1 */
+struct CharacterLight6 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_CharacterLight6[1 - 2 * (sizeof(CharacterLight6) != 0x18)];
+
+/* 0x24 bytes; used by 1 functions; e.g. arg:00237670:arg1 */
+struct CharacterLight7 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+};
+typedef char dbz_size_check_CharacterLight7[1 - 2 * (sizeof(CharacterLight7) != 0x24)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002376B0:arg0, arg:001D90D0:arg0>0xb7c, arg:001E4E20:arg0>0xb7c */
+struct CharacterLight8 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_CharacterLight8[1 - 2 * (sizeof(CharacterLight8) != 0x14)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:002376F0:arg0 */
+struct CharacterLightInitializer {
+    u8 pad_0[0x28];
+    s32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_CharacterLightInitializer[1 - 2 * (sizeof(CharacterLightInitializer) != 0x2c)];
+
+/* 0x2bc bytes; used by 58 functions; e.g. ret:0013AAB0, ret:001C9AF0, ret:001CAAB0 */
+struct CharacterLightTransformOwner {
+    s8 * transform_record; /* 0x0 */
+    s32 source_slot; /* 0x4 */
+    u32 selector_mask; /* 0x8 */
+    u32 mode0_enabled; /* 0xc */
+    s8 * mode1_point_a; /* 0x10 */
+    s8 * mode1_point_b; /* 0x14 */
+    s32 source_vector_pair_handle; /* 0x18 */
+    f32 mode4_angle_parameter; /* 0x1c */
+    s32 unknown_20_37; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    File * unk_2C; /* 0x2c */
+    Tcb * unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    CharacterAuxiliaryResource_a0 * unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    Tcb * unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    Tcb * unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    Tcb * unk_54; /* 0x54 */
+    CharacterLightTransformOwner * unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    CharacterClothComponent3 * unk_68; /* 0x68 */
+    File * unk_6C; /* 0x6c */
+    File * unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    CharacterModelResource_a3 * unk_78; /* 0x78 */
+    s32 unk_7C; /* 0x7c */
+    s32 unk_80; /* 0x80 */
+    s8 * unk_84; /* 0x84 */
+    u8 pad_88[0x4];
+    s32 unk_8C; /* 0x8c */
+    Tcb * unk_90; /* 0x90 */
+    s16 unk_94; /* 0x94 */
+    u8 unk_96; /* 0x96 */
+    u8 unk_97; /* 0x97 */
+    u8 unk_98; /* 0x98 */
+    s8 unk_99; /* 0x99 */
+    u8 pad_9A[0x2];
+    Tcb * unk_9C; /* 0x9c */
+    u8 pad_A0[0x4];
+    Tcb * unk_A4; /* 0xa4 */
+    u8 pad_A8[0x3];
+    u8 unk_AB; /* 0xab */
+    s8 unk_AC; /* 0xac */
+    s8 unk_AD; /* 0xad */
+    u8 pad_AE[0x1];
+    s8 unk_AF; /* 0xaf */
+    s16 unk_B0; /* 0xb0 */
+    s16 unk_B2; /* 0xb2 */
+    s16 unk_B4; /* 0xb4 */
+    s16 unk_B6; /* 0xb6 */
+    s16 unk_B8; /* 0xb8 */
+    s16 unk_BA; /* 0xba */
+    s32 unk_BC; /* 0xbc */
+    s32 unk_C0; /* 0xc0 */
+    u8 pad_C4[0x8];
+    s8 unk_CC; /* 0xcc */
+    s8 unk_CD; /* 0xcd */
+    u8 pad_CE[0x2];
+    s16 unk_D0; /* 0xd0 */
+    u8 pad_D2[0xe];
+    s32 unk_E0; /* 0xe0 */
+    s32 unk_E4; /* 0xe4 */
+    s32 unk_E8; /* 0xe8 */
+    u8 pad_EC[0x4];
+    s16 unk_F0; /* 0xf0 */
+    u8 pad_F2[0x2];
+    s8 unk_F4; /* 0xf4 */
+    u8 pad_F5[0x3];
+    s32 unk_F8; /* 0xf8 */
+    s32 unk_FC; /* 0xfc */
+    s32 unk_100; /* 0x100 */
+    u8 pad_104[0x10];
+    s8 * unk_114; /* 0x114 */
+    u8 pad_118[0x4];
+    s32 unk_11C; /* 0x11c */
+    s32 unk_120; /* 0x120 */
+    u8 pad_124[0x10c];
+    s8 * unk_230; /* 0x230 */
+    u8 pad_234[0x8];
+    s16 unk_23C; /* 0x23c */
+    u8 pad_23E[0x1e];
+    s16 unk_25C; /* 0x25c */
+    s16 unk_25E; /* 0x25e */
+    u8 pad_260[0x2];
+    s8 unk_262; /* 0x262 */
+    u8 pad_263[0x1];
+    s8 unk_264; /* 0x264 */
+    u8 pad_265[0x1];
+    s8 unk_266; /* 0x266 */
+    s8 unk_267; /* 0x267 */
+    u8 pad_268[0x8];
+    s32 unk_270; /* 0x270 */
+    s32 unk_274; /* 0x274 */
+    u8 pad_278[0x8];
+    f32 unk_280; /* 0x280 */
+    s32 unk_284; /* 0x284 */
+    u8 pad_288[0xc];
+    File * unk_294; /* 0x294 */
+    File * unk_298; /* 0x298 */
+    File * unk_29C; /* 0x29c */
+    File * unk_2A0; /* 0x2a0 */
+    u8 pad_2A4[0xc];
+    File * unk_2B0; /* 0x2b0 */
+    File * unk_2B4; /* 0x2b4 */
+    s8 unk_2B8; /* 0x2b8 */
+    s8 unk_2B9; /* 0x2b9 */
+    u8 pad_2BA[0x2];
+};
+typedef char dbz_size_check_CharacterLightTransformOwner[1 - 2 * (sizeof(CharacterLightTransformOwner) != 0x2bc)];
+
+/* 0x38 bytes; used by 6 functions; e.g. arg:00237030:arg0, arg:002371C0:arg0, arg:00237400:arg0 */
+struct CharacterLight_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s8 * unk_18; /* 0x18 */
+    f32 unk_1C; /* 0x1c */
+    TransformChannelSample * unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    f32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_CharacterLight_a0[1 - 2 * (sizeof(CharacterLight_a0) != 0x38)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00237110:arg1 */
+struct CharacterLight_a1 {
+    u8 pad_0[0x10];
+    TransformChannelSample * unk_10; /* 0x10 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_CharacterLight_a1[1 - 2 * (sizeof(CharacterLight_a1) != 0x20)];
+
+/* 0x1ab4 bytes; used by 2 functions; e.g. arg:001D8FE0:arg1, arg:001E3290:arg0, arg:001E6F70:arg0 */
+struct CharacterMetaControl {
+    u8 pad_0[0x554];
+    s32 unk_554; /* 0x554 */
+    CharacterMetaControl * unk_558; /* 0x558 */
+    u8 pad_55C[0xc];
+    s8 * unk_568; /* 0x568 */
+    u8 pad_56C[0x1544];
+    Tcb * unk_1AB0; /* 0x1ab0 */
+};
+typedef char dbz_size_check_CharacterMetaControl[1 - 2 * (sizeof(CharacterMetaControl) != 0x1ab4)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:001E66E0:arg0 */
+struct CharacterMetaControl2 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_CharacterMetaControl2[1 - 2 * (sizeof(CharacterMetaControl2) != 0x40)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:001E6890:arg0 */
+struct CharacterMetaControl3 {
+    u8 pad_0[0x30];
+    CharacterAnimationState_a0 * unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    u8 pad_40[0x4];
+    s32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_CharacterMetaControl3[1 - 2 * (sizeof(CharacterMetaControl3) != 0x48)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:001E6CE0:arg0 */
+struct CharacterMetaControl4 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_CharacterMetaControl4[1 - 2 * (sizeof(CharacterMetaControl4) != 0x40)];
+
+/* 0x2010 bytes; used by 1 functions; e.g. arg:001E1D60:arg0 */
+struct CharacterMetaControl_a0 {
+    u8 pad_0[0xba4];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0xea0];
+    s32 unk_1A48; /* 0x1a48 */
+    u8 pad_1A4C[0x2a8];
+    s8 * unk_1CF4; /* 0x1cf4 */
+    s8 * unk_1CF8; /* 0x1cf8 */
+    u8 pad_1CFC[0x2fc];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x16];
+    s8 unk_200F; /* 0x200f */
+};
+typedef char dbz_size_check_CharacterMetaControl_a0[1 - 2 * (sizeof(CharacterMetaControl_a0) != 0x2010)];
+
+/* 0x90 bytes; used by 1 functions; e.g. arg:001C9840:arg0, arg:001CA8A0:arg0>0x0 */
+struct CharacterModelResource {
+    u8 pad_0[0x48];
+    s8 * descriptor_storage; /* 0x48 */
+    s8 * motion_object_storage; /* 0x4c */
+    s32 resource_kind; /* 0x50 */
+    s8 * entry; /* 0x54 */
+    CharacterComponentContainer * auxiliary_resource; /* 0x58 */
+    s8 * resource_entry_1; /* 0x5c */
+    u32 cache_key; /* 0x60 */
+    s8 * relocated_resource_payload; /* 0x64 */
+    s8 * resource_entry_0; /* 0x68 */
+    s8 * request_or_work_reference; /* 0x6c */
+    s8 * request_status_view; /* 0x70 */
+    u32 initialization_state; /* 0x74 */
+    s32 selector; /* 0x78 */
+    u32 reference_count; /* 0x7c */
+    s8 * previous; /* 0x80 */
+    s8 * next; /* 0x84 */
+    u8 pad_88[0x8];
+};
+typedef char dbz_size_check_CharacterModelResource[1 - 2 * (sizeof(CharacterModelResource) != 0x90)];
+
+/* 0x78 bytes; used by 7 functions; e.g. arg:001C9610:arg0, arg:001C9910:arg0, arg:001C9A70:arg0 */
+struct CharacterModelResource_a0 {
+    s16 unk_0; /* 0x0 */
+    u8 pad_2[0x4];
+    s16 unk_6; /* 0x6 */
+    u8 pad_8[0xc];
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    u8 pad_18[0xe];
+    s16 unk_26; /* 0x26 */
+    u8 pad_28[0x20];
+    Descriptor * unk_48; /* 0x48 */
+    Resource * unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    CharacterAuxiliaryResource * unk_58; /* 0x58 */
+    Resource_a1 * unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    Resource_a1 * unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s8 * unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+};
+typedef char dbz_size_check_CharacterModelResource_a0[1 - 2 * (sizeof(CharacterModelResource_a0) != 0x78)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:001C9AF0:arg3, ret:0013AAB0>0x78 */
+struct CharacterModelResource_a3 {
+    u8 pad_0[0x38];
+    s64 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_CharacterModelResource_a3[1 - 2 * (sizeof(CharacterModelResource_a3) != 0x40)];
+
+/* 0xb90 bytes; used by 1 functions; e.g. arg:001DB660:arg0 */
+struct CharacterMotionAdjustment {
+    u8 pad_0[0xac0];
+    s8 * unk_AC0; /* 0xac0 */
+    u8 pad_AC4[0xc4];
+    s8 * unk_B88; /* 0xb88 */
+    s8 * unk_B8C; /* 0xb8c */
+};
+typedef char dbz_size_check_CharacterMotionAdjustment[1 - 2 * (sizeof(CharacterMotionAdjustment) != 0xb90)];
+
+/* 0xac4 bytes; used by 1 functions; e.g. arg:001DB790:arg0 */
+struct CharacterMotionAdjustment_a0 {
+    u8 pad_0[0xac0];
+    s8 * unk_AC0; /* 0xac0 */
+};
+typedef char dbz_size_check_CharacterMotionAdjustment_a0[1 - 2 * (sizeof(CharacterMotionAdjustment_a0) != 0xac4)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:001C4250:arg1 */
+struct CharacterMotionEvent {
+    u8 pad_0[0x24];
+    s32 unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s16 unk_30; /* 0x30 */
+    u8 pad_32[0x4];
+    s16 unk_36; /* 0x36 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_CharacterMotionEvent[1 - 2 * (sizeof(CharacterMotionEvent) != 0x3c)];
+
+/* 0x17fc bytes; used by 1 functions; e.g. arg:001DC150:arg0 */
+struct CharacterMotionResponse {
+    u8 pad_0[0xbb4];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0x79c];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x498];
+    s8 * unk_17F0; /* 0x17f0 */
+    s32 unk_17F4; /* 0x17f4 */
+    s16 unk_17F8; /* 0x17f8 */
+    u8 pad_17FA[0x2];
+};
+typedef char dbz_size_check_CharacterMotionResponse[1 - 2 * (sizeof(CharacterMotionResponse) != 0x17fc)];
+
+/* 0x1894 bytes; used by 2 functions; e.g. arg:001D90D0:arg0, arg:002181A0:arg1, arg:00200270:arg0>0x0 */
+struct CharacterPostExecution {
+    u8 pad_0[0x650];
+    s32 unk_650; /* 0x650 */
+    u8 pad_654[0x4];
+    s32 unk_658; /* 0x658 */
+    u8 pad_65C[0x4d0];
+    s32 unk_B2C; /* 0xb2c */
+    u8 pad_B30[0x4c];
+    CharacterLight8 * unk_B7C; /* 0xb7c */
+    u8 pad_B80[0x13f];
+    s8 unk_CBF; /* 0xcbf */
+    u8 pad_CC0[0x694];
+    s32 unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4ec];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x48];
+    f32 unk_1890; /* 0x1890 */
+};
+typedef char dbz_size_check_CharacterPostExecution[1 - 2 * (sizeof(CharacterPostExecution) != 0x1894)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:0029D080:arg0, arg:0029D310:arg0 */
+struct CharacterQuaternionHierarchy {
+    u8 pad_0[0x40];
+    s8 * unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_CharacterQuaternionHierarchy[1 - 2 * (sizeof(CharacterQuaternionHierarchy) != 0x44)];
+
+/* 0x2020 bytes; used by 6 functions; e.g. arg:0013AFA0:arg0, arg:001C7670:arg0, arg:001D9A10:arg0 */
+struct CharacterRecord {
+    s128 unk_0; /* 0x0 */
+    s128 unk_10; /* 0x10 */
+    s128 unk_20; /* 0x20 */
+    s128 unk_30; /* 0x30 */
+    u8 pad_40[0xb48];
+    MotionPrimaryAlternate * unk_B88; /* 0xb88 */
+    u8 pad_B8C[0x18];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x8];
+    s8 * unk_BB0; /* 0xbb0 */
+    u8 pad_BB4[0xf0];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x2];
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u8 pad_CB2[0x4];
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x698];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x4];
+    s8 * unk_1358; /* 0x1358 */
+    u8 pad_135C[0x1e8];
+    s32 unk_1544; /* 0x1544 */
+    u8 pad_1548[0x258];
+    s32 unk_17A0; /* 0x17a0 */
+    s32 unk_17A4; /* 0x17a4 */
+    s32 unk_17A8; /* 0x17a8 */
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0xc];
+    s32 unk_17BC; /* 0x17bc */
+    f32 unk_17C0; /* 0x17c0 */
+    f32 unk_17C4; /* 0x17c4 */
+    u8 pad_17C8[0x4];
+    f32 unk_17CC; /* 0x17cc */
+    f32 unk_17D0; /* 0x17d0 */
+    f32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0x8];
+    s32 unk_17E0; /* 0x17e0 */
+    s32 unk_17E4; /* 0x17e4 */
+    s32 unk_17E8; /* 0x17e8 */
+    s32 unk_17EC; /* 0x17ec */
+    s32 unk_17F0; /* 0x17f0 */
+    s32 unk_17F4; /* 0x17f4 */
+    s16 unk_17F8; /* 0x17f8 */
+    s16 unk_17FA; /* 0x17fa */
+    u8 pad_17FC[0x8];
+    s32 unk_1804; /* 0x1804 */
+    s32 unk_1808; /* 0x1808 */
+    u8 pad_180C[0x33];
+    s8 unk_183F; /* 0x183f */
+    u8 pad_1840[0x8];
+    s32 unk_1848; /* 0x1848 */
+    s32 unk_184C; /* 0x184c */
+    s32 unk_1850; /* 0x1850 */
+    s32 unk_1854; /* 0x1854 */
+    s32 unk_1858; /* 0x1858 */
+    s32 unk_185C; /* 0x185c */
+    u8 pad_1860[0x4];
+    s32 unk_1864; /* 0x1864 */
+    s16 unk_1868; /* 0x1868 */
+    u8 pad_186A[0x26];
+    s32 unk_1890; /* 0x1890 */
+    s32 unk_1894; /* 0x1894 */
+    s32 unk_1898; /* 0x1898 */
+    s32 unk_189C; /* 0x189c */
+    s32 unk_18A0; /* 0x18a0 */
+    s32 unk_18A4; /* 0x18a4 */
+    u8 pad_18A8[0x18];
+    s32 unk_18C0; /* 0x18c0 */
+    u8 pad_18C4[0x4];
+    s32 unk_18C8; /* 0x18c8 */
+    s32 unk_18CC; /* 0x18cc */
+    s32 unk_18D0; /* 0x18d0 */
+    s32 unk_18D4; /* 0x18d4 */
+    s32 unk_18D8; /* 0x18d8 */
+    s32 unk_18DC; /* 0x18dc */
+    s32 unk_18E0; /* 0x18e0 */
+    u8 pad_18E4[0x104];
+    s16 unk_19E8; /* 0x19e8 */
+    s16 unk_19EA; /* 0x19ea */
+    s16 unk_19EC; /* 0x19ec */
+    s16 unk_19EE; /* 0x19ee */
+    s16 unk_19F0; /* 0x19f0 */
+    u8 pad_19F2[0x2];
+    s32 unk_19F4; /* 0x19f4 */
+    s32 unk_19F8; /* 0x19f8 */
+    s32 unk_19FC; /* 0x19fc */
+    s32 unk_1A00; /* 0x1a00 */
+    s32 unk_1A04; /* 0x1a04 */
+    s32 unk_1A08; /* 0x1a08 */
+    u8 pad_1A0C[0x18];
+    s32 unk_1A24; /* 0x1a24 */
+    s32 unk_1A28; /* 0x1a28 */
+    s32 unk_1A2C; /* 0x1a2c */
+    u8 pad_1A30[0x10];
+    s32 unk_1A40; /* 0x1a40 */
+    s32 unk_1A44; /* 0x1a44 */
+    s32 unk_1A48; /* 0x1a48 */
+    s32 unk_1A4C; /* 0x1a4c */
+    s32 unk_1A50; /* 0x1a50 */
+    s32 unk_1A54; /* 0x1a54 */
+    s16 unk_1A58; /* 0x1a58 */
+    s16 unk_1A5A; /* 0x1a5a */
+    s16 unk_1A5C; /* 0x1a5c */
+    s8 unk_1A5E; /* 0x1a5e */
+    u8 pad_1A5F[0x5];
+    s8 unk_1A64; /* 0x1a64 */
+    u8 pad_1A65[0xb];
+    s32 unk_1A70; /* 0x1a70 */
+    s32 unk_1A74; /* 0x1a74 */
+    s32 unk_1A78; /* 0x1a78 */
+    s32 unk_1A7C; /* 0x1a7c */
+    u8 pad_1A80[0x20];
+    s32 unk_1AA0; /* 0x1aa0 */
+    s32 unk_1AA4; /* 0x1aa4 */
+    s32 unk_1AA8; /* 0x1aa8 */
+    s32 unk_1AAC; /* 0x1aac */
+    u8 pad_1AB0[0x4];
+    s32 unk_1AB4; /* 0x1ab4 */
+    s16 unk_1AB8; /* 0x1ab8 */
+    u8 pad_1ABA[0x6];
+    s32 unk_1AC0; /* 0x1ac0 */
+    s32 unk_1AC4; /* 0x1ac4 */
+    s32 unk_1AC8; /* 0x1ac8 */
+    s16 unk_1ACC; /* 0x1acc */
+    s16 unk_1ACE; /* 0x1ace */
+    s16 unk_1AD0; /* 0x1ad0 */
+    u8 pad_1AD2[0xe];
+    s32 unk_1AE0; /* 0x1ae0 */
+    u8 pad_1AE4[0x20c];
+    s32 unk_1CF0; /* 0x1cf0 */
+    s8 * unk_1CF4; /* 0x1cf4 */
+    s8 * unk_1CF8; /* 0x1cf8 */
+    u8 pad_1CFC[0xb8];
+    s16 unk_1DB4; /* 0x1db4 */
+    u8 pad_1DB6[0x12e];
+    s32 unk_1EE4; /* 0x1ee4 */
+    u8 pad_1EE8[0xfc];
+    s8 unk_1FE4; /* 0x1fe4 */
+    u8 pad_1FE5[0x1];
+    s16 unk_1FE6; /* 0x1fe6 */
+    s16 unk_1FE8; /* 0x1fe8 */
+    s16 unk_1FEA; /* 0x1fea */
+    s16 unk_1FEC; /* 0x1fec */
+    s16 unk_1FEE; /* 0x1fee */
+    s16 unk_1FF0; /* 0x1ff0 */
+    u8 pad_1FF2[0x2];
+    s32 unk_1FF4; /* 0x1ff4 */
+    u8 pad_1FF8[0x1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    s8 unk_1FFA; /* 0x1ffa */
+    s8 unk_1FFB; /* 0x1ffb */
+    s8 unk_1FFC; /* 0x1ffc */
+    u8 pad_1FFD[0x1];
+    s8 unk_1FFE; /* 0x1ffe */
+    s8 unk_1FFF; /* 0x1fff */
+    s8 unk_2000; /* 0x2000 */
+    s8 unk_2001; /* 0x2001 */
+    s8 unk_2002; /* 0x2002 */
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    s8 unk_2005; /* 0x2005 */
+    s8 unk_2006; /* 0x2006 */
+    s8 unk_2007; /* 0x2007 */
+    s8 unk_2008; /* 0x2008 */
+    s8 unk_2009; /* 0x2009 */
+    u8 pad_200A[0x1];
+    s8 unk_200B; /* 0x200b */
+    s8 unk_200C; /* 0x200c */
+    s8 unk_200D; /* 0x200d */
+    s8 unk_200E; /* 0x200e */
+    s8 unk_200F; /* 0x200f */
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x1];
+    s8 unk_2013; /* 0x2013 */
+    s8 unk_2014; /* 0x2014 */
+    s8 unk_2015; /* 0x2015 */
+    s8 unk_2016; /* 0x2016 */
+    s8 unk_2017; /* 0x2017 */
+    s8 unk_2018; /* 0x2018 */
+    s8 unk_2019; /* 0x2019 */
+    s8 unk_201A; /* 0x201a */
+    s8 unk_201B; /* 0x201b */
+    s8 unk_201C; /* 0x201c */
+    s8 unk_201D; /* 0x201d */
+    s8 unk_201E; /* 0x201e */
+    s8 unk_201F; /* 0x201f */
+};
+typedef char dbz_size_check_CharacterRecord[1 - 2 * (sizeof(CharacterRecord) != 0x2020)];
+
+/* 0x2020 bytes; used by 3 functions; e.g. arg:001C55D0:arg0, arg:001C5870:arg0, arg:001E0A50:arg0 */
+struct CharacterRender {
+    u8 pad_0[0xb80];
+    s8 * unk_B80; /* 0xb80 */
+    u8 pad_B84[0x4];
+    s8 * unk_B88; /* 0xb88 */
+    u8 pad_B8C[0xbc];
+    s64 unk_C48; /* 0xc48 */
+    s32 unk_C50; /* 0xc50 */
+    u8 pad_C54[0x6f];
+    s8 unk_CC3; /* 0xcc3 */
+    u8 pad_CC4[0x68c];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4ec];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x24];
+    s32 unk_186C; /* 0x186c */
+    f32 unk_1870; /* 0x1870 */
+    u8 pad_1874[0x4];
+    u8 unk_1878; /* 0x1878 */
+    u8 unk_1879; /* 0x1879 */
+    u8 unk_187A; /* 0x187a */
+    u8 pad_187B[0x1];
+    u8 unk_187C; /* 0x187c */
+    u8 unk_187D; /* 0x187d */
+    u8 unk_187E; /* 0x187e */
+    u8 pad_187F[0x1];
+    f32 unk_1880; /* 0x1880 */
+    u8 pad_1884[0x4];
+    u8 unk_1888; /* 0x1888 */
+    u8 unk_1889; /* 0x1889 */
+    u8 unk_188A; /* 0x188a */
+    u8 pad_188B[0x1];
+    u8 unk_188C; /* 0x188c */
+    u8 unk_188D; /* 0x188d */
+    u8 unk_188E; /* 0x188e */
+    u8 pad_188F[0x781];
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0xd];
+    s8 unk_201E; /* 0x201e */
+    u8 pad_201F[0x1];
+};
+typedef char dbz_size_check_CharacterRender[1 - 2 * (sizeof(CharacterRender) != 0x2020)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001C2B10:arg0 */
+struct CharacterRenderAction {
+    u8 pad_0[0xcac];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6a6];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x58];
+    s32 unk_13B0; /* 0x13b0 */
+    u8 pad_13B4[0x4];
+    s32 unk_13B8; /* 0x13b8 */
+    s32 unk_13BC; /* 0x13bc */
+    u8 pad_13C0[0x3ec];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x20];
+    f32 unk_17D0; /* 0x17d0 */
+    f32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0x268];
+    f32 unk_1A40; /* 0x1a40 */
+    u8 pad_1A44[0x5a8];
+    s16 unk_1FEC; /* 0x1fec */
+    u8 pad_1FEE[0xa];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x16];
+    s8 unk_200F; /* 0x200f */
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x2];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_CharacterRenderAction[1 - 2 * (sizeof(CharacterRenderAction) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BD760:arg0 */
+struct CharacterRenderAnimation {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xa8];
+    f32 unk_C60; /* 0xc60 */
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x6];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_CharacterRenderAnimation[1 - 2 * (sizeof(CharacterRenderAnimation) != 0x2014)];
+
+/* 0x2014 bytes; used by 3 functions; e.g. arg:001E94C0:arg0, arg:00236090:arg0, arg:002CC240:arg0 */
+struct CharacterRenderCallback {
+    u8 pad_0[0xcac];
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    u8 pad_CB0[0x6a0];
+    EvaluateCharacterAnimation * unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x454];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x20];
+    f32 unk_17D0; /* 0x17d0 */
+    f32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0x30];
+    f32 unk_1808; /* 0x1808 */
+    u8 pad_180C[0x234];
+    f32 unk_1A40; /* 0x1a40 */
+    u8 pad_1A44[0x5a8];
+    s16 unk_1FEC; /* 0x1fec */
+    u8 pad_1FEE[0xa];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x16];
+    s8 unk_200F; /* 0x200f */
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x2];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_CharacterRenderCallback[1 - 2 * (sizeof(CharacterRenderCallback) != 0x2014)];
+
+/* 0x1ef8 bytes; used by 1 functions; e.g. arg:001C8340:arg0 */
+struct CharacterRenderComponent {
+    u8 pad_0[0xb7c];
+    s32 unk_B7C; /* 0xb7c */
+    u8 pad_B80[0x67c];
+    s32 unk_11FC; /* 0x11fc */
+    u8 pad_1200[0xcd8];
+    s32 unk_1ED8; /* 0x1ed8 */
+    s32 unk_1EDC; /* 0x1edc */
+    s32 unk_1EE0; /* 0x1ee0 */
+    s32 unk_1EE4; /* 0x1ee4 */
+    s32 unk_1EE8; /* 0x1ee8 */
+    s32 unk_1EEC; /* 0x1eec */
+    s32 unk_1EF0; /* 0x1ef0 */
+    s32 unk_1EF4; /* 0x1ef4 */
+};
+typedef char dbz_size_check_CharacterRenderComponent[1 - 2 * (sizeof(CharacterRenderComponent) != 0x1ef8)];
+
+/* 0x1864 bytes; used by 1 functions; e.g. arg:001D9280:arg0 */
+struct CharacterRenderScalar {
+    u8 pad_0[0x1860];
+    s32 unk_1860; /* 0x1860 */
+};
+typedef char dbz_size_check_CharacterRenderScalar[1 - 2 * (sizeof(CharacterRenderScalar) != 0x1864)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BD530:arg0 */
+struct CharacterRenderState {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x133d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_CharacterRenderState[1 - 2 * (sizeof(CharacterRenderState) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001D8710:arg0, stack:001D8710:0x40>0x0 */
+struct CharacterRenderState_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x1c];
+    s32 unk_64; /* 0x64 */
+    u8 pad_68[0x1c];
+    f32 unk_84; /* 0x84 */
+    u8 pad_88[0x5c8];
+    s32 unk_650; /* 0x650 */
+    u8 pad_654[0x4];
+    s32 unk_658; /* 0x658 */
+    u8 pad_65C[0x514];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x10];
+    s32 unk_B84; /* 0xb84 */
+    u8 pad_B88[0xc];
+    s8 * unk_B94; /* 0xb94 */
+    u8 pad_B98[0xc];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0xfc];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x8];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x5];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0x696];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x3fe];
+    s32 unk_17A4; /* 0x17a4 */
+    u8 pad_17A8[0x9c];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x78];
+    s32 unk_18C0; /* 0x18c0 */
+    u8 pad_18C4[0x130];
+    s32 unk_19F4; /* 0x19f4 */
+    s32 unk_19F8; /* 0x19f8 */
+    s32 unk_19FC; /* 0x19fc */
+    s32 unk_1A00; /* 0x1a00 */
+    s32 unk_1A04; /* 0x1a04 */
+    u8 pad_1A08[0xb2];
+    s16 unk_1ABA; /* 0x1aba */
+    s16 unk_1ABC; /* 0x1abc */
+    u8 pad_1ABE[0x23a];
+    s8 * unk_1CF8; /* 0x1cf8 */
+    u8 pad_1CFC[0x2fd];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_CharacterRenderState_a0[1 - 2 * (sizeof(CharacterRenderState_a0) != 0x1ffc)];
+
+/* 0x1efc bytes; used by 1 functions; e.g. arg:001C8B50:arg0 */
+struct CharacterRenderVariant {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x9a4];
+    s8 * unk_1CF8; /* 0x1cf8 */
+    s32 unk_1CFC; /* 0x1cfc */
+    u8 pad_1D00[0xd];
+    s8 unk_1D0D; /* 0x1d0d */
+    u8 pad_1D0E[0xae];
+    CharacterLightTransformOwner * unk_1DBC; /* 0x1dbc */
+    u8 pad_1DC0[0x38];
+    s32 unk_1DF8; /* 0x1df8 */
+    u8 pad_1DFC[0x10];
+    File * unk_1E0C; /* 0x1e0c */
+    s32 unk_1E10; /* 0x1e10 */
+    s32 unk_1E14; /* 0x1e14 */
+    u8 pad_1E18[0x10];
+    File * unk_1E28; /* 0x1e28 */
+    s32 unk_1E2C; /* 0x1e2c */
+    u8 pad_1E30[0xbc];
+    File * unk_1EEC; /* 0x1eec */
+    u8 pad_1EF0[0x4];
+    File * unk_1EF4; /* 0x1ef4 */
+    File * unk_1EF8; /* 0x1ef8 */
+};
+typedef char dbz_size_check_CharacterRenderVariant[1 - 2 * (sizeof(CharacterRenderVariant) != 0x1efc)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:001C8B50:arg1 */
+struct CharacterRenderVariant_a1 {
+    u8 pad_0[0x14];
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+};
+typedef char dbz_size_check_CharacterRenderVariant_a1[1 - 2 * (sizeof(CharacterRenderVariant_a1) != 0x18)];
+
+/* 0x184c bytes; used by 26 functions; e.g. arg:0022F660:arg0, g:0058BBB0, lvar:002300E0:0x1c0 */
+struct CharacterResourceAction {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x5];
+    s8 unk_15; /* 0x15 */
+    s8 unk_16; /* 0x16 */
+    s8 unk_17; /* 0x17 */
+    f32 unk_18; /* 0x18 */
+    s16 unk_1C; /* 0x1c */
+    s16 unk_1E; /* 0x1e */
+    s16 unk_20; /* 0x20 */
+    s16 unk_22; /* 0x22 */
+    u8 pad_24[0x4];
+    f32 unk_28; /* 0x28 */
+    f32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    s8 unk_34; /* 0x34 */
+    s8 unk_35; /* 0x35 */
+    s8 unk_36; /* 0x36 */
+    s8 unk_37; /* 0x37 */
+    s8 unk_38; /* 0x38 */
+    s8 unk_39; /* 0x39 */
+    s16 unk_3A; /* 0x3a */
+    s16 unk_3C; /* 0x3c */
+    s16 unk_3E; /* 0x3e */
+    s16 unk_40; /* 0x40 */
+    s8 unk_42; /* 0x42 */
+    u8 pad_43[0x1];
+    s8 * unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+    f32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+    f32 unk_54; /* 0x54 */
+    s16 unk_58; /* 0x58 */
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    s16 unk_5E; /* 0x5e */
+    s16 unk_60; /* 0x60 */
+    s16 unk_62; /* 0x62 */
+    u8 pad_64[0x3e];
+    s8 unk_A2; /* 0xa2 */
+    s8 unk_A3; /* 0xa3 */
+    s8 unk_A4; /* 0xa4 */
+    u8 pad_A5[0x1];
+    s16 unk_A6; /* 0xa6 */
+    s16 unk_A8; /* 0xa8 */
+    s8 unk_AA; /* 0xaa */
+    s8 unk_AB; /* 0xab */
+    f32 unk_AC; /* 0xac */
+    f32 unk_B0; /* 0xb0 */
+    s8 unk_B4; /* 0xb4 */
+    s8 unk_B5; /* 0xb5 */
+    u8 pad_B6[0x1];
+    s8 unk_B7; /* 0xb7 */
+    s8 unk_B8; /* 0xb8 */
+    u8 unk_B9; /* 0xb9 */
+    s16 unk_BA; /* 0xba */
+    s16 unk_BC; /* 0xbc */
+    s16 unk_BE; /* 0xbe */
+    u8 pad_C0[0xbec];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0xa];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x694];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4f0];
+    f32 unk_1848; /* 0x1848 */
+};
+typedef char dbz_size_check_CharacterResourceAction[1 - 2 * (sizeof(CharacterResourceAction) != 0x184c)];
+
+/* 0x184c bytes; used by 1 functions; e.g. arg:0022F520:arg0 */
+struct CharacterResourceAction2 {
+    u8 pad_0[0xcb8];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x694];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4f0];
+    f32 unk_1848; /* 0x1848 */
+};
+typedef char dbz_size_check_CharacterResourceAction2[1 - 2 * (sizeof(CharacterResourceAction2) != 0x184c)];
+
+/* 0x7 bytes; used by 1 functions; e.g. arg:0022F900:arg0 */
+struct CharacterResourceAction3 {
+    u8 pad_0[0x6];
+    s8 unk_6; /* 0x6 */
+};
+typedef char dbz_size_check_CharacterResourceAction3[1 - 2 * (sizeof(CharacterResourceAction3) != 0x7)];
+
+/* 0x7 bytes; used by 1 functions; e.g. arg:0022EB70:arg0, stack:0022EB70:0x148>0x0 */
+struct CharacterResourceAction_a0 {
+    u8 pad_0[0x6];
+    s8 unk_6; /* 0x6 */
+};
+typedef char dbz_size_check_CharacterResourceAction_a0[1 - 2 * (sizeof(CharacterResourceAction_a0) != 0x7)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:001D3E10:arg0, arg:001D3FF0:arg0 */
+struct CharacterResourceBuffer {
+    Resource * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+};
+typedef char dbz_size_check_CharacterResourceBuffer[1 - 2 * (sizeof(CharacterResourceBuffer) != 0x10)];
+
+/* 0xb0 bytes; used by 1 functions; e.g. arg:001C9F30:arg0, proven:CharacterResourceCacheRecord, arg:001CA8A0:arg0>0x4 */
+struct CharacterResourceCacheRecord {
+    u8 pad_0[0x18];
+    s8 * descriptor_storage; /* 0x18 */
+    s8 * motion_object_storage; /* 0x1c */
+    u8 pad_20[0x60];
+    s8 * cache_entry; /* 0x80 */
+    s8 * relocated_resource_payload; /* 0x84 */
+    s8 * resource_entry_0; /* 0x88 */
+    s8 * resource_entry_1; /* 0x8c */
+    s8 * file_request; /* 0x90 */
+    s8 * request_status_view; /* 0x94 */
+    u32 initialization_state; /* 0x98 */
+    s32 selector_key; /* 0x9c */
+    u32 reference_count; /* 0xa0 */
+    s8 * previous; /* 0xa4 */
+    s8 * next; /* 0xa8 */
+    u32 unknown_ac; /* 0xac */
+};
+typedef char dbz_size_check_CharacterResourceCacheRecord[1 - 2 * (sizeof(CharacterResourceCacheRecord) != 0xb0)];
+
+/* 0x1ef4 bytes; used by 1 functions; e.g. arg:001C7D90:arg0 */
+struct CharacterResourceComponent {
+    u8 pad_0[0x1e00];
+    Resource_a1 * unk_1E00; /* 0x1e00 */
+    Resource_a1 * unk_1E04; /* 0x1e04 */
+    Resource_a1 * unk_1E08; /* 0x1e08 */
+    u8 pad_1E0C[0xe4];
+    s32 unk_1EF0; /* 0x1ef0 */
+};
+typedef char dbz_size_check_CharacterResourceComponent[1 - 2 * (sizeof(CharacterResourceComponent) != 0x1ef4)];
+
+/* 0x28 bytes; used by 1 functions; e.g. arg:001CA8A0:arg0, proven:CharacterResourceContext */
+struct CharacterResourceContext {
+    CharacterModelResource * resource_a; /* 0x0 */
+    CharacterResourceCacheRecord * resource_b; /* 0x4 */
+    s8 * character_table_entry; /* 0x8 */
+    s32 source_row; /* 0xc */
+    s32 source_mode_entry; /* 0x10 */
+    s32 unknown_14; /* 0x14 */
+    s32 selector_index; /* 0x18 */
+    s8 * owner_out; /* 0x1c */
+    s8 * selected_resource_view; /* 0x20 */
+    u32 initialization_state; /* 0x24 */
+};
+typedef char dbz_size_check_CharacterResourceContext[1 - 2 * (sizeof(CharacterResourceContext) != 0x28)];
+
+/* 0x28 bytes; used by 6 functions; e.g. arg:001CA780:arg0, arg:001CA8F0:arg0, arg:001CAA30:arg0 */
+struct CharacterResourceContext_a0 {
+    CharacterModelResource_a0 * unk_0; /* 0x0 */
+    CompleteCharacterResource * unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0xc];
+    CharacterLight2 * unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+};
+typedef char dbz_size_check_CharacterResourceContext_a0[1 - 2 * (sizeof(CharacterResourceContext_a0) != 0x28)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:002439E0:arg0 */
+struct CharacterRuntimeRecord {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s16 unk_18; /* 0x18 */
+    u8 pad_1A[0x2];
+};
+typedef char dbz_size_check_CharacterRuntimeRecord[1 - 2 * (sizeof(CharacterRuntimeRecord) != 0x1c)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:00243D80:arg0 */
+struct CharacterRuntimeRecord2 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s16 unk_18; /* 0x18 */
+    u8 pad_1A[0x2];
+};
+typedef char dbz_size_check_CharacterRuntimeRecord2[1 - 2 * (sizeof(CharacterRuntimeRecord2) != 0x1c)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:00243AF0:arg0 */
+struct CharacterRuntimeRecord_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_CharacterRuntimeRecord_a0[1 - 2 * (sizeof(CharacterRuntimeRecord_a0) != 0x18)];
+
+/* 0x440 bytes; used by 3 functions; e.g. arg:001A9230:arg0, arg:001A9460:arg0, arg:001AA450:arg0 */
+struct CharacterScriptInput {
+    u8 pad_0[0x44];
+    s16 unk_44; /* 0x44 */
+    u8 pad_46[0x2];
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    u8 pad_58[0x3d4];
+    s16 unk_42C; /* 0x42c */
+    s16 unk_42E; /* 0x42e */
+    s16 unk_430; /* 0x430 */
+    s16 unk_432; /* 0x432 */
+    u8 pad_434[0x8];
+    s8 unk_43C; /* 0x43c */
+    s8 unk_43D; /* 0x43d */
+    u8 pad_43E[0x2];
+};
+typedef char dbz_size_check_CharacterScriptInput[1 - 2 * (sizeof(CharacterScriptInput) != 0x440)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:001D5160:arg0 */
+struct CharacterScriptInput2 {
+    CharacterScriptInput_a0 * unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s16 unk_8; /* 0x8 */
+    u8 pad_A[0x2];
+};
+typedef char dbz_size_check_CharacterScriptInput2[1 - 2 * (sizeof(CharacterScriptInput2) != 0xc)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:001D52B0:arg0 */
+struct CharacterScriptInput3 {
+    QueryCharacterScript3 * unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s16 unk_8; /* 0x8 */
+    u8 pad_A[0x2];
+};
+typedef char dbz_size_check_CharacterScriptInput3[1 - 2 * (sizeof(CharacterScriptInput3) != 0xc)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:001D5330:arg0 */
+struct CharacterScriptInput4 {
+    QueryCharacterScript4 * unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_CharacterScriptInput4[1 - 2 * (sizeof(CharacterScriptInput4) != 0xc)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:001D6C70:arg0 */
+struct CharacterScriptInput5 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_CharacterScriptInput5[1 - 2 * (sizeof(CharacterScriptInput5) != 0x38)];
+
+/* 0x1ad4 bytes; used by 3 functions; e.g. arg:001E8830:arg0, arg:00233B20:arg0, stack:001E8A30:0x10 */
+struct CharacterScriptInput_a0 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x728];
+    s16 unk_1ACE; /* 0x1ace */
+    s16 unk_1AD0; /* 0x1ad0 */
+    s16 unk_1AD2; /* 0x1ad2 */
+};
+typedef char dbz_size_check_CharacterScriptInput_a0[1 - 2 * (sizeof(CharacterScriptInput_a0) != 0x1ad4)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00233B20:arg1, stack:001E8830:0x40 */
+struct CharacterScriptInput_a1 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_CharacterScriptInput_a1[1 - 2 * (sizeof(CharacterScriptInput_a1) != 0x10)];
+
+/* 0x8abc bytes; used by 516 functions; e.g. arg:0012DEE0:arg0, arg:00131B90:arg0, arg:00131D00:arg0 */
+struct CharacterScriptRuntimeContext {
+    f32 opaque_0000_07e1; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    f32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+    u8 pad_60[0x44];
+    f32 unk_A4; /* 0xa4 */
+    u8 pad_A8[0xc];
+    f32 unk_B4; /* 0xb4 */
+    u8 pad_B8[0xcc];
+    f32 unk_184; /* 0x184 */
+    s32 unk_188; /* 0x188 */
+    u8 pad_18C[0x8];
+    f32 unk_194; /* 0x194 */
+    u8 pad_198[0x28];
+    f32 unk_1C0; /* 0x1c0 */
+    f32 unk_1C4; /* 0x1c4 */
+    s32 unk_1C8; /* 0x1c8 */
+    u8 pad_1CC[0x4];
+    f32 unk_1D0; /* 0x1d0 */
+    s32 unk_1D4; /* 0x1d4 */
+    f32 unk_1D8; /* 0x1d8 */
+    f32 unk_1DC; /* 0x1dc */
+    f32 unk_1E0; /* 0x1e0 */
+    u8 pad_1E4[0x8];
+    s32 unk_1EC; /* 0x1ec */
+    f32 unk_1F0; /* 0x1f0 */
+    u8 pad_1F4[0x2c];
+    s32 unk_220; /* 0x220 */
+    s32 unk_224; /* 0x224 */
+    s32 unk_228; /* 0x228 */
+    s32 unk_22C; /* 0x22c */
+    s32 unk_230; /* 0x230 */
+    Resource_a1 * unk_234; /* 0x234 */
+    s32 unk_238; /* 0x238 */
+    u8 pad_23C[0x4];
+    f32 unk_240; /* 0x240 */
+    u8 pad_244[0x4];
+    f32 unk_248; /* 0x248 */
+    f32 unk_24C; /* 0x24c */
+    u8 pad_250[0x10];
+    s8 * unk_260; /* 0x260 */
+    s8 * unk_264; /* 0x264 */
+    CharacterLight2 * unk_268; /* 0x268 */
+    u8 pad_26C[0x24];
+    s32 unk_290; /* 0x290 */
+    u8 pad_294[0x1c];
+    s32 unk_2B0; /* 0x2b0 */
+    u8 pad_2B4[0xc];
+    File * unk_2C0; /* 0x2c0 */
+    u8 pad_2C4[0x98];
+    s32 unk_35C; /* 0x35c */
+    u8 pad_360[0x1c];
+    s32 unk_37C; /* 0x37c */
+    u8 pad_380[0xc];
+    File * unk_38C; /* 0x38c */
+    u8 pad_390[0x230];
+    s8 * unk_5C0; /* 0x5c0 */
+    f32 unk_5C4; /* 0x5c4 */
+    u8 pad_5C8[0x4];
+    s32 unk_5CC; /* 0x5cc */
+    s32 unk_5D0; /* 0x5d0 */
+    s32 unk_5D4; /* 0x5d4 */
+    s32 unk_5D8; /* 0x5d8 */
+    u8 pad_5DC[0x4];
+    s8 * unk_5E0; /* 0x5e0 */
+    u8 pad_5E4[0x38];
+    f32 unk_61C; /* 0x61c */
+    u8 pad_620[0x30];
+    f32 unk_650; /* 0x650 */
+    u8 pad_654[0x4];
+    f32 unk_658; /* 0x658 */
+    u8 pad_65C[0x8];
+    f32 unk_664; /* 0x664 */
+    f32 unk_668; /* 0x668 */
+    s32 unk_66C; /* 0x66c */
+    s32 unk_670; /* 0x670 */
+    s32 unk_674; /* 0x674 */
+    s16 unk_678; /* 0x678 */
+    s16 unk_67A; /* 0x67a */
+    s32 unk_67C; /* 0x67c */
+    s32 unk_680; /* 0x680 */
+    s32 unk_684; /* 0x684 */
+    u8 pad_688[0x158];
+    s16 unk_7E0; /* 0x7e0 */
+    s16 script_input_mode_code_07e2; /* 0x7e2 */
+    s16 opaque_07e4_07f9; /* 0x7e4 */
+    s16 unk_7E6; /* 0x7e6 */
+    s16 unk_7E8; /* 0x7e8 */
+    s16 unk_7EA; /* 0x7ea */
+    s32 unk_7EC; /* 0x7ec */
+    s32 unk_7F0; /* 0x7f0 */
+    s32 unk_7F4; /* 0x7f4 */
+    s16 unk_7F8; /* 0x7f8 */
+    s16 condition_mode_07fa; /* 0x7fa */
+    s16 selected_condition_value_07fc; /* 0x7fc */
+    s16 opaque_07fe_88d7; /* 0x7fe */
+    s16 unk_800; /* 0x800 */
+    u8 pad_802[0xe];
+    s32 unk_810; /* 0x810 */
+    Resource_a1 * unk_814; /* 0x814 */
+    Resource_a1 * unk_818; /* 0x818 */
+    Resource_a1 * unk_81C; /* 0x81c */
+    s32 unk_820; /* 0x820 */
+    Resource_a1 * unk_824; /* 0x824 */
+    Resource_a1 * unk_828; /* 0x828 */
+    File * unk_82C; /* 0x82c */
+    u8 pad_830[0x36c];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x7b0];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x48];
+    s32 unk_13A0; /* 0x13a0 */
+    u8 pad_13A4[0x130];
+    s32 unk_14D4; /* 0x14d4 */
+    s32 unk_14D8; /* 0x14d8 */
+    s16 unk_14DC; /* 0x14dc */
+    u8 pad_14DE[0x6];
+    s16 unk_14E4; /* 0x14e4 */
+    s16 unk_14E6; /* 0x14e6 */
+    u8 pad_14E8[0x5];
+    s8 unk_14ED; /* 0x14ed */
+    u8 pad_14EE[0x2be];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x3d0];
+    s32 unk_1B80; /* 0x1b80 */
+    s32 unk_1B84; /* 0x1b84 */
+    s8 * unk_1B88; /* 0x1b88 */
+    u8 pad_1B8C[0x48];
+    s16 unk_1BD4; /* 0x1bd4 */
+    u8 pad_1BD6[0x41a];
+    f32 unk_1FF0; /* 0x1ff0 */
+    f32 unk_1FF4; /* 0x1ff4 */
+    u8 pad_1FF8[0xcc];
+    s32 unk_20C4; /* 0x20c4 */
+    u8 pad_20C8[0x8];
+    f32 unk_20D0; /* 0x20d0 */
+    u8 pad_20D4[0x22c];
+    s16 unk_2300; /* 0x2300 */
+    u8 pad_2302[0x222];
+    s8 * unk_2524; /* 0x2524 */
+    u8 pad_2528[0x4];
+    s32 unk_252C; /* 0x252c */
+    s32 unk_2530; /* 0x2530 */
+    u8 pad_2534[0x311];
+    s8 unk_2845; /* 0x2845 */
+    u8 pad_2846[0x7];
+    s8 unk_284D; /* 0x284d */
+    u8 pad_284E[0xb72];
+    s32 unk_33C0; /* 0x33c0 */
+    u8 pad_33C4[0x130];
+    s32 unk_34F4; /* 0x34f4 */
+    s32 unk_34F8; /* 0x34f8 */
+    s16 unk_34FC; /* 0x34fc */
+    u8 pad_34FE[0x6];
+    s16 unk_3504; /* 0x3504 */
+    s16 unk_3506; /* 0x3506 */
+    u8 pad_3508[0x5];
+    s8 unk_350D; /* 0x350d */
+    u8 pad_350E[0x692];
+    s32 unk_3BA0; /* 0x3ba0 */
+    s8 * unk_3BA4; /* 0x3ba4 */
+    u8 pad_3BA8[0x4c];
+    s16 unk_3BF4; /* 0x3bf4 */
+    u8 pad_3BF6[0x41a];
+    f32 unk_4010; /* 0x4010 */
+    f32 unk_4014; /* 0x4014 */
+    u8 pad_4018[0xcc];
+    s32 unk_40E4; /* 0x40e4 */
+    u8 pad_40E8[0x238];
+    s16 unk_4320; /* 0x4320 */
+    u8 pad_4322[0x222];
+    s8 * unk_4544; /* 0x4544 */
+    u8 pad_4548[0x4];
+    s32 unk_454C; /* 0x454c */
+    s32 unk_4550; /* 0x4550 */
+    u8 pad_4554[0x319];
+    s8 unk_486D; /* 0x486d */
+    u8 pad_486E[0x406a];
+    s32 character_count_88d8; /* 0x88d8 */
+    Character5 * opaque_88dc_88eb; /* 0x88dc */
+    Character5 * unk_88E0; /* 0x88e0 */
+    u8 pad_88E4[0x8];
+    u32 action_pause_gate; /* 0x88ec */
+    f32 frame_delta; /* 0x88f0 */
+    f32 opaque_88f4_88f7; /* 0x88f4 */
+    s32 runtime_mode_code_88f8; /* 0x88f8 */
+    s32 opaque_88fc_8907; /* 0x88fc */
+    s32 unk_8900; /* 0x8900 */
+    s32 unk_8904; /* 0x8904 */
+    f32 condition_threshold_8908; /* 0x8908 */
+    f32 opaque_890c_8933; /* 0x890c */
+    s32 unk_8910; /* 0x8910 */
+    f32 unk_8914; /* 0x8914 */
+    f32 unk_8918; /* 0x8918 */
+    f32 unk_891C; /* 0x891c */
+    f32 unk_8920; /* 0x8920 */
+    s32 unk_8924; /* 0x8924 */
+    s32 unk_8928; /* 0x8928 */
+    f32 unk_892C; /* 0x892c */
+    f32 unk_8930; /* 0x8930 */
+    Character_a0 * state_by_controller; /* 0x8934 */
+    Character_a0 * unk_8938; /* 0x8938 */
+    u8 pad_893C[0x8];
+    s16 fade_transition_gate; /* 0x8944 */
+    s16 opaque_8946_8949; /* 0x8946 */
+    s16 unk_8948; /* 0x8948 */
+    s16 current_controller_index_894a; /* 0x894a */
+    s16 gate_word_894c; /* 0x894c */
+    s16 condition_mode_flag_894e; /* 0x894e */
+    s16 opaque_8950_8976; /* 0x8950 */
+    s16 unk_8952; /* 0x8952 */
+    u8 pad_8954[0xc];
+    s32 unk_8960; /* 0x8960 */
+    f32 unk_8964; /* 0x8964 */
+    s32 unk_8968; /* 0x8968 */
+    u8 pad_896C[0x4];
+    s32 unk_8970; /* 0x8970 */
+    u8 pad_8974[0x1];
+    s8 unk_8975; /* 0x8975 */
+    s8 unk_8976; /* 0x8976 */
+    u8 unknown_byte_8977; /* 0x8977 */
+    s8 opaque_8978_897b; /* 0x8978 */
+    s8 unk_8979; /* 0x8979 */
+    s8 unk_897A; /* 0x897a */
+    s8 unk_897B; /* 0x897b */
+    u8 condition_event_pending_897c; /* 0x897c */
+    u8 pad_897D[0x123];
+    s32 unk_8AA0; /* 0x8aa0 */
+    File * unk_8AA4; /* 0x8aa4 */
+    u32 unknown_runtime_flags_8aa8; /* 0x8aa8 */
+    s8 opaque_8aac_8ab0; /* 0x8aac */
+    s8 unk_8AAD; /* 0x8aad */
+    s8 unk_8AAE; /* 0x8aae */
+    s8 unk_8AAF; /* 0x8aaf */
+    s8 unk_8AB0; /* 0x8ab0 */
+    u8 condition_auxiliary_flag_8ab1; /* 0x8ab1 */
+    s8 opaque_8ab2_8ab7; /* 0x8ab2 */
+    s8 unk_8AB3; /* 0x8ab3 */
+    s8 unk_8AB4; /* 0x8ab4 */
+    s8 unk_8AB5; /* 0x8ab5 */
+    s8 unk_8AB6; /* 0x8ab6 */
+    s8 unk_8AB7; /* 0x8ab7 */
+    s8 gate_byte_8ab8; /* 0x8ab8 */
+    s8 unk_8AB9; /* 0x8ab9 */
+    s8 unk_8ABA; /* 0x8aba */
+    s8 unk_8ABB; /* 0x8abb */
+};
+typedef char dbz_size_check_CharacterScriptRuntimeContext[1 - 2 * (sizeof(CharacterScriptRuntimeContext) != 0x8abc)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:001D6CD0:arg0 */
+struct CharacterSePlay {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_CharacterSePlay[1 - 2 * (sizeof(CharacterSePlay) != 0x44)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001D6640:arg0 */
+struct CharacterShotAnimation {
+    u8 pad_0[0x1cf4];
+    s8 * unk_1CF4; /* 0x1cf4 */
+    u8 pad_1CF8[0x2c0];
+    f32 unk_1FB8; /* 0x1fb8 */
+    u8 pad_1FBC[0x12];
+    s8 unk_1FCE; /* 0x1fce */
+    u8 pad_1FCF[0x29];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x3];
+};
+typedef char dbz_size_check_CharacterShotAnimation[1 - 2 * (sizeof(CharacterShotAnimation) != 0x1ffc)];
+
+/* 0x50 bytes; used by 2 functions; e.g. arg:001D6770:arg0, ret:001DA430, stack:001D6770:0x80>0x0 */
+struct CharacterShotControl {
+    u8 pad_0[0x40];
+    s8 * unk_40; /* 0x40 */
+    u8 pad_44[0x4];
+    s16 unk_48; /* 0x48 */
+    u8 pad_4A[0x2];
+    s8 unk_4C; /* 0x4c */
+    s8 unk_4D; /* 0x4d */
+    s8 unk_4E; /* 0x4e */
+    s8 unk_4F; /* 0x4f */
+};
+typedef char dbz_size_check_CharacterShotControl[1 - 2 * (sizeof(CharacterShotControl) != 0x50)];
+
+/* 0x1354 bytes; used by 1 functions; e.g. arg:001DA430:arg0 */
+struct CharacterShotControl2 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+};
+typedef char dbz_size_check_CharacterShotControl2[1 - 2 * (sizeof(CharacterShotControl2) != 0x1354)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001D6E20:arg0 */
+struct CharacterShotControl_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_CharacterShotControl_a0[1 - 2 * (sizeof(CharacterShotControl_a0) != 0x34)];
+
+/* 0x2013 bytes; used by 1 functions; e.g. arg:001E3920:arg0 */
+struct CharacterState {
+    u8 pad_0[0x2012];
+    s8 unk_2012; /* 0x2012 */
+};
+typedef char dbz_size_check_CharacterState[1 - 2 * (sizeof(CharacterState) != 0x2013)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001C75D0:arg0 */
+struct CharacterStateAction {
+    u8 pad_0[0xcb4];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x1343];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_CharacterStateAction[1 - 2 * (sizeof(CharacterStateAction) != 0x2008)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CEFF0:arg1 */
+struct CharacterStateAction_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CharacterStateAction_a1[1 - 2 * (sizeof(CharacterStateAction_a1) != 0x30)];
+
+/* 0x1870 bytes; used by 1 functions; e.g. arg:001E11E0:arg0 */
+struct CharacterStateRecord {
+    u8 pad_0[0x186c];
+    s32 unk_186C; /* 0x186c */
+};
+typedef char dbz_size_check_CharacterStateRecord[1 - 2 * (sizeof(CharacterStateRecord) != 0x1870)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001E11E0:arg1, stack:001CAC10:0x10, stack:001D6170:0x20 */
+struct CharacterStateRecord_a1 {
+    f32 unk_0; /* 0x0 */
+    u32 unk_4; /* 0x4 */
+    u8 pad_8[0x8];
+};
+typedef char dbz_size_check_CharacterStateRecord_a1[1 - 2 * (sizeof(CharacterStateRecord_a1) != 0x10)];
+
+/* 0x1cfc bytes; used by 1 functions; e.g. arg:001D89E0:arg0, proven:CharacterStateRule */
+struct CharacterStateRule {
+    u8 pad_0[0x1354];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x9a0];
+    s8 * unk_1CF8; /* 0x1cf8 */
+};
+typedef char dbz_size_check_CharacterStateRule[1 - 2 * (sizeof(CharacterStateRule) != 0x1cfc)];
+
+/* 0x2018 bytes; used by 1 functions; e.g. arg:001D9900:arg0 */
+struct CharacterStatusProperty {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x4];
+    s8 * unk_1358; /* 0x1358 */
+    u8 pad_135C[0xcb9];
+    s8 unk_2015; /* 0x2015 */
+    u8 pad_2016[0x2];
+};
+typedef char dbz_size_check_CharacterStatusProperty[1 - 2 * (sizeof(CharacterStatusProperty) != 0x2018)];
+
+/* 0x2018 bytes; used by 1 functions; e.g. arg:001D99C0:arg0 */
+struct CharacterStatusProperty2 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x4];
+    s8 * unk_1358; /* 0x1358 */
+    u8 pad_135C[0xcb9];
+    s8 unk_2015; /* 0x2015 */
+    u8 pad_2016[0x2];
+};
+typedef char dbz_size_check_CharacterStatusProperty2[1 - 2 * (sizeof(CharacterStatusProperty2) != 0x2018)];
+
+/* 0x2018 bytes; used by 1 functions; e.g. arg:001D9960:arg0 */
+struct CharacterStatusProperty_a0 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x4];
+    s8 * unk_1358; /* 0x1358 */
+    u8 pad_135C[0xcb9];
+    s8 unk_2015; /* 0x2015 */
+    u8 pad_2016[0x2];
+};
+typedef char dbz_size_check_CharacterStatusProperty_a0[1 - 2 * (sizeof(CharacterStatusProperty_a0) != 0x2018)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001E3950:arg0 */
+struct CharacterTimedState {
+    u8 pad_0[0x185c];
+    f32 unk_185C; /* 0x185c */
+    u8 pad_1860[0x7b1];
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_CharacterTimedState[1 - 2 * (sizeof(CharacterTimedState) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001E39C0:arg0, arg:001C3120:arg0>0x1354 */
+struct CharacterTimedState2 {
+    u8 pad_0[0x1354];
+    s32 unk_1354; /* 0x1354 */
+    u8 pad_1358[0x504];
+    s32 unk_185C; /* 0x185c */
+    u8 pad_1860[0x7b1];
+    s8 unk_2011; /* 0x2011 */
+    s8 unk_2012; /* 0x2012 */
+    u8 pad_2013[0x1];
+};
+typedef char dbz_size_check_CharacterTimedState2[1 - 2 * (sizeof(CharacterTimedState2) != 0x2014)];
+
+/* 0x2012 bytes; used by 1 functions; e.g. arg:001E39B0:arg0 */
+struct CharacterTimedState_a0 {
+    u8 pad_0[0x2011];
+    s8 unk_2011; /* 0x2011 */
+};
+typedef char dbz_size_check_CharacterTimedState_a0[1 - 2 * (sizeof(CharacterTimedState_a0) != 0x2012)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:0029CE90:arg0, arg:0029CE90:arg0[0x4] */
+struct CharacterTransformHierarchy {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_CharacterTransformHierarchy[1 - 2 * (sizeof(CharacterTransformHierarchy) != 0xc)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:0029CE90:arg1, arg:0029D270:arg0>0x4>0x14[0x50] */
+struct CharacterTransformHierarchy_a1 {
+    u8 pad_0[0x40];
+    s8 * unk_40; /* 0x40 */
+    u8 pad_44[0x4];
+    s16 unk_48; /* 0x48 */
+    u8 pad_4A[0x6];
+};
+typedef char dbz_size_check_CharacterTransformHierarchy_a1[1 - 2 * (sizeof(CharacterTransformHierarchy_a1) != 0x50)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:0029D270:arg0 */
+struct CharacterTransformMatrix {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CharacterTransformMatrix[1 - 2 * (sizeof(CharacterTransformMatrix) != 0x8)];
+
+/* 0x1ac8 bytes; used by 1 functions; e.g. arg:001C3D10:arg0, stack:001C3D10:0x30>0x0 */
+struct CharacterTransitionAction {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    s32 unk_1354; /* 0x1354 */
+    u8 pad_1358[0x544];
+    f32 unk_189C; /* 0x189c */
+    u8 pad_18A0[0x220];
+    s32 unk_1AC0; /* 0x1ac0 */
+    s32 unk_1AC4; /* 0x1ac4 */
+};
+typedef char dbz_size_check_CharacterTransitionAction[1 - 2 * (sizeof(CharacterTransitionAction) != 0x1ac8)];
+
+/* 0x2018 bytes; used by 38 functions; e.g. arg:001D9760:arg0, arg:001D9760:arg1, arg:00245A80:arg0 */
+struct Character_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0x8c];
+    f32 unk_D4; /* 0xd4 */
+    u8 pad_D8[0x57c];
+    f32 unk_654; /* 0x654 */
+    u8 pad_658[0x518];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x14];
+    s8 * unk_B88; /* 0xb88 */
+    u8 pad_B8C[0x10];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x10c];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x5];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0x692];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    Character_a0 * unk_1358; /* 0x1358 */
+    u8 pad_135C[0x48];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x3fe];
+    s32 unk_17A4; /* 0x17a4 */
+    u8 pad_17A8[0x4];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x10];
+    f32 unk_17C0; /* 0x17c0 */
+    u8 pad_17C4[0xc];
+    f32 unk_17D0; /* 0x17d0 */
+    f32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0x25a];
+    s16 unk_1A32; /* 0x1a32 */
+    s16 unk_1A34; /* 0x1a34 */
+    s16 unk_1A36; /* 0x1a36 */
+    s16 unk_1A38; /* 0x1a38 */
+    u8 pad_1A3A[0x6];
+    f32 unk_1A40; /* 0x1a40 */
+    u8 pad_1A44[0x78];
+    s16 unk_1ABC; /* 0x1abc */
+    u8 pad_1ABE[0x23e];
+    s32 unk_1CFC; /* 0x1cfc */
+    u8 pad_1D00[0x1e8];
+    s32 unk_1EE8; /* 0x1ee8 */
+    u8 pad_1EEC[0x10c];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x15];
+    s8 unk_200E; /* 0x200e */
+    u8 pad_200F[0x6];
+    s8 unk_2015; /* 0x2015 */
+    u8 pad_2016[0x2];
+};
+typedef char dbz_size_check_Character_a0[1 - 2 * (sizeof(Character_a0) != 0x2018)];
+
+/* 0x2018 bytes; used by 6 functions; e.g. arg:001A8930:arg1, arg:001A8E60:arg1, arg:001DDD30:arg0 */
+struct Character_a1 {
+    u8 pad_0[0xb9c];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x4];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0xbb4];
+    s32 unk_175C; /* 0x175c */
+    u8 pad_1760[0x59c];
+    s32 unk_1CFC; /* 0x1cfc */
+    u8 pad_1D00[0x310];
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x4];
+    s8 unk_2015; /* 0x2015 */
+    s8 unk_2016; /* 0x2016 */
+    u8 pad_2017[0x1];
+};
+typedef char dbz_size_check_Character_a1[1 - 2 * (sizeof(Character_a1) != 0x2018)];
+
+/* 0x20 bytes; used by 2 functions; e.g. arg:0013AE80:arg0, ret:0013ADE0, ret:0013AE80 */
+struct ClaimPoolBlock {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x10];
+    s8 * unk_14; /* 0x14 */
+    s8 * unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_ClaimPoolBlock[1 - 2 * (sizeof(ClaimPoolBlock) != 0x20)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002CF010:arg0 */
+struct CleanupScriptGlobal {
+    u8 pad_0[0x10];
+    EffectTimelineTrack * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_CleanupScriptGlobal[1 - 2 * (sizeof(CleanupScriptGlobal) != 0x14)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0022D0E0:arg0, proven:CollectRenderNode */
+struct CollectRenderNode {
+    u8 pad_0[0x28];
+    s8 * unk_28; /* 0x28 */
+    s8 * unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_CollectRenderNode[1 - 2 * (sizeof(CollectRenderNode) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0022CD00:arg0 */
+struct CollectRenderRecords {
+    u8 pad_0[0x28];
+    s8 * unk_28; /* 0x28 */
+    s8 * unk_2C; /* 0x2c */
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_CollectRenderRecords[1 - 2 * (sizeof(CollectRenderRecords) != 0x34)];
+
+/* 0x18 bytes; used by 5 functions; e.g. arg:001FC880:arg2, arg:001FCCC0:arg2, arg:001FCE20:arg2 */
+struct Collision {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Collision[1 - 2 * (sizeof(Collision) != 0x18)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001F9CD0:arg2, arg:001FD300:arg0, arg:001FD520:arg1 */
+struct CollisionEvent {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x18];
+    s8 * unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s16 unk_2C; /* 0x2c */
+    u8 pad_2E[0x2];
+};
+typedef char dbz_size_check_CollisionEvent[1 - 2 * (sizeof(CollisionEvent) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001FBDE0:arg0, arg:001FCCC0:arg0, g:0051CDA0 */
+struct CollisionIntersectSurface {
+    u8 pad_0[0x4];
+    f32 unk_4; /* 0x4 */
+    u8 pad_8[0x28];
+};
+typedef char dbz_size_check_CollisionIntersectSurface[1 - 2 * (sizeof(CollisionIntersectSurface) != 0x30)];
+
+/* 0x50 bytes; used by 1 functions; e.g. g:0044A240, ret:001F9AA0, g:0044A240[0x50] */
+struct CollisionSceneRecord {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x40];
+};
+typedef char dbz_size_check_CollisionSceneRecord[1 - 2 * (sizeof(CollisionSceneRecord) != 0x50)];
+
+/* 0xc bytes; used by 2 functions; e.g. arg:001FBDE0:arg2, arg:001FC220:arg2, arg:001FDD40:arg0 */
+struct CollisionSegmentSurface {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_CollisionSegmentSurface[1 - 2 * (sizeof(CollisionSegmentSurface) != 0xc)];
+
+/* 0x8 bytes; used by 2 functions; e.g. arg:001FBDE0:arg3, arg:001FC220:arg3, arg:001FDD40:arg1 */
+struct CollisionSegmentSurface_a3 {
+    u8 pad_0[0x4];
+    f32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_CollisionSegmentSurface_a3[1 - 2 * (sizeof(CollisionSegmentSurface_a3) != 0x8)];
+
+/* 0x18 bytes; used by 2 functions; e.g. arg:001FC820:arg2, arg:001FD180:arg0, proven:CollisionSphereBound */
+struct CollisionSphereBound {
+    u8 pad_0[0x10];
+    f32 radius; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_CollisionSphereBound[1 - 2 * (sizeof(CollisionSphereBound) != 0x18)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CD8B0:arg1, arg:001CD930:arg1, tbl:00449D40:arg1 */
+struct CompleteCharacterAnimation {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x28];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_CompleteCharacterAnimation[1 - 2 * (sizeof(CompleteCharacterAnimation) != 0x30)];
+
+/* 0x9c bytes; used by 2 functions; e.g. arg:001CA000:arg0, arg:001CA130:arg0, arg:001CA8F0:arg0>0x4 */
+struct CompleteCharacterResource {
+    u8 pad_0[0x18];
+    Descriptor * unk_18; /* 0x18 */
+    Resource * unk_1C; /* 0x1c */
+    u8 pad_20[0x64];
+    s32 unk_84; /* 0x84 */
+    Resource_a1 * unk_88; /* 0x88 */
+    Resource_a1 * unk_8C; /* 0x8c */
+    s8 * unk_90; /* 0x90 */
+    s8 * unk_94; /* 0x94 */
+    s32 unk_98; /* 0x98 */
+};
+typedef char dbz_size_check_CompleteCharacterResource[1 - 2 * (sizeof(CompleteCharacterResource) != 0x9c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0014AAA0:arg0 */
+struct CompleteScriptVm {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    u8 pad_34[0x6];
+    s16 unk_3A; /* 0x3a */
+};
+typedef char dbz_size_check_CompleteScriptVm[1 - 2 * (sizeof(CompleteScriptVm) != 0x3c)];
+
+/* 0x60 bytes; used by 3 functions; e.g. arg:00226070:arg0, arg:0022B900:arg1, arg:0022ACF0:arg0>0x30 */
+struct ComposeRenderRecord {
+    f32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s16 unk_18; /* 0x18 */
+    s16 unk_1A; /* 0x1a */
+    u8 unk_1C; /* 0x1c */
+    u8 unk_1D; /* 0x1d */
+    u8 unk_1E; /* 0x1e */
+    u8 unk_1F; /* 0x1f */
+    u8 pad_20[0x10];
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    u8 pad_40[0x10];
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_ComposeRenderRecord[1 - 2 * (sizeof(ComposeRenderRecord) != 0x60)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:002C5EB0:arg1, arg:002CA2F0:arg0, stack:00216F50:0x40 */
+struct ConfigureAtrTrack {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x8];
+    s16 unk_28; /* 0x28 */
+    s16 unk_2A; /* 0x2a */
+    s16 unk_2C; /* 0x2c */
+    u8 pad_2E[0x2];
+};
+typedef char dbz_size_check_ConfigureAtrTrack[1 - 2 * (sizeof(ConfigureAtrTrack) != 0x30)];
+
+/* 0x70 bytes; used by 1 functions; e.g. arg:002C5EB0:arg0 */
+struct ConfigureAtrTrack_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    s8 * unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    u8 pad_30[0x38];
+    s32 unk_68; /* 0x68 */
+    s32 unk_6C; /* 0x6c */
+};
+typedef char dbz_size_check_ConfigureAtrTrack_a0[1 - 2 * (sizeof(ConfigureAtrTrack_a0) != 0x70)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CD340:arg1 */
+struct ConfigureCharacterFade {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_ConfigureCharacterFade[1 - 2 * (sizeof(ConfigureCharacterFade) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CB740:arg1, arg:001CBC20:arg1, tbl:00449E64:arg1 */
+struct ConfigureScreenVibration {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_ConfigureScreenVibration[1 - 2 * (sizeof(ConfigureScreenVibration) != 0x30)];
+
+/* 0x18 bytes; used by 2 functions; e.g. arg:0021A390:arg0, arg:0021AB60:arg0, tbl:0046A3FC:arg0 */
+struct ConfigureShotResource {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s8 * unk_8; /* 0x8 */
+    u8 pad_C[0x8];
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+};
+typedef char dbz_size_check_ConfigureShotResource[1 - 2 * (sizeof(ConfigureShotResource) != 0x18)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001D8320:arg0, proven:ConsumePendingCharacter */
+struct ConsumePendingCharacter {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x13e];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0xbac];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x40];
+    s32 unk_18A8; /* 0x18a8 */
+    u8 pad_18AC[0x20c];
+    s16 unk_1AB8; /* 0x1ab8 */
+    u8 pad_1ABA[0x53f];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x19];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_ConsumePendingCharacter[1 - 2 * (sizeof(ConsumePendingCharacter) != 0x2014)];
+
+/* 0x40 bytes; used by 2 functions; e.g. arg:001461D0:arg0, arg:00146260:arg0, g:0047E4C0[0x40] */
+struct ContextResourceRecord {
+    s8 unk_0; /* 0x0 */
+    u8 pad_1[0x1];
+    s16 unk_2; /* 0x2 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    s16 unk_C; /* 0xc */
+    s16 unk_E; /* 0xe */
+    s16 unk_10; /* 0x10 */
+    s16 unk_12; /* 0x12 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    u8 pad_18[0xc];
+    s8 * unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    u8 pad_2C[0x14];
+};
+typedef char dbz_size_check_ContextResourceRecord[1 - 2 * (sizeof(ContextResourceRecord) != 0x40)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EEDF0:arg0 */
+struct ContinueGameAfter {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_ContinueGameAfter[1 - 2 * (sizeof(ContinueGameAfter) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EEF90:arg0 */
+struct ContinueGameAfter2 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_ContinueGameAfter2[1 - 2 * (sizeof(ContinueGameAfter2) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EF010:arg0 */
+struct ContinueGameAfter3 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_ContinueGameAfter3[1 - 2 * (sizeof(ContinueGameAfter3) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EEE70:arg0 */
+struct ContinueGameAfter_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_ContinueGameAfter_a0[1 - 2 * (sizeof(ContinueGameAfter_a0) != 0x20)];
+
+/* 0x268 bytes; used by 1 functions; e.g. arg:001A4AF0:arg0 */
+struct DepthRenderRecord {
+    u8 pad_0[0xc];
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x250];
+    AlignedBlock_ret * unk_260; /* 0x260 */
+    s32 unk_264; /* 0x264 */
+};
+typedef char dbz_size_check_DepthRenderRecord[1 - 2 * (sizeof(DepthRenderRecord) != 0x268)];
+
+/* 0xc bytes; used by 6 functions; e.g. arg:0013BCF0:arg0, arg:0013E0A0:arg0, arg:00208D60:arg0 */
+struct Descriptor {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Descriptor[1 - 2 * (sizeof(Descriptor) != 0xc)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:00208D70:arg0 */
+struct DescriptorRecordPhase {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_DescriptorRecordPhase[1 - 2 * (sizeof(DescriptorRecordPhase) != 0x3c)];
+
+/* 0x50 bytes; used by 3 functions; e.g. arg:00206310:arg0, arg:002065F0:arg0, arg:002069B0:arg0 */
+struct DescriptorRuntimeInstance {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s8 * unk_3C; /* 0x3c */
+    u8 pad_40[0xc];
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_DescriptorRuntimeInstance[1 - 2 * (sizeof(DescriptorRuntimeInstance) != 0x50)];
+
+/* 0x43e bytes; used by 1 functions; e.g. arg:001A90E0:arg0 */
+struct DetectCharacterScript {
+    u8 pad_0[0x43c];
+    s8 unk_43C; /* 0x43c */
+    s8 unk_43D; /* 0x43d */
+};
+typedef char dbz_size_check_DetectCharacterScript[1 - 2 * (sizeof(DetectCharacterScript) != 0x43e)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:0013FE60:arg1 */
+struct DisplayViewportTransform {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_DisplayViewportTransform[1 - 2 * (sizeof(DisplayViewportTransform) != 0x10)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:001F6690:arg0 */
+struct DrawBackgroundCrossfade {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    f32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_DrawBackgroundCrossfade[1 - 2 * (sizeof(DrawBackgroundCrossfade) != 0x4c)];
+
+/* 0x70 bytes; used by 1 functions; e.g. arg:001D15C0:arg0, arg:001D2580:arg0>0x0 */
+struct DrawCharacterCloth {
+    u8 pad_0[0x54];
+    s8 * unk_54; /* 0x54 */
+    u8 pad_58[0x14];
+    s16 unk_6C; /* 0x6c */
+    s16 unk_6E; /* 0x6e */
+};
+typedef char dbz_size_check_DrawCharacterCloth[1 - 2 * (sizeof(DrawCharacterCloth) != 0x70)];
+
+/* 0x2f bytes; used by 1 functions; e.g. arg:001D44C0:arg0 */
+struct DrawCharacterComponent {
+    u8 pad_0[0x2d];
+    s8 unk_2D; /* 0x2d */
+    s8 unk_2E; /* 0x2e */
+};
+typedef char dbz_size_check_DrawCharacterComponent[1 - 2 * (sizeof(DrawCharacterComponent) != 0x2f)];
+
+/* 0x2f bytes; used by 1 functions; e.g. arg:001D4570:arg0 */
+struct DrawCharacterComponent_a0 {
+    u8 pad_0[0x2d];
+    s8 unk_2D; /* 0x2d */
+    s8 unk_2E; /* 0x2e */
+};
+typedef char dbz_size_check_DrawCharacterComponent_a0[1 - 2 * (sizeof(DrawCharacterComponent_a0) != 0x2f)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001D0B90:arg0 */
+struct DrawCharacterModel {
+    Descriptor * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_DrawCharacterModel[1 - 2 * (sizeof(DrawCharacterModel) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001D0C00:arg0 */
+struct DrawCharacterModel_a0 {
+    Descriptor * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_DrawCharacterModel_a0[1 - 2 * (sizeof(DrawCharacterModel_a0) != 0x20)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001E3BB0:arg0 */
+struct EaseCharacterAnimation {
+    u8 pad_0[0x1354];
+    s32 unk_1354; /* 0x1354 */
+    u8 pad_1358[0xca1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_EaseCharacterAnimation[1 - 2 * (sizeof(EaseCharacterAnimation) != 0x1ffc)];
+
+/* 0x14 bytes; used by 4 functions; e.g. arg:001F5D50:arg0, arg:001F5E20:arg0, arg:002CE7E0:arg0>0x10 */
+struct EffectTimelineTrack {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_EffectTimelineTrack[1 - 2 * (sizeof(EffectTimelineTrack) != 0x14)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:002D2530:arg0, arg:002D27E0:arg0 */
+struct EmitSceneRuntime {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_EmitSceneRuntime[1 - 2 * (sizeof(EmitSceneRuntime) != 0x18)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:002D2530:arg3, stack:002D27E0:0xc0, stack:002E0260:0x60 */
+struct EmitSceneRuntime_a3 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_EmitSceneRuntime_a3[1 - 2 * (sizeof(EmitSceneRuntime_a3) != 0xc)];
+
+/* 0x8 bytes; used by 2 functions; e.g. arg:00137650:arg2, stack:0023CE80:0xc0, stack:002880B0:0xa0 */
+struct EmitTransformedRender {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_EmitTransformedRender[1 - 2 * (sizeof(EmitTransformedRender) != 0x8)];
+
+/* 0xc bytes; used by 2 functions; e.g. arg:001D0860:arg1, arg:001D03E0:arg0>0x4[0x1], arg:001D0860:arg0[0x4]>0x180>0x20 */
+struct EnqueueCharacterAnimation {
+    u16 unk_0; /* 0x0 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+    u8 pad_4[0x4];
+    u16 unk_8; /* 0x8 */
+    u16 unk_A; /* 0xa */
+};
+typedef char dbz_size_check_EnqueueCharacterAnimation[1 - 2 * (sizeof(EnqueueCharacterAnimation) != 0xc)];
+
+/* 0x14 bytes; used by 1 functions; e.g. g:3F800000, ret:0022D570, ret:00144FC0>0x48 */
+struct EnqueueRenderGraph {
+    u8 pad_0[0x4];
+    s8 unk_4; /* 0x4 */
+    u8 pad_5[0xb];
+    f32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_EnqueueRenderGraph[1 - 2 * (sizeof(EnqueueRenderGraph) != 0x14)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:0022D570:arg0, arg:0022D860:arg0, g:0046FDFC>0x0>0xe68>0x14>0x8 */
+struct EnqueueRenderSource {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_EnqueueRenderSource[1 - 2 * (sizeof(EnqueueRenderSource) != 0x14)];
+
+/* 0x2014 bytes; used by 2 functions; e.g. arg:002316D0:arg0, arg:00231E70:arg0, arg:00236090:arg0>0x1350 */
+struct EvaluateCharacterAnimation {
+    u8 pad_0[0x650];
+    f32 unk_650; /* 0x650 */
+    f32 unk_654; /* 0x654 */
+    f32 unk_658; /* 0x658 */
+    u8 pad_65C[0x548];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x8];
+    s8 * unk_BB0; /* 0xbb0 */
+    u8 pad_BB4[0xf8];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6a2];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x454];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x10];
+    f32 unk_17C0; /* 0x17c0 */
+    f32 unk_17C4; /* 0x17c4 */
+    u8 pad_17C8[0x8];
+    f32 unk_17D0; /* 0x17d0 */
+    f32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0x8];
+    f32 unk_17E0; /* 0x17e0 */
+    s32 unk_17E4; /* 0x17e4 */
+    u8 pad_17E8[0x258];
+    f32 unk_1A40; /* 0x1a40 */
+    u8 pad_1A44[0x8];
+    s32 unk_1A4C; /* 0x1a4c */
+    u8 pad_1A50[0x90];
+    s8 * unk_1AE0; /* 0x1ae0 */
+    u8 pad_1AE4[0x214];
+    s8 * unk_1CF8; /* 0x1cf8 */
+    u8 pad_1CFC[0x2d5];
+    s8 unk_1FD1; /* 0x1fd1 */
+    u8 pad_1FD2[0x1a];
+    s16 unk_1FEC; /* 0x1fec */
+    u8 pad_1FEE[0xb];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x3];
+};
+typedef char dbz_size_check_EvaluateCharacterAnimation[1 - 2 * (sizeof(EvaluateCharacterAnimation) != 0x2014)];
+
+/* 0x2018 bytes; used by 1 functions; e.g. arg:001D80A0:arg0 */
+struct EvaluateCharacterAnimation_a0 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x4];
+    s8 * unk_1358; /* 0x1358 */
+    u8 pad_135C[0x48];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x41a];
+    f32 unk_17C0; /* 0x17c0 */
+    u8 pad_17C4[0x294];
+    s16 unk_1A58; /* 0x1a58 */
+    u8 pad_1A5A[0x29a];
+    s8 * unk_1CF4; /* 0x1cf4 */
+    u8 pad_1CF8[0x2f8];
+    s16 unk_1FF0; /* 0x1ff0 */
+    u8 pad_1FF2[0x23];
+    s8 unk_2015; /* 0x2015 */
+    u8 pad_2016[0x2];
+};
+typedef char dbz_size_check_EvaluateCharacterAnimation_a0[1 - 2 * (sizeof(EvaluateCharacterAnimation_a0) != 0x2018)];
+
+/* 0x1fdc bytes; used by 1 functions; e.g. arg:001DFA90:arg0 */
+struct EvaluateCharacterResource {
+    u8 pad_0[0xb9c];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x1154];
+    s8 * unk_1CF4; /* 0x1cf4 */
+    u8 pad_1CF8[0x2e3];
+    s8 unk_1FDB; /* 0x1fdb */
+};
+typedef char dbz_size_check_EvaluateCharacterResource[1 - 2 * (sizeof(EvaluateCharacterResource) != 0x1fdc)];
+
+/* 0x17ec bytes; used by 1 functions; e.g. arg:00233850:arg0, stack:001E8740:0x10 */
+struct EvaluateCharacterScript {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x490];
+    f32 unk_17E4; /* 0x17e4 */
+    f32 unk_17E8; /* 0x17e8 */
+};
+typedef char dbz_size_check_EvaluateCharacterScript[1 - 2 * (sizeof(EvaluateCharacterScript) != 0x17ec)];
+
+/* 0x17a4 bytes; used by 1 functions; e.g. arg:00233D50:arg0, stack:001E8AF0:0x18 */
+struct EvaluateCharacterScript_a0 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x44c];
+    s8 * unk_17A0; /* 0x17a0 */
+};
+typedef char dbz_size_check_EvaluateCharacterScript_a0[1 - 2 * (sizeof(EvaluateCharacterScript_a0) != 0x17a4)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:00233850:arg1 */
+struct EvaluateCharacterScript_a1 {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_EvaluateCharacterScript_a1[1 - 2 * (sizeof(EvaluateCharacterScript_a1) != 0x1c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002920E0:arg0 */
+struct EvaluateHyperControl {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_EvaluateHyperControl[1 - 2 * (sizeof(EvaluateHyperControl) != 0x3c)];
+
+/* 0x17a4 bytes; used by 1 functions; e.g. arg:0022E9D0:arg0 */
+struct EvaluateResourceAction {
+    u8 pad_0[0xb74];
+    s8 * unk_B74; /* 0xb74 */
+    u8 pad_B78[0xe0];
+    f32 unk_C58; /* 0xc58 */
+    u8 pad_C5C[0x50];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0xaf2];
+    s32 unk_17A0; /* 0x17a0 */
+};
+typedef char dbz_size_check_EvaluateResourceAction[1 - 2 * (sizeof(EvaluateResourceAction) != 0x17a4)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00263E90:arg0 */
+struct FadeDecrementTick {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_FadeDecrementTick[1 - 2 * (sizeof(FadeDecrementTick) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00263FB0:arg0 */
+struct FadeIncrementTick {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_FadeIncrementTick[1 - 2 * (sizeof(FadeIncrementTick) != 0x20)];
+
+/* 0xac bytes; used by 31 functions; e.g. arg:0025C800:arg0, arg:0025D450:arg0, arg:0025D4E0:arg0 */
+struct File {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    u8 pad_3[0x1];
+    s16 unk_4; /* 0x4 */
+    s8 unk_6; /* 0x6 */
+    u8 pad_7[0x1];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x8];
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s32 unk_3C; /* 0x3c */
+    File * unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    File_50 * unk_50; /* 0x50 */
+    CharacterLightTransformOwner * unk_54; /* 0x54 */
+    File * unk_58; /* 0x58 */
+    File * unk_5C; /* 0x5c */
+    u8 pad_60[0x20];
+    s8 * unk_80; /* 0x80 */
+    u8 pad_84[0xc];
+    s32 unk_90; /* 0x90 */
+    s32 unk_94; /* 0x94 */
+    s32 unk_98; /* 0x98 */
+    s32 unk_9C; /* 0x9c */
+    s32 unk_A0; /* 0xa0 */
+    s32 unk_A4; /* 0xa4 */
+    s8 * unk_A8; /* 0xa8 */
+};
+typedef char dbz_size_check_File[1 - 2 * (sizeof(File) != 0xac)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:0025C9D0:arg0, proven:FileWorkSlot */
+struct FileWorkSlot {
+    u8 pad_0[0x3c];
+    s32 unk_3C; /* 0x3c */
+    u8 pad_40[0x1c];
+};
+typedef char dbz_size_check_FileWorkSlot[1 - 2 * (sizeof(FileWorkSlot) != 0x5c)];
+
+/* 0x30 bytes; used by 15 functions; e.g. arg:002A9930:arg3, g:00470774>0x0>0x50, g:00470958>0x0>0x50 */
+struct File_50 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+};
+typedef char dbz_size_check_File_50[1 - 2 * (sizeof(File_50) != 0x30)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB070:arg0 */
+struct Follow {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow[1 - 2 * (sizeof(Follow) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED9E0:arg0 */
+struct Follow10 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow10[1 - 2 * (sizeof(Follow10) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EDD00:arg0 */
+struct Follow11 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow11[1 - 2 * (sizeof(Follow11) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EDF90:arg0 */
+struct Follow12 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow12[1 - 2 * (sizeof(Follow12) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EECD0:arg0 */
+struct Follow13 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow13[1 - 2 * (sizeof(Follow13) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC0A0:arg0 */
+struct Follow2 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow2[1 - 2 * (sizeof(Follow2) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC5E0:arg0 */
+struct Follow3 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow3[1 - 2 * (sizeof(Follow3) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC840:arg0 */
+struct Follow4 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow4[1 - 2 * (sizeof(Follow4) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ECD10:arg0 */
+struct Follow5 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow5[1 - 2 * (sizeof(Follow5) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED150:arg0 */
+struct Follow6 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow6[1 - 2 * (sizeof(Follow6) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED300:arg0 */
+struct Follow7 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow7[1 - 2 * (sizeof(Follow7) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED4C0:arg0 */
+struct Follow8 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow8[1 - 2 * (sizeof(Follow8) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED6A0:arg0 */
+struct Follow9 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow9[1 - 2 * (sizeof(Follow9) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EBE50:arg0 */
+struct Follow_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Follow_a0[1 - 2 * (sizeof(Follow_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EAF90:arg0 */
+struct Followup {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup[1 - 2 * (sizeof(Followup) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC9E0:arg0 */
+struct Followup10 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup10[1 - 2 * (sizeof(Followup10) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ECC50:arg0 */
+struct Followup11 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup11[1 - 2 * (sizeof(Followup11) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ECEA0:arg0 */
+struct Followup12 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup12[1 - 2 * (sizeof(Followup12) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED270:arg0 */
+struct Followup13 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup13[1 - 2 * (sizeof(Followup13) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED430:arg0 */
+struct Followup14 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup14[1 - 2 * (sizeof(Followup14) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED600:arg0 */
+struct Followup15 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup15[1 - 2 * (sizeof(Followup15) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED880:arg0 */
+struct Followup16 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup16[1 - 2 * (sizeof(Followup16) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EDC00:arg0 */
+struct Followup17 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup17[1 - 2 * (sizeof(Followup17) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EDED0:arg0 */
+struct Followup18 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup18[1 - 2 * (sizeof(Followup18) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EE150:arg0 */
+struct Followup19 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup19[1 - 2 * (sizeof(Followup19) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB760:arg0 */
+struct Followup2 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup2[1 - 2 * (sizeof(Followup2) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EE920:arg0 */
+struct Followup20 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup20[1 - 2 * (sizeof(Followup20) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB9A0:arg0 */
+struct Followup3 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup3[1 - 2 * (sizeof(Followup3) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EBB90:arg0 */
+struct Followup4 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup4[1 - 2 * (sizeof(Followup4) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EBD90:arg0 */
+struct Followup5 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup5[1 - 2 * (sizeof(Followup5) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EBFE0:arg0 */
+struct Followup6 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup6[1 - 2 * (sizeof(Followup6) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC250:arg0 */
+struct Followup7 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup7[1 - 2 * (sizeof(Followup7) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC520:arg0 */
+struct Followup8 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup8[1 - 2 * (sizeof(Followup8) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC770:arg0 */
+struct Followup9 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup9[1 - 2 * (sizeof(Followup9) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB250:arg0 */
+struct Followup_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Followup_a0[1 - 2 * (sizeof(Followup_a0) != 0x20)];
+
+/* 0x12 bytes; used by 1 functions; e.g. arg:00243AC0:arg0 */
+struct ForwardCharacterRecord {
+    u8 pad_0[0x10];
+    s16 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_ForwardCharacterRecord[1 - 2 * (sizeof(ForwardCharacterRecord) != 0x12)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:00243AE0:arg0 */
+struct ForwardCharacterRecord2 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_ForwardCharacterRecord2[1 - 2 * (sizeof(ForwardCharacterRecord2) != 0x14)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:00243BC0:arg0 */
+struct ForwardCharacterRecord3 {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_ForwardCharacterRecord3[1 - 2 * (sizeof(ForwardCharacterRecord3) != 0x18)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:00243DB0:arg0 */
+struct ForwardCharacterRecord4 {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_ForwardCharacterRecord4[1 - 2 * (sizeof(ForwardCharacterRecord4) != 0x18)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:00243AD0:arg0 */
+struct ForwardCharacterRecord_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_ForwardCharacterRecord_a0[1 - 2 * (sizeof(ForwardCharacterRecord_a0) != 0x14)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EED50:arg0 */
+struct GameAfter {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_GameAfter[1 - 2 * (sizeof(GameAfter) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EEEF0:arg0 */
+struct GameAfterEa {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_GameAfterEa[1 - 2 * (sizeof(GameAfterEa) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EE530:arg0 */
+struct GameFollowupCallback {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_GameFollowupCallback[1 - 2 * (sizeof(GameFollowupCallback) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EE320:arg0 */
+struct GameRuntimeHandoff {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_GameRuntimeHandoff[1 - 2 * (sizeof(GameRuntimeHandoff) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EAC20:arg0 */
+struct GameTransitionCallback {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_GameTransitionCallback[1 - 2 * (sizeof(GameTransitionCallback) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EADD0:arg0 */
+struct GameTransitionCallback2 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_GameTransitionCallback2[1 - 2 * (sizeof(GameTransitionCallback2) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EE6D0:arg0 */
+struct GameTransitionCallback3 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_GameTransitionCallback3[1 - 2 * (sizeof(GameTransitionCallback3) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EAD10:arg0 */
+struct GameTransitionCallback_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_GameTransitionCallback_a0[1 - 2 * (sizeof(GameTransitionCallback_a0) != 0x20)];
+
+/* 0x2018 bytes; used by 1 functions; e.g. arg:001DF500:arg0 */
+struct GateCharacterAnimation {
+    u8 pad_0[0xb9c];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x4];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x8];
+    s8 * unk_BB0; /* 0xbb0 */
+    u8 pad_BB4[0x1148];
+    s32 unk_1CFC; /* 0x1cfc */
+    u8 pad_1D00[0x316];
+    s8 unk_2016; /* 0x2016 */
+    u8 pad_2017[0x1];
+};
+typedef char dbz_size_check_GateCharacterAnimation[1 - 2 * (sizeof(GateCharacterAnimation) != 0x2018)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EDAC0:arg0 */
+struct GroupHandoff {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_GroupHandoff[1 - 2 * (sizeof(GroupHandoff) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EDDE0:arg0 */
+struct GroupHandoff_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_GroupHandoff_a0[1 - 2 * (sizeof(GroupHandoff_a0) != 0x20)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:001489F0:arg0 */
+struct GsOutputConfiguration {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+    s8 unk_4; /* 0x4 */
+    s8 unk_5; /* 0x5 */
+    s16 unk_6; /* 0x6 */
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    s16 unk_C; /* 0xc */
+    s16 unk_E; /* 0xe */
+    s32 unk_10; /* 0x10 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s8 unk_20; /* 0x20 */
+    s8 unk_21; /* 0x21 */
+    s8 unk_22; /* 0x22 */
+    s8 unk_23; /* 0x23 */
+    s8 unk_24; /* 0x24 */
+    u8 pad_25[0x1];
+    s16 unk_26; /* 0x26 */
+    s16 unk_28; /* 0x28 */
+    u8 pad_2A[0x2];
+};
+typedef char dbz_size_check_GsOutputConfiguration[1 - 2 * (sizeof(GsOutputConfiguration) != 0x2c)];
+
+/* 0x10 bytes; used by 3 functions; e.g. arg:00132F60:arg0, stack:001FB500:0x30, stack:00271080:0x70 */
+struct GsScissorRect {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_GsScissorRect[1 - 2 * (sizeof(GsScissorRect) != 0x10)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB130:arg0 */
+struct Handoff {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff[1 - 2 * (sizeof(Handoff) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ECB60:arg0 */
+struct Handoff10 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff10[1 - 2 * (sizeof(Handoff10) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ECDB0:arg0 */
+struct Handoff11 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff11[1 - 2 * (sizeof(Handoff11) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED1D0:arg0 */
+struct Handoff12 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff12[1 - 2 * (sizeof(Handoff12) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EE040:arg0 */
+struct Handoff13 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff13[1 - 2 * (sizeof(Handoff13) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EE820:arg0 */
+struct Handoff14 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff14[1 - 2 * (sizeof(Handoff14) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB8E0:arg0 */
+struct Handoff2 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff2[1 - 2 * (sizeof(Handoff2) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EBAF0:arg0 */
+struct Handoff3 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff3[1 - 2 * (sizeof(Handoff3) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EBCA0:arg0 */
+struct Handoff4 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff4[1 - 2 * (sizeof(Handoff4) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EBEF0:arg0 */
+struct Handoff5 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff5[1 - 2 * (sizeof(Handoff5) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC140:arg0 */
+struct Handoff6 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff6[1 - 2 * (sizeof(Handoff6) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC430:arg0 */
+struct Handoff7 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff7[1 - 2 * (sizeof(Handoff7) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC680:arg0 */
+struct Handoff8 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff8[1 - 2 * (sizeof(Handoff8) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC8F0:arg0 */
+struct Handoff9 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff9[1 - 2 * (sizeof(Handoff9) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB670:arg0 */
+struct Handoff_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Handoff_a0[1 - 2 * (sizeof(Handoff_a0) != 0x20)];
+
+/* 0xcb0 bytes; used by 4 functions; e.g. arg:002CA4F0:arg0, arg:002CA5D0:arg0, arg:002CA690:arg0 */
+struct Hyper {
+    u8 pad_0[0x2];
+    s16 unk_2; /* 0x2 */
+    u8 pad_4[0x2];
+    s8 unk_6; /* 0x6 */
+    u8 unk_7; /* 0x7 */
+    u8 pad_8[0x4];
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0xc9e];
+    s16 unk_CAE; /* 0xcae */
+};
+typedef char dbz_size_check_Hyper[1 - 2 * (sizeof(Hyper) != 0xcb0)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:002927E0:arg0 */
+struct HyperControlOverlay {
+    u8 pad_0[0x3c];
+    f32 unk_3C; /* 0x3c */
+    f32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_HyperControlOverlay[1 - 2 * (sizeof(HyperControlOverlay) != 0x44)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:002928C0:arg0 */
+struct HyperControlOverlay_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    f32 unk_3C; /* 0x3c */
+    f32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_HyperControlOverlay_a0[1 - 2 * (sizeof(HyperControlOverlay_a0) != 0x44)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00292A40:arg0 */
+struct HyperControlScene {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_HyperControlScene[1 - 2 * (sizeof(HyperControlScene) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002934F0:arg0 */
+struct HyperControlSelection {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_HyperControlSelection[1 - 2 * (sizeof(HyperControlSelection) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00295260:arg0 */
+struct HyperControlSetup {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_HyperControlSetup[1 - 2 * (sizeof(HyperControlSetup) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00294960:arg0 */
+struct HyperControlTask {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_HyperControlTask[1 - 2 * (sizeof(HyperControlTask) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002929A0:arg0 */
+struct HyperControlTransition {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_HyperControlTransition[1 - 2 * (sizeof(HyperControlTransition) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002948C0:arg0 */
+struct HyperControlTransition2 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_HyperControlTransition2[1 - 2 * (sizeof(HyperControlTransition2) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00293D70:arg0 */
+struct HyperControlTransition_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_HyperControlTransition_a0[1 - 2 * (sizeof(HyperControlTransition_a0) != 0x20)];
+
+/* 0x20 bytes; used by 2 functions; e.g. arg:00293250:arg0, arg:00294A10:arg0 */
+struct HyperSceneControl {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_HyperSceneControl[1 - 2 * (sizeof(HyperSceneControl) != 0x20)];
+
+/* 0x24c bytes; used by 1 functions; e.g. arg:001CFAD0:arg0 */
+struct InitialAnimationEvent {
+    u8 pad_0[0x248];
+    s32 unk_248; /* 0x248 */
+};
+typedef char dbz_size_check_InitialAnimationEvent[1 - 2 * (sizeof(InitialAnimationEvent) != 0x24c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CFAD0:arg1 */
+struct InitialAnimationEvent_a1 {
+    u8 pad_0[0x28];
+    s32 unk_28; /* 0x28 */
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_InitialAnimationEvent_a1[1 - 2 * (sizeof(InitialAnimationEvent_a1) != 0x30)];
+
+/* 0x40c bytes; used by 1 functions; e.g. arg:0013C580:arg0 */
+struct InstallCharacterTransform {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x400];
+    s32 unk_408; /* 0x408 */
+};
+typedef char dbz_size_check_InstallCharacterTransform[1 - 2 * (sizeof(InstallCharacterTransform) != 0x40c)];
+
+/* 0x40 bytes; used by 3 functions; e.g. arg:002273B0:arg1, arg:00228B00:arg0>0x2c[0x20], arg:00228FA0:arg0>0x1c[0x20] */
+struct InterpolateRenderTrack {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    u8 unk_10; /* 0x10 */
+    u8 unk_11; /* 0x11 */
+    u8 unk_12; /* 0x12 */
+    u8 unk_13; /* 0x13 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    u8 unk_30; /* 0x30 */
+    u8 unk_31; /* 0x31 */
+    u8 unk_32; /* 0x32 */
+    u8 unk_33; /* 0x33 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_InterpolateRenderTrack[1 - 2 * (sizeof(InterpolateRenderTrack) != 0x40)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002273B0:arg2 */
+struct InterpolateRenderTrack_a2 {
+    u8 pad_0[0x10];
+    u8 unk_10; /* 0x10 */
+    u8 unk_11; /* 0x11 */
+    u8 unk_12; /* 0x12 */
+    u8 unk_13; /* 0x13 */
+};
+typedef char dbz_size_check_InterpolateRenderTrack_a2[1 - 2 * (sizeof(InterpolateRenderTrack_a2) != 0x14)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001FC220:arg1 */
+struct IntersectSegmentSurface {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_IntersectSegmentSurface[1 - 2 * (sizeof(IntersectSegmentSurface) != 0x8)];
+
+/* 0x28 bytes; used by 1 functions; e.g. arg:0013B190:arg0, stack:0020D5C0:0x80 */
+struct InvertAffineMatrix {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x4];
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+};
+typedef char dbz_size_check_InvertAffineMatrix[1 - 2 * (sizeof(InvertAffineMatrix) != 0x28)];
+
+/* 0x30 bytes; used by 6 functions; e.g. arg:0014C9D0:arg1, arg:0014CA20:arg1, arg:0014CAA0:arg1 */
+struct JumpScriptRelative {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_JumpScriptRelative[1 - 2 * (sizeof(JumpScriptRelative) != 0x30)];
+
+/* 0xbc bytes; used by 1 functions; e.g. arg:001F8740:arg0 */
+struct LinkPlanetRecord {
+    u8 pad_0[0x94];
+    s32 unk_94; /* 0x94 */
+    s32 unk_98; /* 0x98 */
+    s32 unk_9C; /* 0x9c */
+    s32 unk_A0; /* 0xa0 */
+    u8 pad_A4[0x8];
+    s8 * unk_AC; /* 0xac */
+    s8 * unk_B0; /* 0xb0 */
+    s8 * unk_B4; /* 0xb4 */
+    s8 * unk_B8; /* 0xb8 */
+};
+typedef char dbz_size_check_LinkPlanetRecord[1 - 2 * (sizeof(LinkPlanetRecord) != 0xbc)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001F8740:arg1 */
+struct LinkPlanetRecord_a1 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+};
+typedef char dbz_size_check_LinkPlanetRecord_a1[1 - 2 * (sizeof(LinkPlanetRecord_a1) != 0x10)];
+
+/* 0x56c bytes; used by 1 functions; e.g. arg:001E8640:arg0 */
+struct MaskedMotionMatrix {
+    u8 pad_0[0x538];
+    s8 * unk_538; /* 0x538 */
+    s8 * unk_53C; /* 0x53c */
+    u8 pad_540[0x28];
+    s8 * unk_568; /* 0x568 */
+};
+typedef char dbz_size_check_MaskedMotionMatrix[1 - 2 * (sizeof(MaskedMotionMatrix) != 0x56c)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:00219C70:arg0 */
+struct MinimumAnimationEvent {
+    u16 unk_0; /* 0x0 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_MinimumAnimationEvent[1 - 2 * (sizeof(MinimumAnimationEvent) != 0x4)];
+
+/* 0x464 bytes; used by 1 functions; e.g. arg:0013C6E0:arg0 */
+struct MotionAlternatePrimary {
+    u8 pad_0[0x418];
+    s32 unk_418; /* 0x418 */
+    u8 pad_41C[0x40];
+    s32 unk_45C; /* 0x45c */
+    s32 unk_460; /* 0x460 */
+};
+typedef char dbz_size_check_MotionAlternatePrimary[1 - 2 * (sizeof(MotionAlternatePrimary) != 0x464)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00141C80:arg_sp10 */
+struct MotionAxisAngle {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_MotionAxisAngle[1 - 2 * (sizeof(MotionAxisAngle) != 0x10)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:00141C80:arg_sp20 */
+struct MotionAxisAngle2 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_MotionAxisAngle2[1 - 2 * (sizeof(MotionAxisAngle2) != 0xc)];
+
+/* 0x40c bytes; used by 1 functions; e.g. arg:001D5900:arg0 */
+struct MotionChainPoint {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x400];
+    s8 * unk_408; /* 0x408 */
+};
+typedef char dbz_size_check_MotionChainPoint[1 - 2 * (sizeof(MotionChainPoint) != 0x40c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0013C5E0:arg0 */
+struct MotionFactory {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x8];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_MotionFactory[1 - 2 * (sizeof(MotionFactory) != 0x20)];
+
+/* 0x460 bytes; used by 2 functions; e.g. arg:0013C720:arg1, arg:001E8290:arg0>0x538 */
+struct MotionMatricesName {
+    s8 * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x410];
+    s32 unk_418; /* 0x418 */
+    u8 pad_41C[0x40];
+    s8 * unk_45C; /* 0x45c */
+};
+typedef char dbz_size_check_MotionMatricesName[1 - 2 * (sizeof(MotionMatricesName) != 0x460)];
+
+/* 0x460 bytes; used by 1 functions; e.g. arg:0013C720:arg0 */
+struct MotionMatricesName_a0 {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x410];
+    s32 unk_418; /* 0x418 */
+    u8 pad_41C[0x40];
+    s8 * unk_45C; /* 0x45c */
+};
+typedef char dbz_size_check_MotionMatricesName_a0[1 - 2 * (sizeof(MotionMatricesName_a0) != 0x460)];
+
+/* 0x80 bytes; used by 1 functions; e.g. arg:00141CF0:arg0, arg:0013C1E0:arg0>0x45c[0x80], arg:001DCC90:arg0>0xb88[0x4]>0x8 */
+struct MotionMatrixQuaternion {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    f32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s128 unk_30; /* 0x30 */
+    u8 pad_40[0x40];
+};
+typedef char dbz_size_check_MotionMatrixQuaternion[1 - 2 * (sizeof(MotionMatrixQuaternion) != 0x80)];
+
+/* 0x460 bytes; used by 1 functions; e.g. arg:0013C1E0:arg0 */
+struct MotionObjectBlend {
+    u8 pad_0[0x418];
+    s32 unk_418; /* 0x418 */
+    u8 pad_41C[0x10];
+    MotionQuaternion * unk_42C; /* 0x42c */
+    u8 pad_430[0x1c];
+    Quaternion * unk_44C; /* 0x44c */
+    u8 pad_450[0xc];
+    MotionMatrixQuaternion * unk_45C; /* 0x45c */
+};
+typedef char dbz_size_check_MotionObjectBlend[1 - 2 * (sizeof(MotionObjectBlend) != 0x460)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:0013CC40:arg1 */
+struct MotionParameter {
+    u16 unk_0; /* 0x0 */
+    u8 pad_2[0x6];
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+    QuaternionSandwichOptional * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_MotionParameter[1 - 2 * (sizeof(MotionParameter) != 0x14)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:0013D9B0:arg0 */
+struct MotionParameterRecords {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_MotionParameterRecords[1 - 2 * (sizeof(MotionParameterRecords) != 0x8)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:0013D9B0:arg1 */
+struct MotionParameterRecords_a1 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_MotionParameterRecords_a1[1 - 2 * (sizeof(MotionParameterRecords_a1) != 0x14)];
+
+/* 0x464 bytes; used by 1 functions; e.g. arg:0013C6A0:arg0, arg:001C7670:arg0>0xb88 */
+struct MotionPrimaryAlternate {
+    u8 pad_0[0x418];
+    s32 unk_418; /* 0x418 */
+    u8 pad_41C[0x40];
+    s32 unk_45C; /* 0x45c */
+    s32 unk_460; /* 0x460 */
+};
+typedef char dbz_size_check_MotionPrimaryAlternate[1 - 2 * (sizeof(MotionPrimaryAlternate) != 0x464)];
+
+/* 0x40 bytes; used by 5 functions; e.g. arg:001416A0:arg3, arg:00141920:arg3, arg:00141CF0:arg1 */
+struct MotionQuaternion {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x30];
+};
+typedef char dbz_size_check_MotionQuaternion[1 - 2 * (sizeof(MotionQuaternion) != 0x40)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:001A5640:arg0 */
+struct MotionResourceState {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x40];
+    s8 unk_4C; /* 0x4c */
+    s8 unk_4D; /* 0x4d */
+    s8 unk_4E; /* 0x4e */
+    s8 unk_4F; /* 0x4f */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_MotionResourceState[1 - 2 * (sizeof(MotionResourceState) != 0x60)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:0013DA60:arg0 */
+struct MotionShortTrack {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_MotionShortTrack[1 - 2 * (sizeof(MotionShortTrack) != 0xc)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:001A5350:arg0 */
+struct MotionTrackSample {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x44];
+    s8 unk_4C; /* 0x4c */
+    s8 unk_4D; /* 0x4d */
+    s8 unk_4E; /* 0x4e */
+    s8 unk_4F; /* 0x4f */
+};
+typedef char dbz_size_check_MotionTrackSample[1 - 2 * (sizeof(MotionTrackSample) != 0x50)];
+
+/* 0x70 bytes; used by 1 functions; e.g. arg:001C9EF0:arg0 */
+struct MotionTrackSample_a0 {
+    u8 pad_0[0x6c];
+    s8 unk_6C; /* 0x6c */
+    s8 unk_6D; /* 0x6d */
+    s8 unk_6E; /* 0x6e */
+    s8 unk_6F; /* 0x6f */
+};
+typedef char dbz_size_check_MotionTrackSample_a0[1 - 2 * (sizeof(MotionTrackSample_a0) != 0x70)];
+
+/* 0x2c bytes; used by 3 functions; e.g. arg:0013DBF0:arg0, arg:0013DBF0:arg0[0x10], g:004702EC>0x0>0xc[0xc]>0x8 */
+struct MotionTrackSegment {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_MotionTrackSegment[1 - 2 * (sizeof(MotionTrackSegment) != 0x2c)];
+
+/* 0xb8 bytes; used by 16 functions; e.g. arg:001A3E60:arg0, g:00492FC0, g:00492FC0[0xb8] */
+struct MtapRecordPreserving {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    u16 unk_C; /* 0xc */
+    u16 unk_E; /* 0xe */
+    u16 unk_10; /* 0x10 */
+    u16 unk_12; /* 0x12 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    s8 unk_18; /* 0x18 */
+    s8 unk_19; /* 0x19 */
+    s8 unk_1A; /* 0x1a */
+    s8 unk_1B; /* 0x1b */
+    u8 pad_1C[0x1c];
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0xc];
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0x1c];
+    s8 unk_68; /* 0x68 */
+    s8 unk_69; /* 0x69 */
+    s8 unk_6A; /* 0x6a */
+    s8 unk_6B; /* 0x6b */
+    u16 unk_6C; /* 0x6c */
+    u16 unk_6E; /* 0x6e */
+    u16 unk_70; /* 0x70 */
+    u16 unk_72; /* 0x72 */
+    u8 pad_74[0x10];
+    s32 unk_84; /* 0x84 */
+    u8 pad_88[0xc];
+    s32 unk_94; /* 0x94 */
+    u8 pad_98[0x1c];
+    s32 unk_B4; /* 0xb4 */
+};
+typedef char dbz_size_check_MtapRecordPreserving[1 - 2 * (sizeof(MtapRecordPreserving) != 0xb8)];
+
+/* 0x54 bytes; used by 2 functions; e.g. arg:002C60B0:arg0, arg:002C61A0:arg0, stack:002C41C0:0x80 */
+struct NaturalCubicSpline {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    f32 unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s32 unk_3C; /* 0x3c */
+    u8 pad_40[0x10];
+    s32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_NaturalCubicSpline[1 - 2 * (sizeof(NaturalCubicSpline) != 0x54)];
+
+/* 0x30 bytes; used by 4 functions; e.g. arg:001CDF80:arg1, arg:001CDFD0:arg1, arg:001CE030:arg1 */
+struct NegativeCharacterDelta {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x28];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_NegativeCharacterDelta[1 - 2 * (sizeof(NegativeCharacterDelta) != 0x30)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00208530:arg0 */
+struct NestedDescriptorRuntime {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    u8 pad_18[0x4];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_NestedDescriptorRuntime[1 - 2 * (sizeof(NestedDescriptorRuntime) != 0x20)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00208530:arg1 */
+struct NestedDescriptorRuntime_a1 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_NestedDescriptorRuntime_a1[1 - 2 * (sizeof(NestedDescriptorRuntime_a1) != 0x10)];
+
+/* 0x28 bytes; used by 1 functions; e.g. arg:00208950:arg1 */
+struct NestedResourceDescriptor {
+    u8 pad_0[0x24];
+    s8 * unk_24; /* 0x24 */
+};
+typedef char dbz_size_check_NestedResourceDescriptor[1 - 2 * (sizeof(NestedResourceDescriptor) != 0x28)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:001C28F0:arg0 */
+struct NonpositiveDescriptorPattern {
+    u8 pad_0[0x50];
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s32 unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_NonpositiveDescriptorPattern[1 - 2 * (sizeof(NonpositiveDescriptorPattern) != 0x5c)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:001C27E0:arg0 */
+struct NonpositiveMinusDescriptor {
+    u8 pad_0[0x50];
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s32 unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_NonpositiveMinusDescriptor[1 - 2 * (sizeof(NonpositiveMinusDescriptor) != 0x5c)];
+
+/* 0x2c bytes; used by 2 functions; e.g. arg:00260270:arg0, arg:00260370:arg0, proven:Obj */
+struct Obj {
+    s8 * pad0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+    s8 * cb; /* 0x14 */
+    u8 pad_18[0x10];
+    s8 val; /* 0x28 */
+    u8 pad_29[0x3];
+};
+typedef char dbz_size_check_Obj[1 - 2 * (sizeof(Obj) != 0x2c)];
+
+/* 0x28 bytes; used by 1 functions; e.g. arg:0012CBA0:arg0 */
+struct Obj_0012CBA0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s8 * unk_24; /* 0x24 */
+};
+typedef char dbz_size_check_Obj_0012CBA0_a0[1 - 2 * (sizeof(Obj_0012CBA0_a0) != 0x28)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0012E100:arg0, stack:001E3EB0:0x50, stack:001F6690:0xc0 */
+struct Obj_0012E100_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0012E100_a0[1 - 2 * (sizeof(Obj_0012E100_a0) != 0x3c)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:0012FBF0:arg2, stack:001F0E20:0x30 */
+struct Obj_0012FBF0_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_0012FBF0_a2[1 - 2 * (sizeof(Obj_0012FBF0_a2) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:0012FFC0:arg2 */
+struct Obj_0012FFC0_a2 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_0012FFC0_a2[1 - 2 * (sizeof(Obj_0012FFC0_a2) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001303E0:arg1 */
+struct Obj_001303E0_a1 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_001303E0_a1[1 - 2 * (sizeof(Obj_001303E0_a1) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00133FF0:arg2, stack:001FBDE0:0x70 */
+struct Obj_00133FF0_a2 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00133FF0_a2[1 - 2 * (sizeof(Obj_00133FF0_a2) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00134690:arg2 */
+struct Obj_00134690_a2 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00134690_a2[1 - 2 * (sizeof(Obj_00134690_a2) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001351F0:arg2 */
+struct Obj_001351F0_a2 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_001351F0_a2[1 - 2 * (sizeof(Obj_001351F0_a2) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001351F0:arg3 */
+struct Obj_001351F0_a3 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_001351F0_a3[1 - 2 * (sizeof(Obj_001351F0_a3) != 0x10)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:00135FD0:arg1 */
+struct Obj_00135FD0_a1 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_00135FD0_a1[1 - 2 * (sizeof(Obj_00135FD0_a1) != 0x8)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00135FD0:arg3 */
+struct Obj_00135FD0_a3 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00135FD0_a3[1 - 2 * (sizeof(Obj_00135FD0_a3) != 0x10)];
+
+/* 0x8 bytes; used by 3 functions; e.g. arg:00136130:arg1, arg:002C63C0:arg3, arg:002C7E00:arg3 */
+struct Obj_00136130_a1 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_00136130_a1[1 - 2 * (sizeof(Obj_00136130_a1) != 0x8)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:00136230:arg1, stack:0024D4C0:0x130, stack:002507B0:0x130 */
+struct Obj_00136230_a1 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_00136230_a1[1 - 2 * (sizeof(Obj_00136230_a1) != 0x8)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001363D0:arg2 */
+struct Obj_001363D0_a2 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_001363D0_a2[1 - 2 * (sizeof(Obj_001363D0_a2) != 0x10)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001374A0:arg1 */
+struct Obj_001374A0_a1 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_001374A0_a1[1 - 2 * (sizeof(Obj_001374A0_a1) != 0x8)];
+
+/* 0xc bytes; used by 2 functions; e.g. arg:0013B2B0:arg0, arg:001D3070:arg0, arg:0020E530:arg1 */
+struct Obj_0013B2B0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Obj_0013B2B0_a0[1 - 2 * (sizeof(Obj_0013B2B0_a0) != 0xc)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00140010:arg2 */
+struct Obj_00140010_a2 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00140010_a2[1 - 2 * (sizeof(Obj_00140010_a2) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00140420:arg3 */
+struct Obj_00140420_a3 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00140420_a3[1 - 2 * (sizeof(Obj_00140420_a3) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00143870:arg0, stack:00298420:0x20, stack:002ABFC0:0x20 */
+struct Obj_00143870_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00143870_a0[1 - 2 * (sizeof(Obj_00143870_a0) != 0x10)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001439C0:arg0, stack:002984A0:0x40, stack:002ABE50:0x20 */
+struct Obj_001439C0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_001439C0_a0[1 - 2 * (sizeof(Obj_001439C0_a0) != 0x20)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00143C10:arg0, stack:002ABF20:0x20 */
+struct Obj_00143C10_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00143C10_a0[1 - 2 * (sizeof(Obj_00143C10_a0) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001441F0:arg0 */
+struct Obj_001441F0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_001441F0_a0[1 - 2 * (sizeof(Obj_001441F0_a0) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00144430:arg0 */
+struct Obj_00144430_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00144430_a0[1 - 2 * (sizeof(Obj_00144430_a0) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001444E0:arg0 */
+struct Obj_001444E0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_001444E0_a0[1 - 2 * (sizeof(Obj_001444E0_a0) != 0x10)];
+
+/* 0x268 bytes; used by 1 functions; e.g. arg:001A4920:arg0 */
+struct Obj_001A4920_a0 {
+    u8 pad_0[0xc];
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x250];
+    s8 * unk_260; /* 0x260 */
+    s32 unk_264; /* 0x264 */
+};
+typedef char dbz_size_check_Obj_001A4920_a0[1 - 2 * (sizeof(Obj_001A4920_a0) != 0x268)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:001A5130:arg0 */
+struct Obj_001A5130_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_001A5130_a0[1 - 2 * (sizeof(Obj_001A5130_a0) != 0x18)];
+
+/* 0xc bytes; used by 8 functions; e.g. ret:001A5130 */
+struct Obj_001A5130_ret {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Obj_001A5130_ret[1 - 2 * (sizeof(Obj_001A5130_ret) != 0xc)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001A5620:arg0, arg:001A5620:arg0[0x4] */
+struct Obj_001A5620_a0 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_001A5620_a0[1 - 2 * (sizeof(Obj_001A5620_a0) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001A5630:arg0, arg:001A5630:arg0[0x4] */
+struct Obj_001A5630_a0 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_001A5630_a0[1 - 2 * (sizeof(Obj_001A5630_a0) != 0x10)];
+
+/* 0x58 bytes; used by 1 functions; e.g. arg:001A81F0:arg0 */
+struct Obj_001A81F0_a0 {
+    u8 pad_0[0x50];
+    f32 unk_50; /* 0x50 */
+    f32 unk_54; /* 0x54 */
+};
+typedef char dbz_size_check_Obj_001A81F0_a0[1 - 2 * (sizeof(Obj_001A81F0_a0) != 0x58)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:001A84B0:arg0 */
+struct Obj_001A84B0_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    u8 pad_28[0x8];
+    s32 unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    f32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x8];
+};
+typedef char dbz_size_check_Obj_001A84B0_a0[1 - 2 * (sizeof(Obj_001A84B0_a0) != 0x50)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:001A8930:arg0, lvar:001A8930:0x11c, lvar:001A8930:0xc0 */
+struct Obj_001A8930_a0 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x2];
+    s16 unk_E; /* 0xe */
+    u8 pad_10[0x30];
+    s8 * unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_001A8930_a0[1 - 2 * (sizeof(Obj_001A8930_a0) != 0x44)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:001A8BD0:arg0, stack:001AAA60:0xa0 */
+struct Obj_001A8BD0_a0 {
+    s16 unk_0; /* 0x0 */
+    s16 unk_2; /* 0x2 */
+    u8 pad_4[0x2];
+    s8 unk_6; /* 0x6 */
+    u8 unk_7; /* 0x7 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_001A8BD0_a0[1 - 2 * (sizeof(Obj_001A8BD0_a0) != 0x18)];
+
+/* 0x44 bytes; used by 5 functions; e.g. arg:001A8D90:arg0, arg:001A99C0:arg1, g:00495A40 */
+struct Obj_001A8D90_a0 {
+    s16 unk_0; /* 0x0 */
+    s16 unk_2; /* 0x2 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s32 unk_8; /* 0x8 */
+    u16 unk_C; /* 0xc */
+    s16 unk_E; /* 0xe */
+    u8 pad_10[0x30];
+    Obj_001A8D90_a0 * unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_001A8D90_a0[1 - 2 * (sizeof(Obj_001A8D90_a0) != 0x44)];
+
+/* 0x1ffe bytes; used by 1 functions; e.g. arg:001A8D90:arg1 */
+struct Obj_001A8D90_a1 {
+    u8 pad_0[0xcb2];
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x1349];
+    s8 unk_1FFD; /* 0x1ffd */
+};
+typedef char dbz_size_check_Obj_001A8D90_a1[1 - 2 * (sizeof(Obj_001A8D90_a1) != 0x1ffe)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:001A8E60:arg0 */
+struct Obj_001A8E60_a0 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s16 unk_10; /* 0x10 */
+    s16 unk_12; /* 0x12 */
+    s16 unk_14; /* 0x14 */
+    u8 pad_16[0x2];
+};
+typedef char dbz_size_check_Obj_001A8E60_a0[1 - 2 * (sizeof(Obj_001A8E60_a0) != 0x18)];
+
+/* 0x42c bytes; used by 3 functions; e.g. arg:001A99C0:arg0, arg:001A9AD0:arg0, arg:001AB000:arg0 */
+struct Obj_001A99C0_a0 {
+    u8 pad_0[0x30];
+    f32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    s32 unk_40; /* 0x40 */
+    s16 unk_44; /* 0x44 */
+    s16 unk_46; /* 0x46 */
+    u8 pad_48[0x8];
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    u8 pad_64[0x180];
+    s8 * unk_1E4; /* 0x1e4 */
+    Obj_001A8D90_a0 * unk_1E8; /* 0x1e8 */
+    Obj_001A8D90_a0 * unk_1EC; /* 0x1ec */
+    s32 unk_1F0; /* 0x1f0 */
+    s32 unk_1F4; /* 0x1f4 */
+    u8 pad_1F8[0x200];
+    s32 unk_3F8; /* 0x3f8 */
+    s32 unk_3FC; /* 0x3fc */
+    u8 pad_400[0xc];
+    s32 unk_40C; /* 0x40c */
+    s32 unk_410; /* 0x410 */
+    s32 unk_414; /* 0x414 */
+    f32 unk_418; /* 0x418 */
+    s32 unk_41C; /* 0x41c */
+    f32 unk_420; /* 0x420 */
+    f32 unk_424; /* 0x424 */
+    f32 unk_428; /* 0x428 */
+};
+typedef char dbz_size_check_Obj_001A99C0_a0[1 - 2 * (sizeof(Obj_001A99C0_a0) != 0x42c)];
+
+/* 0x58 bytes; used by 1 functions; e.g. arg:001AA5C0:arg0 */
+struct Obj_001AA5C0_a0 {
+    u8 pad_0[0x44];
+    s16 unk_44; /* 0x44 */
+    u8 pad_46[0x2];
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+};
+typedef char dbz_size_check_Obj_001AA5C0_a0[1 - 2 * (sizeof(Obj_001AA5C0_a0) != 0x58)];
+
+/* 0x410 bytes; used by 1 functions; e.g. arg:001AAA60:arg0 */
+struct Obj_001AAA60_a0 {
+    u8 pad_0[0x46];
+    s16 unk_46; /* 0x46 */
+    u8 pad_48[0x19c];
+    s8 * unk_1E4; /* 0x1e4 */
+    Obj_001A8D90_a0 * unk_1E8; /* 0x1e8 */
+    s32 unk_1EC; /* 0x1ec */
+    s32 unk_1F0; /* 0x1f0 */
+    s32 unk_1F4; /* 0x1f4 */
+    u8 pad_1F8[0x200];
+    s32 unk_3F8; /* 0x3f8 */
+    s32 unk_3FC; /* 0x3fc */
+    u8 pad_400[0xc];
+    s32 unk_40C; /* 0x40c */
+};
+typedef char dbz_size_check_Obj_001AAA60_a0[1 - 2 * (sizeof(Obj_001AAA60_a0) != 0x410)];
+
+/* 0x42c bytes; used by 1 functions; e.g. arg:001ABCC0:arg0 */
+struct Obj_001ABCC0_a0 {
+    u8 pad_0[0x420];
+    s32 unk_420; /* 0x420 */
+    s32 unk_424; /* 0x424 */
+    s32 unk_428; /* 0x428 */
+};
+typedef char dbz_size_check_Obj_001ABCC0_a0[1 - 2 * (sizeof(Obj_001ABCC0_a0) != 0x42c)];
+
+/* 0x43e bytes; used by 1 functions; e.g. arg:001ABCE0:arg0 */
+struct Obj_001ABCE0_a0 {
+    u8 pad_0[0x42c];
+    s16 unk_42C; /* 0x42c */
+    s16 unk_42E; /* 0x42e */
+    s16 unk_430; /* 0x430 */
+    s16 unk_432; /* 0x432 */
+    u8 pad_434[0x8];
+    s8 unk_43C; /* 0x43c */
+    s8 unk_43D; /* 0x43d */
+};
+typedef char dbz_size_check_Obj_001ABCE0_a0[1 - 2 * (sizeof(Obj_001ABCE0_a0) != 0x43e)];
+
+/* 0x410 bytes; used by 1 functions; e.g. arg:001ABD30:arg0 */
+struct Obj_001ABD30_a0 {
+    u8 pad_0[0x1e4];
+    s8 * unk_1E4; /* 0x1e4 */
+    s32 unk_1E8; /* 0x1e8 */
+    s32 unk_1EC; /* 0x1ec */
+    s32 unk_1F0; /* 0x1f0 */
+    s32 unk_1F4; /* 0x1f4 */
+    u8 pad_1F8[0x200];
+    s32 unk_3F8; /* 0x3f8 */
+    s32 unk_3FC; /* 0x3fc */
+    s32 unk_400; /* 0x400 */
+    u8 pad_404[0x8];
+    s32 unk_40C; /* 0x40c */
+};
+typedef char dbz_size_check_Obj_001ABD30_a0[1 - 2 * (sizeof(Obj_001ABD30_a0) != 0x410)];
+
+/* 0x42c bytes; used by 1 functions; e.g. arg:001ABD80:arg0 */
+struct Obj_001ABD80_a0 {
+    u8 pad_0[0x1e4];
+    s8 * unk_1E4; /* 0x1e4 */
+    s32 unk_1E8; /* 0x1e8 */
+    s32 unk_1EC; /* 0x1ec */
+    s32 unk_1F0; /* 0x1f0 */
+    s32 unk_1F4; /* 0x1f4 */
+    u8 pad_1F8[0x200];
+    s32 unk_3F8; /* 0x3f8 */
+    s32 unk_3FC; /* 0x3fc */
+    s32 unk_400; /* 0x400 */
+    u8 pad_404[0x8];
+    s32 unk_40C; /* 0x40c */
+    s32 unk_410; /* 0x410 */
+    s32 unk_414; /* 0x414 */
+    s32 unk_418; /* 0x418 */
+    s32 unk_41C; /* 0x41c */
+    s32 unk_420; /* 0x420 */
+    s32 unk_424; /* 0x424 */
+    s32 unk_428; /* 0x428 */
+};
+typedef char dbz_size_check_Obj_001ABD80_a0[1 - 2 * (sizeof(Obj_001ABD80_a0) != 0x42c)];
+
+/* 0x152 bytes; used by 1 functions; e.g. arg:001ABF10:arg0 */
+struct Obj_001ABF10_a0 {
+    u8 pad_0[0x150];
+    s16 unk_150; /* 0x150 */
+};
+typedef char dbz_size_check_Obj_001ABF10_a0[1 - 2 * (sizeof(Obj_001ABF10_a0) != 0x152)];
+
+/* 0x8c bytes; used by 3 functions; e.g. arg:001AC490:arg0, g:005116E0, stack:002EC9B0:0x24>0x0 */
+struct Obj_001AC490_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s32 unk_68; /* 0x68 */
+    s32 unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+    s32 unk_7C; /* 0x7c */
+    s32 unk_80; /* 0x80 */
+    s32 unk_84; /* 0x84 */
+    s32 unk_88; /* 0x88 */
+};
+typedef char dbz_size_check_Obj_001AC490_a0[1 - 2 * (sizeof(Obj_001AC490_a0) != 0x8c)];
+
+/* 0x164 bytes; used by 1 functions; e.g. arg:001AF7A0:arg0, tbl:00468240:arg0 */
+struct Obj_001AF7A0_a0 {
+    u8 pad_0[0x160];
+    s32 unk_160; /* 0x160 */
+};
+typedef char dbz_size_check_Obj_001AF7A0_a0[1 - 2 * (sizeof(Obj_001AF7A0_a0) != 0x164)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001AF840:arg0 */
+struct Obj_001AF840_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001AF840_a0[1 - 2 * (sizeof(Obj_001AF840_a0) != 0x34)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:001AFAB0:arg0 */
+struct Obj_001AFAB0_a0 {
+    u8 pad_0[0x2];
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_Obj_001AFAB0_a0[1 - 2 * (sizeof(Obj_001AFAB0_a0) != 0x4)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001B0160:arg0 */
+struct Obj_001B0160_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001B0160_a0[1 - 2 * (sizeof(Obj_001B0160_a0) != 0x34)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001B0380:arg0 */
+struct Obj_001B0380_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_001B0380_a0[1 - 2 * (sizeof(Obj_001B0380_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001B03E0:arg0 */
+struct Obj_001B03E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_001B03E0_a0[1 - 2 * (sizeof(Obj_001B03E0_a0) != 0x20)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:001B04D0:arg0 */
+struct Obj_001B04D0_a0 {
+    s32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Obj_001B04D0_a0[1 - 2 * (sizeof(Obj_001B04D0_a0) != 0xc)];
+
+/* 0x1ffc bytes; used by 17 functions; e.g. arg:001B18B0:arg0, arg:001B1BB0:arg0, arg:001B2160:arg0 */
+struct Obj_001B18B0_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc54];
+    f32 unk_C9C; /* 0xc9c */
+    f32 unk_CA0; /* 0xca0 */
+    u8 pad_CA4[0x6ac];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x50];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x416];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x60];
+    f32 unk_18A8; /* 0x18a8 */
+    u8 pad_18AC[0x74d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001B18B0_a0[1 - 2 * (sizeof(Obj_001B18B0_a0) != 0x1ffc)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B1900:arg0, proven:Obj_001B1900_a0 */
+struct Obj_001B1900_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4c];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B1900_a0[1 - 2 * (sizeof(Obj_001B1900_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B1A10:arg0 */
+struct Obj_001B1A10_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x133d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B1A10_a0[1 - 2 * (sizeof(Obj_001B1A10_a0) != 0x2014)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B1C00:arg0 */
+struct Obj_001B1C00_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb28];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x34];
+    s32 unk_BA8; /* 0xba8 */
+    u8 pad_BAC[0x8];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    s32 unk_C68; /* 0xc68 */
+    u8 pad_C6C[0x48];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B1C00_a0[1 - 2 * (sizeof(Obj_001B1C00_a0) != 0x2008)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B21B0:arg0 */
+struct Obj_001B21B0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x8];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B21B0_a0[1 - 2 * (sizeof(Obj_001B21B0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B22F0:arg0 */
+struct Obj_001B22F0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x30];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0xfc];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x1345];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B22F0_a0[1 - 2 * (sizeof(Obj_001B22F0_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 2 functions; e.g. arg:001B2600:arg0, arg:001DE490:arg0 */
+struct Obj_001B2600_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7ce];
+    s16 unk_1FEC; /* 0x1fec */
+    s16 unk_1FEE; /* 0x1fee */
+    s16 unk_1FF0; /* 0x1ff0 */
+    u8 pad_1FF2[0x7];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0x2];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B2600_a0[1 - 2 * (sizeof(Obj_001B2600_a0) != 0x2014)];
+
+/* 0x2018 bytes; used by 1 functions; e.g. arg:001B2820:arg0 */
+struct Obj_001B2820_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb28];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x4];
+    s32 unk_B78; /* 0xb78 */
+    u8 pad_B7C[0xc];
+    s8 * unk_B88; /* 0xb88 */
+    u8 pad_B8C[0x28];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0x9c];
+    s32 unk_C54; /* 0xc54 */
+    f32 unk_C58; /* 0xc58 */
+    s32 unk_C5C; /* 0xc5c */
+    u8 pad_C60[0x4];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x8];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x1ae];
+    s32 unk_1554; /* 0x1554 */
+    u8 pad_1558[0x248];
+    s8 * unk_17A0; /* 0x17a0 */
+    u8 pad_17A4[0xa0];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x1f4];
+    s16 unk_1A5C; /* 0x1a5c */
+    u8 pad_1A5E[0x59b];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0xd];
+    s8 unk_2014; /* 0x2014 */
+    u8 pad_2015[0x3];
+};
+typedef char dbz_size_check_Obj_001B2820_a0[1 - 2 * (sizeof(Obj_001B2820_a0) != 0x2018)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B2CD0:arg0 */
+struct Obj_001B2CD0_a0 {
+    u8 pad_0[0xc64];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0xa];
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x6e8];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0xa];
+    s32 unk_13B0; /* 0x13b0 */
+    s32 unk_13B4; /* 0x13b4 */
+    u8 pad_13B8[0x490];
+    f32 unk_1848; /* 0x1848 */
+    s32 unk_184C; /* 0x184c */
+    f32 unk_1850; /* 0x1850 */
+    u8 pad_1854[0x10];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x793];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x6];
+    s8 unk_2002; /* 0x2002 */
+    u8 pad_2003[0x1];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B2CD0_a0[1 - 2 * (sizeof(Obj_001B2CD0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B2EF0:arg0 */
+struct Obj_001B2EF0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x4];
+    s32 unk_B78; /* 0xb78 */
+    u8 pad_B7C[0x128];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0xaea];
+    s8 * unk_17A0; /* 0x17a0 */
+    u8 pad_17A4[0x855];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B2EF0_a0[1 - 2 * (sizeof(Obj_001B2EF0_a0) != 0x2014)];
+
+/* 0x133c bytes; used by 1 functions; e.g. arg:001B3100:arg0 */
+struct Obj_001B3100_a0 {
+    u8 pad_0[0x1324];
+    s32 unk_1324; /* 0x1324 */
+    s32 unk_1328; /* 0x1328 */
+    s16 unk_132C; /* 0x132c */
+    u8 pad_132E[0xa];
+    s32 unk_1338; /* 0x1338 */
+};
+typedef char dbz_size_check_Obj_001B3100_a0[1 - 2 * (sizeof(Obj_001B3100_a0) != 0x133c)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B3190:arg0 */
+struct Obj_001B3190_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xa8];
+    f32 unk_C60; /* 0xc60 */
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x6];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B3190_a0[1 - 2 * (sizeof(Obj_001B3190_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B3320:arg0 */
+struct Obj_001B3320_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x1345];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B3320_a0[1 - 2 * (sizeof(Obj_001B3320_a0) != 0x2014)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B3660:arg0 */
+struct Obj_001B3660_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xfe];
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0xb8c];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x40];
+    f32 unk_18A8; /* 0x18a8 */
+    u8 pad_18AC[0x74d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B3660_a0[1 - 2 * (sizeof(Obj_001B3660_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B3720:arg0 */
+struct Obj_001B3720_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x30];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0xf8];
+    s32 unk_CA0; /* 0xca0 */
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb28];
+    f32 unk_17E4; /* 0x17e4 */
+    f32 unk_17E8; /* 0x17e8 */
+    u8 pad_17EC[0x30];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x8a];
+    f32 unk_18A8; /* 0x18a8 */
+    u8 pad_18AC[0x74d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xb];
+    s8 unk_200F; /* 0x200f */
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B3720_a0[1 - 2 * (sizeof(Obj_001B3720_a0) != 0x2014)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B39B0:arg0 */
+struct Obj_001B39B0_a0 {
+    u8 pad_0[0xc64];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4c];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x1343];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B39B0_a0[1 - 2 * (sizeof(Obj_001B39B0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B3A20:arg0 */
+struct Obj_001B3A20_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xb];
+    s8 unk_200F; /* 0x200f */
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B3A20_a0[1 - 2 * (sizeof(Obj_001B3A20_a0) != 0x2014)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B3C40:arg0 */
+struct Obj_001B3C40_a0 {
+    u8 pad_0[0xc64];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4c];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x1343];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B3C40_a0[1 - 2 * (sizeof(Obj_001B3C40_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B3CB0:arg0 */
+struct Obj_001B3CB0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xb];
+    s8 unk_200F; /* 0x200f */
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B3CB0_a0[1 - 2 * (sizeof(Obj_001B3CB0_a0) != 0x2014)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B3EA0:arg0 */
+struct Obj_001B3EA0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x140];
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x7];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0x692];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0xca3];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B3EA0_a0[1 - 2 * (sizeof(Obj_001B3EA0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B3FE0:arg0 */
+struct Obj_001B3FE0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x1];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0x692];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x3c];
+    f32 unk_1390; /* 0x1390 */
+    u8 pad_1394[0x4];
+    f32 unk_1398; /* 0x1398 */
+    u8 pad_139C[0x480];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0xb];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B3FE0_a0[1 - 2 * (sizeof(Obj_001B3FE0_a0) != 0x2014)];
+
+/* 0x201c bytes; used by 1 functions; e.g. arg:001B42D0:arg0 */
+struct Obj_001B42D0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb28];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x40];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x6];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x1];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0x692];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x3c];
+    f32 unk_1390; /* 0x1390 */
+    u8 pad_1394[0x4];
+    f32 unk_1398; /* 0x1398 */
+    u8 pad_139C[0x8];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0xa];
+    s32 unk_13B0; /* 0x13b0 */
+    u8 pad_13B4[0x490];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x1];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x1];
+    s8 unk_2013; /* 0x2013 */
+    u8 pad_2014[0x7];
+    s8 unk_201B; /* 0x201b */
+};
+typedef char dbz_size_check_Obj_001B42D0_a0[1 - 2 * (sizeof(Obj_001B42D0_a0) != 0x201c)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B4C60:arg0 */
+struct Obj_001B4C60_a0 {
+    u8 pad_0[0xc64];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4a];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x6e8];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0xc55];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B4C60_a0[1 - 2 * (sizeof(Obj_001B4C60_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B4DC0:arg0 */
+struct Obj_001B4DC0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x40];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xec];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x694];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x4c8];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x46];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B4DC0_a0[1 - 2 * (sizeof(Obj_001B4DC0_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B51D0:arg0 */
+struct Obj_001B51D0_a0 {
+    u8 pad_0[0xc60];
+    f32 unk_C60; /* 0xc60 */
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4a];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x4be];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x793];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B51D0_a0[1 - 2 * (sizeof(Obj_001B51D0_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B5320:arg0 */
+struct Obj_001B5320_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xaf0];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x6c];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    s8 unk_1FFA; /* 0x1ffa */
+    u8 pad_1FFB[0x2];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0xb];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B5320_a0[1 - 2 * (sizeof(Obj_001B5320_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B54E0:arg0 */
+struct Obj_001B54E0_a0 {
+    u8 pad_0[0xc60];
+    f32 unk_C60; /* 0xc60 */
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4a];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x4be];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x793];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B54E0_a0[1 - 2 * (sizeof(Obj_001B54E0_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B5630:arg0 */
+struct Obj_001B5630_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xaf0];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x6c];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    s8 unk_1FFA; /* 0x1ffa */
+    u8 pad_1FFB[0x2];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0xb];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B5630_a0[1 - 2 * (sizeof(Obj_001B5630_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B57F0:arg0 */
+struct Obj_001B57F0_a0 {
+    u8 pad_0[0xc60];
+    f32 unk_C60; /* 0xc60 */
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4a];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x4be];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x793];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B57F0_a0[1 - 2 * (sizeof(Obj_001B57F0_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B5940:arg0 */
+struct Obj_001B5940_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0xb];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B5940_a0[1 - 2 * (sizeof(Obj_001B5940_a0) != 0x2014)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B5B30:arg0 */
+struct Obj_001B5B30_a0 {
+    u8 pad_0[0xc64];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4c];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0xbac];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x793];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B5B30_a0[1 - 2 * (sizeof(Obj_001B5B30_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B5BC0:arg0 */
+struct Obj_001B5BC0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0xbae];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B5BC0_a0[1 - 2 * (sizeof(Obj_001B5BC0_a0) != 0x2014)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B5DB0:arg0 */
+struct Obj_001B5DB0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4e];
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0xb8c];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B5DB0_a0[1 - 2 * (sizeof(Obj_001B5DB0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B5E70:arg0 */
+struct Obj_001B5E70_a0 {
+    u8 pad_0[0x110];
+    s32 unk_110; /* 0x110 */
+    u8 pad_114[0x4];
+    s32 unk_118; /* 0x118 */
+    u8 pad_11C[0xa54];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xae8];
+    f32 unk_17A4; /* 0x17a4 */
+    u8 pad_17A8[0x855];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B5E70_a0[1 - 2 * (sizeof(Obj_001B5E70_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 2 functions; e.g. arg:001B60E0:arg0, arg:001B6470:arg0, tbl:0046867C:arg0 */
+struct Obj_001B60E0_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x1774];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001B60E0_a0[1 - 2 * (sizeof(Obj_001B60E0_a0) != 0x1ffc)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B6130:arg0 */
+struct Obj_001B6130_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xa8];
+    f32 unk_C60; /* 0xc60 */
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x6];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B6130_a0[1 - 2 * (sizeof(Obj_001B6130_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B62D0:arg0 */
+struct Obj_001B62D0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x133d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B62D0_a0[1 - 2 * (sizeof(Obj_001B62D0_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B64C0:arg0, tbl:004685A0:arg0 */
+struct Obj_001B64C0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xa8];
+    f32 unk_C60; /* 0xc60 */
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x6];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B64C0_a0[1 - 2 * (sizeof(Obj_001B64C0_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B6660:arg0 */
+struct Obj_001B6660_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x133d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B6660_a0[1 - 2 * (sizeof(Obj_001B6660_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B6830:arg0 */
+struct Obj_001B6830_a0 {
+    u8 pad_0[0xcac];
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7df];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B6830_a0[1 - 2 * (sizeof(Obj_001B6830_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B6C50:arg0 */
+struct Obj_001B6C50_a0 {
+    u8 pad_0[0xaa0];
+    s8 * unk_AA0; /* 0xaa0 */
+    s8 * unk_AA4; /* 0xaa4 */
+    s8 * unk_AA8; /* 0xaa8 */
+    s8 * unk_AAC; /* 0xaac */
+    s8 * unk_AB0; /* 0xab0 */
+    s8 * unk_AB4; /* 0xab4 */
+    s8 * unk_AB8; /* 0xab8 */
+    s8 * unk_ABC; /* 0xabc */
+    s32 unk_AC0; /* 0xac0 */
+    u8 pad_AC4[0x4];
+    s8 unk_AC8; /* 0xac8 */
+    s8 unk_AC9; /* 0xac9 */
+    s8 unk_ACA; /* 0xaca */
+    s8 unk_ACB; /* 0xacb */
+    s8 unk_ACC; /* 0xacc */
+    s8 unk_ACD; /* 0xacd */
+    s8 unk_ACE; /* 0xace */
+    s8 unk_ACF; /* 0xacf */
+    s8 unk_AD0; /* 0xad0 */
+    u8 pad_AD1[0x3];
+    s32 unk_AD4; /* 0xad4 */
+    s32 unk_AD8; /* 0xad8 */
+    s32 unk_ADC; /* 0xadc */
+    u8 pad_AE0[0x4];
+    s16 unk_AE4; /* 0xae4 */
+    u8 pad_AE6[0x7e];
+    s32 unk_B64; /* 0xb64 */
+    u8 pad_B68[0x8];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x138];
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xae4];
+    s8 * unk_17A0; /* 0x17a0 */
+    u8 pad_17A4[0x2b4];
+    s16 unk_1A58; /* 0x1a58 */
+    s16 unk_1A5A; /* 0x1a5a */
+    u8 pad_1A5C[0x59d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B6C50_a0[1 - 2 * (sizeof(Obj_001B6C50_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B6F10:arg0 */
+struct Obj_001B6F10_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x135c];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B6F10_a0[1 - 2 * (sizeof(Obj_001B6F10_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B7360:arg0 */
+struct Obj_001B7360_a0 {
+    u8 pad_0[0xaa0];
+    s8 * unk_AA0; /* 0xaa0 */
+    s8 * unk_AA4; /* 0xaa4 */
+    s8 * unk_AA8; /* 0xaa8 */
+    s8 * unk_AAC; /* 0xaac */
+    s8 * unk_AB0; /* 0xab0 */
+    s8 * unk_AB4; /* 0xab4 */
+    s8 * unk_AB8; /* 0xab8 */
+    s8 * unk_ABC; /* 0xabc */
+    s32 unk_AC0; /* 0xac0 */
+    u8 pad_AC4[0x4];
+    s8 unk_AC8; /* 0xac8 */
+    s8 unk_AC9; /* 0xac9 */
+    s8 unk_ACA; /* 0xaca */
+    s8 unk_ACB; /* 0xacb */
+    s8 unk_ACC; /* 0xacc */
+    s8 unk_ACD; /* 0xacd */
+    s8 unk_ACE; /* 0xace */
+    s8 unk_ACF; /* 0xacf */
+    s8 unk_AD0; /* 0xad0 */
+    u8 pad_AD1[0x3];
+    s32 unk_AD4; /* 0xad4 */
+    s32 unk_AD8; /* 0xad8 */
+    s32 unk_ADC; /* 0xadc */
+    u8 pad_AE0[0x4];
+    s16 unk_AE4; /* 0xae4 */
+    u8 pad_AE6[0x7e];
+    s32 unk_B64; /* 0xb64 */
+    u8 pad_B68[0x144];
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x212];
+    s16 unk_1A30; /* 0x1a30 */
+    s16 unk_1A32; /* 0x1a32 */
+    s16 unk_1A34; /* 0x1a34 */
+    u8 pad_1A36[0x5c7];
+    s8 unk_1FFD; /* 0x1ffd */
+    s8 unk_1FFE; /* 0x1ffe */
+    u8 pad_1FFF[0x4];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B7360_a0[1 - 2 * (sizeof(Obj_001B7360_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 2 functions; e.g. arg:001B75A0:arg0, arg:001B7C50:arg0, tbl:00468664:arg0 */
+struct Obj_001B75A0_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc6c];
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb00];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001B75A0_a0[1 - 2 * (sizeof(Obj_001B75A0_a0) != 0x1ffc)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B7A30:arg0 */
+struct Obj_001B7A30_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x138];
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x1];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0xab2];
+    s32 unk_1770; /* 0x1770 */
+    u8 pad_1774[0x86];
+    s16 unk_17FA; /* 0x17fa */
+    u8 pad_17FC[0x4];
+    s32 unk_1800; /* 0x1800 */
+    u8 pad_1804[0x18];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x46];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B7A30_a0[1 - 2 * (sizeof(Obj_001B7A30_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B80D0:arg0 */
+struct Obj_001B80D0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x1];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0xab2];
+    s32 unk_1770; /* 0x1770 */
+    s32 unk_1774; /* 0x1774 */
+    u8 pad_1778[0x82];
+    s16 unk_17FA; /* 0x17fa */
+    u8 pad_17FC[0x4];
+    s32 unk_1800; /* 0x1800 */
+    u8 pad_1804[0x18];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x46];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0x4];
+    s8 unk_2008; /* 0x2008 */
+    u8 pad_2009[0x7];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B80D0_a0[1 - 2 * (sizeof(Obj_001B80D0_a0) != 0x2014)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B82F0:arg0 */
+struct Obj_001B82F0_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc1c];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4e];
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0xb8c];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x793];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B82F0_a0[1 - 2 * (sizeof(Obj_001B82F0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B8380:arg0 */
+struct Obj_001B8380_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x138];
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0xb88];
+    s8 unk_183C; /* 0x183c */
+    u8 pad_183D[0x7d3];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B8380_a0[1 - 2 * (sizeof(Obj_001B8380_a0) != 0x2014)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B8500:arg0 */
+struct Obj_001B8500_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc14];
+    s32 unk_C5C; /* 0xc5c */
+    u8 pad_C60[0x4];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x34];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x16];
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0xb74];
+    f32 unk_182C; /* 0x182c */
+    f32 unk_1830; /* 0x1830 */
+    u8 pad_1834[0x10];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b3];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B8500_a0[1 - 2 * (sizeof(Obj_001B8500_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B8600:arg0 */
+struct Obj_001B8600_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0xb88];
+    s8 unk_183C; /* 0x183c */
+    u8 pad_183D[0x7bc];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B8600_a0[1 - 2 * (sizeof(Obj_001B8600_a0) != 0x2014)];
+
+/* 0x17c0 bytes; used by 1 functions; e.g. arg:001B8780:arg0 */
+struct Obj_001B8780_a0 {
+    u8 pad_0[0xcb8];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xaf0];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0xc];
+    s32 unk_17BC; /* 0x17bc */
+};
+typedef char dbz_size_check_Obj_001B8780_a0[1 - 2 * (sizeof(Obj_001B8780_a0) != 0x17c0)];
+
+/* 0x2014 bytes; used by 2 functions; e.g. arg:001B87F0:arg0, arg:001D8B50:arg0, stack:001B87F0:0x74>0x0 */
+struct Obj_001B87F0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xe4];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0xe];
+    s16 unk_CAE; /* 0xcae */
+    u8 pad_CB0[0x4];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x694];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0xa];
+    s32 unk_13B0; /* 0x13b0 */
+    u8 pad_13B4[0x3f0];
+    s32 unk_17A4; /* 0x17a4 */
+    u8 pad_17A8[0x68];
+    s32 unk_1810; /* 0x1810 */
+    f32 unk_1814; /* 0x1814 */
+    u8 pad_1818[0x6];
+    s16 unk_181E; /* 0x181e */
+    u8 pad_1820[0xc];
+    f32 unk_182C; /* 0x182c */
+    u8 pad_1830[0xc];
+    s8 unk_183C; /* 0x183c */
+    u8 pad_183D[0x2];
+    s8 unk_183F; /* 0x183f */
+    s32 unk_1840; /* 0x1840 */
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x790];
+    s8 unk_1FF8; /* 0x1ff8 */
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0xc];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_Obj_001B87F0_a0[1 - 2 * (sizeof(Obj_001B87F0_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B8E50:arg0 */
+struct Obj_001B8E50_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb70];
+    f32 unk_182C; /* 0x182c */
+    u8 pad_1830[0xc];
+    s8 unk_183C; /* 0x183c */
+    u8 pad_183D[0x27];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x793];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x1];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B8E50_a0[1 - 2 * (sizeof(Obj_001B8E50_a0) != 0x2014)];
+
+/* 0x17c0 bytes; used by 1 functions; e.g. arg:001B9040:arg0 */
+struct Obj_001B9040_a0 {
+    u8 pad_0[0x17bc];
+    s32 unk_17BC; /* 0x17bc */
+};
+typedef char dbz_size_check_Obj_001B9040_a0[1 - 2 * (sizeof(Obj_001B9040_a0) != 0x17c0)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B9070:arg0 */
+struct Obj_001B9070_a0 {
+    u8 pad_0[0xc60];
+    f32 unk_C60; /* 0xc60 */
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4a];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x4be];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x793];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B9070_a0[1 - 2 * (sizeof(Obj_001B9070_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B91B0:arg0 */
+struct Obj_001B91B0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb80];
+    s8 unk_183C; /* 0x183c */
+    u8 pad_183D[0x7d3];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B91B0_a0[1 - 2 * (sizeof(Obj_001B91B0_a0) != 0x2014)];
+
+/* 0x17c0 bytes; used by 1 functions; e.g. arg:001B9330:arg0 */
+struct Obj_001B9330_a0 {
+    u8 pad_0[0xcb8];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xaf0];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0xc];
+    s32 unk_17BC; /* 0x17bc */
+};
+typedef char dbz_size_check_Obj_001B9330_a0[1 - 2 * (sizeof(Obj_001B9330_a0) != 0x17c0)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001B93A0:arg0 */
+struct Obj_001B93A0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xdc];
+    f32 unk_124; /* 0x124 */
+    u8 pad_128[0x54c];
+    f32 unk_674; /* 0x674 */
+    u8 pad_678[0x624];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x14];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x69c];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x44c];
+    s32 unk_17A4; /* 0x17a4 */
+    u8 pad_17A8[0x68];
+    f32 unk_1810; /* 0x1810 */
+    f32 unk_1814; /* 0x1814 */
+    u8 pad_1818[0x6];
+    s16 unk_181E; /* 0x181e */
+    f32 unk_1820; /* 0x1820 */
+    f32 unk_1824; /* 0x1824 */
+    f32 unk_1828; /* 0x1828 */
+    f32 unk_182C; /* 0x182c */
+    f32 unk_1830; /* 0x1830 */
+    u8 pad_1834[0x8];
+    s8 unk_183C; /* 0x183c */
+    s8 unk_183D; /* 0x183d */
+    u8 pad_183E[0x6];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b0];
+    s8 unk_1FF8; /* 0x1ff8 */
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001B93A0_a0[1 - 2 * (sizeof(Obj_001B93A0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B9800:arg0 */
+struct Obj_001B9800_a0 {
+    u8 pad_0[0xd4];
+    f32 unk_D4; /* 0xd4 */
+    u8 pad_D8[0x57c];
+    f32 unk_654; /* 0x654 */
+    u8 pad_658[0x518];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xae8];
+    s32 unk_17A4; /* 0x17a4 */
+    u8 pad_17A8[0x4];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x70];
+    f32 unk_1820; /* 0x1820 */
+    f32 unk_1824; /* 0x1824 */
+    f32 unk_1828; /* 0x1828 */
+    f32 unk_182C; /* 0x182c */
+    s32 unk_1830; /* 0x1830 */
+    u8 pad_1834[0x8];
+    s8 unk_183C; /* 0x183c */
+    s8 unk_183D; /* 0x183d */
+    u8 pad_183E[0x6];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x9];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B9800_a0[1 - 2 * (sizeof(Obj_001B9800_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001B9A80:arg0 */
+struct Obj_001B9A80_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc70];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb00];
+    f32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001B9A80_a0[1 - 2 * (sizeof(Obj_001B9A80_a0) != 0x1ffc)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B9B00:arg0 */
+struct Obj_001B9B00_a0 {
+    u8 pad_0[0xc60];
+    f32 unk_C60; /* 0xc60 */
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4a];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x4be];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x793];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x1];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x6];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B9B00_a0[1 - 2 * (sizeof(Obj_001B9B00_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001B9CA0:arg0 */
+struct Obj_001B9CA0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb4c];
+    s32 unk_1808; /* 0x1808 */
+    u8 pad_180C[0x10];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0xb];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001B9CA0_a0[1 - 2 * (sizeof(Obj_001B9CA0_a0) != 0x2014)];
+
+/* 0x18a8 bytes; used by 1 functions; e.g. arg:001B9E70:arg0 */
+struct Obj_001B9E70_a0 {
+    u8 pad_0[0xc9c];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x704];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x2];
+    s32 unk_13A8; /* 0x13a8 */
+    s32 unk_13AC; /* 0x13ac */
+    s32 unk_13B0; /* 0x13b0 */
+    s32 unk_13B4; /* 0x13b4 */
+    s32 unk_13B8; /* 0x13b8 */
+    s32 unk_13BC; /* 0x13bc */
+    u8 pad_13C0[0x4e4];
+    f32 unk_18A4; /* 0x18a4 */
+};
+typedef char dbz_size_check_Obj_001B9E70_a0[1 - 2 * (sizeof(Obj_001B9E70_a0) != 0x18a8)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BA070:arg0 */
+struct Obj_001BA070_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc54];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x16];
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x6e8];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0xa];
+    s32 unk_13B0; /* 0x13b0 */
+    u8 pad_13B4[0x8];
+    s32 unk_13BC; /* 0x13bc */
+    u8 pad_13C0[0x3ec];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x94];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x5c];
+    f32 unk_18A4; /* 0x18a4 */
+    u8 pad_18A8[0x750];
+    s8 unk_1FF8; /* 0x1ff8 */
+    s8 unk_1FF9; /* 0x1ff9 */
+    s8 unk_1FFA; /* 0x1ffa */
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0xc];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_Obj_001BA070_a0[1 - 2 * (sizeof(Obj_001BA070_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BA570:arg0 */
+struct Obj_001BA570_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x86];
+    s32 unk_18A4; /* 0x18a4 */
+    u8 pad_18A8[0x751];
+    s8 unk_1FF9; /* 0x1ff9 */
+    s8 unk_1FFA; /* 0x1ffa */
+    u8 pad_1FFB[0x2];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BA570_a0[1 - 2 * (sizeof(Obj_001BA570_a0) != 0x2014)];
+
+/* 0x1848 bytes; used by 1 functions; e.g. arg:001BA7B0:arg0 */
+struct Obj_001BA7B0_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x1774];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+};
+typedef char dbz_size_check_Obj_001BA7B0_a0[1 - 2 * (sizeof(Obj_001BA7B0_a0) != 0x1848)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BA7F0:arg0 */
+struct Obj_001BA7F0_a0 {
+    u8 pad_0[0xc64];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x34];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x16];
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x6e8];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0xa];
+    s32 unk_13B0; /* 0x13b0 */
+    u8 pad_13B4[0x8];
+    s32 unk_13BC; /* 0x13bc */
+    u8 pad_13C0[0x3ec];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x848];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x1];
+    s8 unk_1FFA; /* 0x1ffa */
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0xc];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_Obj_001BA7F0_a0[1 - 2 * (sizeof(Obj_001BA7F0_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BAB10:arg0, proven:Obj_001BAB10_a0 */
+struct Obj_001BAB10_a0 {
+    u8 pad_0[0xd4];
+    s32 unk_D4; /* 0xd4 */
+    u8 pad_D8[0xa98];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x20];
+    s8 unk_183E; /* 0x183e */
+    u8 pad_183F[0x7ba];
+    s8 unk_1FF9; /* 0x1ff9 */
+    s8 unk_1FFA; /* 0x1ffa */
+    u8 pad_1FFB[0x2];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0xb];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x1];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_Obj_001BAB10_a0[1 - 2 * (sizeof(Obj_001BAB10_a0) != 0x2014)];
+
+/* 0x17c0 bytes; used by 1 functions; e.g. arg:001BACE0:arg0 */
+struct Obj_001BACE0_a0 {
+    u8 pad_0[0xd4];
+    f32 unk_D4; /* 0xd4 */
+    u8 pad_D8[0xab0];
+    s8 * unk_B88; /* 0xb88 */
+    u8 pad_B8C[0xc8];
+    s32 unk_C54; /* 0xc54 */
+    f32 unk_C58; /* 0xc58 */
+    u8 pad_C5C[0x58];
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xaf0];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0xc];
+    s32 unk_17BC; /* 0x17bc */
+};
+typedef char dbz_size_check_Obj_001BACE0_a0[1 - 2 * (sizeof(Obj_001BACE0_a0) != 0x17c0)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BAE10:arg0 */
+struct Obj_001BAE10_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0x1c];
+    f32 unk_64; /* 0x64 */
+    u8 pad_68[0x6c];
+    f32 unk_D4; /* 0xd4 */
+    u8 pad_D8[0x57c];
+    f32 unk_654; /* 0x654 */
+    u8 pad_658[0x55c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xe4];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x14];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0xb60];
+    f32 unk_1818; /* 0x1818 */
+    s16 unk_181C; /* 0x181c */
+    s16 unk_181E; /* 0x181e */
+    u8 pad_1820[0x24];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b0];
+    s8 unk_1FF8; /* 0x1ff8 */
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BAE10_a0[1 - 2 * (sizeof(Obj_001BAE10_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BAFF0:arg0 */
+struct Obj_001BAFF0_a0 {
+    u8 pad_0[0x64];
+    s32 unk_64; /* 0x64 */
+    u8 pad_68[0x68];
+    s32 unk_D0; /* 0xd0 */
+    f32 unk_D4; /* 0xd4 */
+    s32 unk_D8; /* 0xd8 */
+    s32 unk_DC; /* 0xdc */
+    u8 pad_E0[0xa90];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xae8];
+    s32 unk_17A4; /* 0x17a4 */
+    u8 pad_17A8[0x68];
+    f32 unk_1810; /* 0x1810 */
+    f32 unk_1814; /* 0x1814 */
+    s32 unk_1818; /* 0x1818 */
+    s16 unk_181C; /* 0x181c */
+    s16 unk_181E; /* 0x181e */
+    u8 pad_1820[0x24];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x790];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x17];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BAFF0_a0[1 - 2 * (sizeof(Obj_001BAFF0_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BB2C0:arg0 */
+struct Obj_001BB2C0_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x1774];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BB2C0_a0[1 - 2 * (sizeof(Obj_001BB2C0_a0) != 0x1ffc)];
+
+/* 0x201c bytes; used by 3 functions; e.g. arg:001BB310:arg0, arg:001BFD60:arg0, arg:00247090:arg0 */
+struct Obj_001BB310_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0x18];
+    f32 unk_60; /* 0x60 */
+    f32 unk_64; /* 0x64 */
+    f32 unk_68; /* 0x68 */
+    u8 pad_6C[0xa74];
+    CharacterAnimationCallback * unk_AE0; /* 0xae0 */
+    u8 pad_AE4[0x8c];
+    s32 unk_B70; /* 0xb70 */
+    CharacterAnimationCallback * unk_B74; /* 0xb74 */
+    u8 pad_B78[0x24];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x14];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xa0];
+    s32 unk_C58; /* 0xc58 */
+    u8 pad_C5C[0x8];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x34];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x4];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x8];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x694];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x2];
+    s32 unk_13A8; /* 0x13a8 */
+    s32 unk_13AC; /* 0x13ac */
+    s32 unk_13B0; /* 0x13b0 */
+    s32 unk_13B4; /* 0x13b4 */
+    u8 pad_13B8[0x8];
+    s32 unk_13C0; /* 0x13c0 */
+    u8 pad_13C4[0x184];
+    s8 * unk_1548; /* 0x1548 */
+    u8 pad_154C[0x8];
+    s32 unk_1554; /* 0x1554 */
+    u8 pad_1558[0x200];
+    s32 unk_1758; /* 0x1758 */
+    s32 unk_175C; /* 0x175c */
+    u8 pad_1760[0x40];
+    s8 * unk_17A0; /* 0x17a0 */
+    u8 pad_17A4[0x8];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x7c];
+    f32 unk_182C; /* 0x182c */
+    u8 pad_1830[0x14];
+    f32 unk_1844; /* 0x1844 */
+    f32 unk_1848; /* 0x1848 */
+    s32 unk_184C; /* 0x184c */
+    u8 pad_1850[0x14];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x1f0];
+    s16 unk_1A58; /* 0x1a58 */
+    s16 unk_1A5A; /* 0x1a5a */
+    s16 unk_1A5C; /* 0x1a5c */
+    u8 pad_1A5E[0x59b];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x6];
+    s8 unk_2002; /* 0x2002 */
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x8];
+    s8 unk_200F; /* 0x200f */
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x2];
+    s8 unk_2013; /* 0x2013 */
+    u8 pad_2014[0x3];
+    s8 unk_2017; /* 0x2017 */
+    s8 unk_2018; /* 0x2018 */
+    u8 pad_2019[0x1];
+    s8 unk_201A; /* 0x201a */
+    u8 pad_201B[0x1];
+};
+typedef char dbz_size_check_Obj_001BB310_a0[1 - 2 * (sizeof(Obj_001BB310_a0) != 0x201c)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BBF50:arg0 */
+struct Obj_001BBF50_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc70];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb00];
+    f32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BBF50_a0[1 - 2 * (sizeof(Obj_001BBF50_a0) != 0x1ffc)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BBFD0:arg0 */
+struct Obj_001BBFD0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x8];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BBFD0_a0[1 - 2 * (sizeof(Obj_001BBFD0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BC110:arg0 */
+struct Obj_001BC110_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xaf0];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x6c];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BC110_a0[1 - 2 * (sizeof(Obj_001BC110_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BC220:arg0 */
+struct Obj_001BC220_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x1774];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BC220_a0[1 - 2 * (sizeof(Obj_001BC220_a0) != 0x1ffc)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BC270:arg0 */
+struct Obj_001BC270_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4a];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x6e8];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BC270_a0[1 - 2 * (sizeof(Obj_001BC270_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BC3F0:arg0 */
+struct Obj_001BC3F0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x1];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0xb5e];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BC3F0_a0[1 - 2 * (sizeof(Obj_001BC3F0_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BC4D0:arg0 */
+struct Obj_001BC4D0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0x88];
+    f32 unk_D0; /* 0xd0 */
+    s32 unk_D4; /* 0xd4 */
+    f32 unk_D8; /* 0xd8 */
+    u8 pad_DC[0xa88];
+    f32 unk_B64; /* 0xb64 */
+    u8 pad_B68[0x4c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xe4];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x704];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x1a];
+    s32 unk_13C0; /* 0x13c0 */
+    u8 pad_13C4[0x3f8];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BC4D0_a0[1 - 2 * (sizeof(Obj_001BC4D0_a0) != 0x1ffc)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BC7C0:arg0 */
+struct Obj_001BC7C0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb28];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x40];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x6e8];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x1a];
+    s32 unk_13C0; /* 0x13c0 */
+    u8 pad_13C4[0x3ac];
+    s32 unk_1770; /* 0x1770 */
+    u8 pad_1774[0x38];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x94];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BC7C0_a0[1 - 2 * (sizeof(Obj_001BC7C0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BCC30:arg0 */
+struct Obj_001BCC30_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc6a];
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb00];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BCC30_a0[1 - 2 * (sizeof(Obj_001BCC30_a0) != 0x2014)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BCCD0:arg0 */
+struct Obj_001BCCD0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x4a];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x6e8];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BCCD0_a0[1 - 2 * (sizeof(Obj_001BCCD0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BCE50:arg0, proven:Obj_001BCE50_a0 */
+struct Obj_001BCE50_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BCE50_a0[1 - 2 * (sizeof(Obj_001BCE50_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BCF30:arg0 */
+struct Obj_001BCF30_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x88];
+    f32 unk_D0; /* 0xd0 */
+    u8 pad_D4[0x4];
+    f32 unk_D8; /* 0xd8 */
+    u8 pad_DC[0xa88];
+    f32 unk_B64; /* 0xb64 */
+    u8 pad_B68[0x134];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0xb1c];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BCF30_a0[1 - 2 * (sizeof(Obj_001BCF30_a0) != 0x1ffc)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BD020:arg0 */
+struct Obj_001BD020_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0x18];
+    f32 unk_60; /* 0x60 */
+    f32 unk_64; /* 0x64 */
+    f32 unk_68; /* 0x68 */
+    u8 pad_6C[0xb04];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x40];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x69c];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x3ca];
+    s32 unk_1770; /* 0x1770 */
+    u8 pad_1774[0x38];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x94];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BD020_a0[1 - 2 * (sizeof(Obj_001BD020_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BD300:arg0 */
+struct Obj_001BD300_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x1345];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BD300_a0[1 - 2 * (sizeof(Obj_001BD300_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BD490:arg0 */
+struct Obj_001BD490_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc6c];
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb00];
+    f32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BD490_a0[1 - 2 * (sizeof(Obj_001BD490_a0) != 0x1ffc)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BD6D0:arg0 */
+struct Obj_001BD6D0_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc6c];
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb00];
+    f32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BD6D0_a0[1 - 2 * (sizeof(Obj_001BD6D0_a0) != 0x1ffc)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BD900:arg0 */
+struct Obj_001BD900_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x133d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BD900_a0[1 - 2 * (sizeof(Obj_001BD900_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BDAA0:arg0 */
+struct Obj_001BDAA0_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc6c];
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb00];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BDAA0_a0[1 - 2 * (sizeof(Obj_001BDAA0_a0) != 0x1ffc)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BDE30:arg0 */
+struct Obj_001BDE30_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BDE30_a0[1 - 2 * (sizeof(Obj_001BDE30_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BDF20:arg0 */
+struct Obj_001BDF20_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc6c];
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0xb06];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BDF20_a0[1 - 2 * (sizeof(Obj_001BDF20_a0) != 0x1ffc)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BDF80:arg0 */
+struct Obj_001BDF80_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xa8];
+    f32 unk_C60; /* 0xc60 */
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x34];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x12];
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x6e8];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x12];
+    s32 unk_13B8; /* 0x13b8 */
+    u8 pad_13BC[0x488];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x1];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x6];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x9];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BDF80_a0[1 - 2 * (sizeof(Obj_001BDF80_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BE280:arg0 */
+struct Obj_001BE280_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BE280_a0[1 - 2 * (sizeof(Obj_001BE280_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BE360:arg0 */
+struct Obj_001BE360_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x1774];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BE360_a0[1 - 2 * (sizeof(Obj_001BE360_a0) != 0x1ffc)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BE3B0:arg0 */
+struct Obj_001BE3B0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb6c];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x3c];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    u8 pad_CAC[0x8];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BE3B0_a0[1 - 2 * (sizeof(Obj_001BE3B0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BE4F0:arg0 */
+struct Obj_001BE4F0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x138];
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x133d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BE4F0_a0[1 - 2 * (sizeof(Obj_001BE4F0_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BE670:arg0 */
+struct Obj_001BE670_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x1774];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BE670_a0[1 - 2 * (sizeof(Obj_001BE670_a0) != 0x1ffc)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BE6C0:arg0 */
+struct Obj_001BE6C0_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb28];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x40];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xac];
+    s32 unk_C64; /* 0xc64 */
+    u8 pad_C68[0x34];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x4];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x3ce];
+    s32 unk_1774; /* 0x1774 */
+    u8 pad_1778[0x58];
+    f32 unk_17D0; /* 0x17d0 */
+    f32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0x6c];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x1d8];
+    f32 unk_1A40; /* 0x1a40 */
+    u8 pad_1A44[0x5b5];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BE6C0_a0[1 - 2 * (sizeof(Obj_001BE6C0_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BE8D0:arg0 */
+struct Obj_001BE8D0_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x1343];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x16];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BE8D0_a0[1 - 2 * (sizeof(Obj_001BE8D0_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BEA60:arg0 */
+struct Obj_001BEA60_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xb1c];
+    f32 unk_B64; /* 0xb64 */
+    u8 pad_B68[0x134];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0xb1c];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BEA60_a0[1 - 2 * (sizeof(Obj_001BEA60_a0) != 0x1ffc)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BEB50:arg0 */
+struct Obj_001BEB50_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb28];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x40];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xec];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BEB50_a0[1 - 2 * (sizeof(Obj_001BEB50_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BEC70:arg0 */
+struct Obj_001BEC70_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BEC70_a0[1 - 2 * (sizeof(Obj_001BEC70_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BED60:arg0 */
+struct Obj_001BED60_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xb1c];
+    f32 unk_B64; /* 0xb64 */
+    u8 pad_B68[0x134];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0xb1c];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BED60_a0[1 - 2 * (sizeof(Obj_001BED60_a0) != 0x1ffc)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BEE60:arg0 */
+struct Obj_001BEE60_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0x18];
+    f32 unk_60; /* 0x60 */
+    f32 unk_64; /* 0x64 */
+    f32 unk_68; /* 0x68 */
+    u8 pad_6C[0xb04];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x40];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xec];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x69c];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x406];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x94];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BEE60_a0[1 - 2 * (sizeof(Obj_001BEE60_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BF090:arg0 */
+struct Obj_001BF090_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BF090_a0[1 - 2 * (sizeof(Obj_001BF090_a0) != 0x2014)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BF170:arg0 */
+struct Obj_001BF170_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc6a];
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x4];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb00];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x12];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BF170_a0[1 - 2 * (sizeof(Obj_001BF170_a0) != 0x2014)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BF230:arg0 */
+struct Obj_001BF230_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb28];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x40];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xec];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x8];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BF230_a0[1 - 2 * (sizeof(Obj_001BF230_a0) != 0x2008)];
+
+/* 0x2004 bytes; used by 1 functions; e.g. arg:001BF350:arg0 */
+struct Obj_001BF350_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u8 pad_CB2[0x2];
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0xb60];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x7db];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+};
+typedef char dbz_size_check_Obj_001BF350_a0[1 - 2 * (sizeof(Obj_001BF350_a0) != 0x2004)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001BF400:arg0 */
+struct Obj_001BF400_a0 {
+    u8 pad_0[0x44];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x1774];
+    s32 unk_17BC; /* 0x17bc */
+    u8 pad_17C0[0x84];
+    s32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x7b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001BF400_a0[1 - 2 * (sizeof(Obj_001BF400_a0) != 0x1ffc)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001BF450:arg0 */
+struct Obj_001BF450_a0 {
+    u8 pad_0[0x44];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0xb28];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x40];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xec];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6];
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    u8 pad_CB8[0x6ec];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x49e];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x1c];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x791];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x1];
+    s8 unk_1FFB; /* 0x1ffb */
+    u8 pad_1FFC[0x7];
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x1];
+    s8 unk_2006; /* 0x2006 */
+    u8 pad_2007[0x1];
+};
+typedef char dbz_size_check_Obj_001BF450_a0[1 - 2 * (sizeof(Obj_001BF450_a0) != 0x2008)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001BF570:arg0 */
+struct Obj_001BF570_a0 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x130];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    u8 pad_CB6[0x2];
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x133d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x9];
+    s8 unk_2003; /* 0x2003 */
+    u8 pad_2004[0xc];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_Obj_001BF570_a0[1 - 2 * (sizeof(Obj_001BF570_a0) != 0x2014)];
+
+/* 0x1820 bytes; used by 1 functions; e.g. arg:001C37F0:arg0 */
+struct Obj_001C37F0_a0 {
+    u8 pad_0[0x64];
+    s32 unk_64; /* 0x64 */
+    u8 pad_68[0x2c];
+    s32 unk_94; /* 0x94 */
+    u8 pad_98[0xc14];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6a6];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c0];
+    s32 unk_1818; /* 0x1818 */
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x2];
+};
+typedef char dbz_size_check_Obj_001C37F0_a0[1 - 2 * (sizeof(Obj_001C37F0_a0) != 0x1820)];
+
+/* 0x1cfc bytes; used by 1 functions; e.g. arg:001C3AF0:arg0 */
+struct Obj_001C3AF0_a0 {
+    u8 pad_0[0xba4];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x8];
+    s8 * unk_BB0; /* 0xbb0 */
+    u8 pad_BB4[0x79c];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x50];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x3b2];
+    s32 unk_1758; /* 0x1758 */
+    u8 pad_175C[0x4];
+    s32 unk_1760; /* 0x1760 */
+    u8 pad_1764[0x5c];
+    s32 unk_17C0; /* 0x17c0 */
+    s32 unk_17C4; /* 0x17c4 */
+    u8 pad_17C8[0x8];
+    s32 unk_17D0; /* 0x17d0 */
+    s32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0x14];
+    s32 unk_17EC; /* 0x17ec */
+    u8 pad_17F0[0xa4];
+    s32 unk_1894; /* 0x1894 */
+    u8 pad_1898[0x1a8];
+    f32 unk_1A40; /* 0x1a40 */
+    u8 pad_1A44[0x4];
+    s32 unk_1A48; /* 0x1a48 */
+    u8 pad_1A4C[0x2a8];
+    s8 * unk_1CF4; /* 0x1cf4 */
+    s8 * unk_1CF8; /* 0x1cf8 */
+};
+typedef char dbz_size_check_Obj_001C3AF0_a0[1 - 2 * (sizeof(Obj_001C3AF0_a0) != 0x1cfc)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:001C95F0:arg0, arg:002BE0B0:arg0>0x0 */
+struct Obj_001C95F0_a0 {
+    u8 pad_0[0x4c];
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_001C95F0_a0[1 - 2 * (sizeof(Obj_001C95F0_a0) != 0x50)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:001CAC10:arg0 */
+struct Obj_001CAC10_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_001CAC10_a0[1 - 2 * (sizeof(Obj_001CAC10_a0) != 0x44)];
+
+/* 0x44 bytes; used by 8 functions; e.g. arg:001CB0A0:arg1, arg:001CB120:arg1, arg:001CB180:arg1 */
+struct Obj_001CB0A0_a1 {
+    u32 unk_0; /* 0x0 */
+    u8 pad_4[0x28];
+    s8 * unk_2C; /* 0x2c */
+    u8 pad_30[0x10];
+    f32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_001CB0A0_a1[1 - 2 * (sizeof(Obj_001CB0A0_a1) != 0x44)];
+
+/* 0x30 bytes; used by 3 functions; e.g. arg:001CB300:arg1, arg:001CB3E0:arg1, arg:001CB440:arg1 */
+struct Obj_001CB300_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CB300_a1[1 - 2 * (sizeof(Obj_001CB300_a1) != 0x30)];
+
+/* 0x30 bytes; used by 3 functions; e.g. arg:001CB380:arg1, arg:0025EC60:arg1, arg:0025ED50:arg1 */
+struct Obj_001CB380_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CB380_a1[1 - 2 * (sizeof(Obj_001CB380_a1) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:001CB4A0:arg0 */
+struct Obj_001CB4A0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_001CB4A0_a0[1 - 2 * (sizeof(Obj_001CB4A0_a0) != 0x14)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CB7E0:arg1, arg:001CB890:arg1, tbl:00449E50:arg1 */
+struct Obj_001CB7E0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CB7E0_a1[1 - 2 * (sizeof(Obj_001CB7E0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 4 functions; e.g. arg:001CBA50:arg1, arg:001CBA90:arg1, arg:001CC070:arg1 */
+struct Obj_001CBA50_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CBA50_a1[1 - 2 * (sizeof(Obj_001CBA50_a1) != 0x30)];
+
+/* 0x30 bytes; used by 14 functions; e.g. arg:001CC130:arg1, arg:001CC170:arg1, arg:001CC1B0:arg1 */
+struct Obj_001CC130_a1 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x28];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CC130_a1[1 - 2 * (sizeof(Obj_001CC130_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CCDD0:arg1, tbl:00449DB8:arg1 */
+struct Obj_001CCDD0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CCDD0_a1[1 - 2 * (sizeof(Obj_001CCDD0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CCF60:arg1, arg:001CD050:arg1, tbl:00449DA4:arg1 */
+struct Obj_001CCF60_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CCF60_a1[1 - 2 * (sizeof(Obj_001CCF60_a1) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CD270:arg1, arg:001CD2C0:arg1, tbl:00449D90:arg1 */
+struct Obj_001CD270_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CD270_a1[1 - 2 * (sizeof(Obj_001CD270_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CD530:arg1 */
+struct Obj_001CD530_a1 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x1c];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CD530_a1[1 - 2 * (sizeof(Obj_001CD530_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CE960:arg1 */
+struct Obj_001CE960_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CE960_a1[1 - 2 * (sizeof(Obj_001CE960_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CF100:arg1 */
+struct Obj_001CF100_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CF100_a1[1 - 2 * (sizeof(Obj_001CF100_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CF2C0:arg1 */
+struct Obj_001CF2C0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_001CF2C0_a1[1 - 2 * (sizeof(Obj_001CF2C0_a1) != 0x30)];
+
+/* 0x10 bytes; used by 4 functions; e.g. arg:001D39D0:arg0, arg:001D3B60:arg0, arg:001D3D10:arg0 */
+struct Obj_001D39D0_a0 {
+    s8 * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    s8 * unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_001D39D0_a0[1 - 2 * (sizeof(Obj_001D39D0_a0) != 0x10)];
+
+/* 0x1354 bytes; used by 1 functions; e.g. arg:001D5B30:arg0 */
+struct Obj_001D5B30_a0 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+};
+typedef char dbz_size_check_Obj_001D5B30_a0[1 - 2 * (sizeof(Obj_001D5B30_a0) != 0x1354)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:001D6B90:arg0 */
+struct Obj_001D6B90_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_001D6B90_a0[1 - 2 * (sizeof(Obj_001D6B90_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:001D7290:arg0 */
+struct Obj_001D7290_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    u8 unk_34; /* 0x34 */
+    u8 unk_35; /* 0x35 */
+    u8 pad_36[0x2];
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_001D7290_a0[1 - 2 * (sizeof(Obj_001D7290_a0) != 0x40)];
+
+/* 0x1cfc bytes; used by 1 functions; e.g. arg:001D79F0:arg0 */
+struct Obj_001D79F0_a0 {
+    u8 pad_0[0x1cf4];
+    s8 * unk_1CF4; /* 0x1cf4 */
+    s32 unk_1CF8; /* 0x1cf8 */
+};
+typedef char dbz_size_check_Obj_001D79F0_a0[1 - 2 * (sizeof(Obj_001D79F0_a0) != 0x1cfc)];
+
+/* 0x1d0c bytes; used by 1 functions; e.g. arg:001D7A70:arg0 */
+struct Obj_001D7A70_a0 {
+    u8 pad_0[0x1cf8];
+    s8 * unk_1CF8; /* 0x1cf8 */
+    u8 pad_1CFC[0x8];
+    s8 unk_1D04; /* 0x1d04 */
+    s8 unk_1D05; /* 0x1d05 */
+    s8 unk_1D06; /* 0x1d06 */
+    s8 unk_1D07; /* 0x1d07 */
+    s8 unk_1D08; /* 0x1d08 */
+    s8 unk_1D09; /* 0x1d09 */
+    s8 unk_1D0A; /* 0x1d0a */
+    s8 unk_1D0B; /* 0x1d0b */
+};
+typedef char dbz_size_check_Obj_001D7A70_a0[1 - 2 * (sizeof(Obj_001D7A70_a0) != 0x1d0c)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001D7CC0:arg0, stack:001D7CC0:0x50>0x0, stack:001D7CC0:0x58>0x0 */
+struct Obj_001D7CC0_a0 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x50c];
+    s32 unk_1860; /* 0x1860 */
+    u8 pad_1864[0x240];
+    s32 unk_1AA4; /* 0x1aa4 */
+    u8 pad_1AA8[0x248];
+    s32 unk_1CF0; /* 0x1cf0 */
+    u8 pad_1CF4[0x31f];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_Obj_001D7CC0_a0[1 - 2 * (sizeof(Obj_001D7CC0_a0) != 0x2014)];
+
+/* 0x1ffc bytes; used by 1 functions; e.g. arg:001D8CD0:arg0 */
+struct Obj_001D8CD0_a0 {
+    u8 pad_0[0x40];
+    s32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0x54];
+    s32 unk_A0; /* 0xa0 */
+    f32 unk_A4; /* 0xa4 */
+    s32 unk_A8; /* 0xa8 */
+    u8 pad_AC[0x4];
+    s32 unk_B0; /* 0xb0 */
+    s32 unk_B4; /* 0xb4 */
+    s32 unk_B8; /* 0xb8 */
+    s32 unk_BC; /* 0xbc */
+    u8 pad_C0[0xaf4];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xf4];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6a6];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4ec];
+    f32 unk_1844; /* 0x1844 */
+    u8 pad_1848[0x50];
+    s32 unk_1898; /* 0x1898 */
+    u8 pad_189C[0x75d];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x2];
+};
+typedef char dbz_size_check_Obj_001D8CD0_a0[1 - 2 * (sizeof(Obj_001D8CD0_a0) != 0x1ffc)];
+
+/* 0x2014 bytes; used by 3 functions; e.g. arg:001DB320:arg0, arg:001E9050:arg0, arg:002358A0:arg0 */
+struct Obj_001DB320_a0 {
+    u8 pad_0[0xac0];
+    s8 * unk_AC0; /* 0xac0 */
+    s8 * unk_AC4; /* 0xac4 */
+    u8 pad_AC8[0x1];
+    s8 unk_AC9; /* 0xac9 */
+    u8 pad_ACA[0x3];
+    s8 unk_ACD; /* 0xacd */
+    u8 pad_ACE[0x9a];
+    s32 unk_B68; /* 0xb68 */
+    u8 pad_B6C[0x38];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x8];
+    s8 * unk_BB0; /* 0xbb0 */
+    u8 pad_BB4[0xa4];
+    f32 unk_C58; /* 0xc58 */
+    u8 pad_C5C[0x50];
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    u8 pad_CB0[0x2];
+    u16 unk_CB2; /* 0xcb2 */
+    u8 pad_CB4[0x69c];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x50];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0xa];
+    s32 unk_13B0; /* 0x13b0 */
+    u8 pad_13B4[0x3c4];
+    f32 unk_1778; /* 0x1778 */
+    u8 pad_177C[0x30];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x10];
+    f32 unk_17C0; /* 0x17c0 */
+    f32 unk_17C4; /* 0x17c4 */
+    u8 pad_17C8[0x8];
+    f32 unk_17D0; /* 0x17d0 */
+    f32 unk_17D4; /* 0x17d4 */
+    u8 pad_17D8[0x268];
+    f32 unk_1A40; /* 0x1a40 */
+    u8 pad_1A44[0x2b4];
+    s8 * unk_1CF8; /* 0x1cf8 */
+    u8 pad_1CFC[0x2d0];
+    s8 unk_1FCC; /* 0x1fcc */
+    s8 unk_1FCD; /* 0x1fcd */
+    u8 pad_1FCE[0x2a];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x17];
+    s8 unk_2010; /* 0x2010 */
+    u8 pad_2011[0x3];
+};
+typedef char dbz_size_check_Obj_001DB320_a0[1 - 2 * (sizeof(Obj_001DB320_a0) != 0x2014)];
+
+/* 0x2004 bytes; used by 1 functions; e.g. arg:001DCB70:arg0 */
+struct Obj_001DCB70_a0 {
+    u8 pad_0[0xb88];
+    s8 * unk_B88; /* 0xb88 */
+    s8 * unk_B8C; /* 0xb8c */
+    u8 pad_B90[0x10c];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0xc3c];
+    f32 unk_18DC; /* 0x18dc */
+    s32 unk_18E0; /* 0x18e0 */
+    u8 pad_18E4[0x71c];
+    s8 unk_2000; /* 0x2000 */
+    u8 pad_2001[0x3];
+};
+typedef char dbz_size_check_Obj_001DCB70_a0[1 - 2 * (sizeof(Obj_001DCB70_a0) != 0x2004)];
+
+/* 0x2000 bytes; used by 1 functions; e.g. arg:001DCC90:arg0 */
+struct Obj_001DCC90_a0 {
+    u8 pad_0[0xb88];
+    s8 * unk_B88; /* 0xb88 */
+    s8 * unk_B8C; /* 0xb8c */
+    u8 pad_B90[0x10c];
+    f32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0xc];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0xa];
+    f32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x698];
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x51a];
+    f32 unk_18C0; /* 0x18c0 */
+    f32 unk_18C4; /* 0x18c4 */
+    s32 unk_18C8; /* 0x18c8 */
+    f32 unk_18CC; /* 0x18cc */
+    s32 unk_18D0; /* 0x18d0 */
+    f32 unk_18D4; /* 0x18d4 */
+    s32 unk_18D8; /* 0x18d8 */
+    u8 pad_18DC[0x723];
+    s8 unk_1FFF; /* 0x1fff */
+};
+typedef char dbz_size_check_Obj_001DCC90_a0[1 - 2 * (sizeof(Obj_001DCC90_a0) != 0x2000)];
+
+/* 0x2018 bytes; used by 1 functions; e.g. arg:001DD680:arg0 */
+struct Obj_001DD680_a0 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    s8 * unk_1358; /* 0x1358 */
+    u8 pad_135C[0x450];
+    s32 unk_17AC; /* 0x17ac */
+    u8 pad_17B0[0x10];
+    s32 unk_17C0; /* 0x17c0 */
+    s32 unk_17C4; /* 0x17c4 */
+    u8 pad_17C8[0x40];
+    s32 unk_1808; /* 0x1808 */
+    u8 pad_180C[0x158];
+    s8 unk_1964; /* 0x1964 */
+    s8 unk_1965; /* 0x1965 */
+    u8 pad_1966[0xbe];
+    s32 unk_1A24; /* 0x1a24 */
+    s32 unk_1A28; /* 0x1a28 */
+    s32 unk_1A2C; /* 0x1a2c */
+    u8 pad_1A30[0x5c8];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x10];
+    s8 unk_2009; /* 0x2009 */
+    u8 pad_200A[0xb];
+    s8 unk_2015; /* 0x2015 */
+    u8 pad_2016[0x2];
+};
+typedef char dbz_size_check_Obj_001DD680_a0[1 - 2 * (sizeof(Obj_001DD680_a0) != 0x2018)];
+
+/* 0x2008 bytes; used by 1 functions; e.g. arg:001E2290:arg0 */
+struct Obj_001E2290_a0 {
+    u8 pad_0[0xc9c];
+    s32 unk_C9C; /* 0xc9c */
+    u8 pad_CA0[0x1d];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0x692];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4e7];
+    s8 unk_183F; /* 0x183f */
+    s32 unk_1840; /* 0x1840 */
+    u8 pad_1844[0x208];
+    s32 unk_1A4C; /* 0x1a4c */
+    f32 unk_1A50; /* 0x1a50 */
+    f32 unk_1A54; /* 0x1a54 */
+    u8 pad_1A58[0x5a0];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0xb];
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0x3];
+};
+typedef char dbz_size_check_Obj_001E2290_a0[1 - 2 * (sizeof(Obj_001E2290_a0) != 0x2008)];
+
+/* 0x1ff9 bytes; used by 1 functions; e.g. arg:001E9190:arg0 */
+struct Obj_001E9190_a0 {
+    u8 pad_0[0x1ff8];
+    s8 unk_1FF8; /* 0x1ff8 */
+};
+typedef char dbz_size_check_Obj_001E9190_a0[1 - 2 * (sizeof(Obj_001E9190_a0) != 0x1ff9)];
+
+/* 0x1ff9 bytes; used by 1 functions; e.g. arg:001E9290:arg0 */
+struct Obj_001E9290_a0 {
+    u8 pad_0[0x1ff8];
+    s8 unk_1FF8; /* 0x1ff8 */
+};
+typedef char dbz_size_check_Obj_001E9290_a0[1 - 2 * (sizeof(Obj_001E9290_a0) != 0x1ff9)];
+
+/* 0x7 bytes; used by 1 functions; e.g. arg:001E9400:arg0 */
+struct Obj_001E9400_a0 {
+    u8 pad_0[0x6];
+    s8 unk_6; /* 0x6 */
+};
+typedef char dbz_size_check_Obj_001E9400_a0[1 - 2 * (sizeof(Obj_001E9400_a0) != 0x7)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:001EA240:arg0, stack:001D6E20:0x60, stack:00249B00:0x30 */
+struct Obj_001EA240_a0 {
+    u8 pad_0[0x35];
+    s8 unk_35; /* 0x35 */
+    u8 pad_36[0x2];
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+};
+typedef char dbz_size_check_Obj_001EA240_a0[1 - 2 * (sizeof(Obj_001EA240_a0) != 0x40)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EA3C0:arg0 */
+struct Obj_001EA3C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_001EA3C0_a0[1 - 2 * (sizeof(Obj_001EA3C0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED020:arg0 */
+struct Obj_001ED020_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_001ED020_a0[1 - 2 * (sizeof(Obj_001ED020_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED0C0:arg0 */
+struct Obj_001ED0C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_001ED0C0_a0[1 - 2 * (sizeof(Obj_001ED0C0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED380:arg0 */
+struct Obj_001ED380_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_001ED380_a0[1 - 2 * (sizeof(Obj_001ED380_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED540:arg0 */
+struct Obj_001ED540_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_001ED540_a0[1 - 2 * (sizeof(Obj_001ED540_a0) != 0x20)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:001EF880:arg1 */
+struct Obj_001EF880_a1 {
+    u8 pad_0[0x1];
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+    u8 pad_4[0x1];
+    u8 unk_5; /* 0x5 */
+    u8 unk_6; /* 0x6 */
+    u8 unk_7; /* 0x7 */
+};
+typedef char dbz_size_check_Obj_001EF880_a1[1 - 2 * (sizeof(Obj_001EF880_a1) != 0x8)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:001F0A50:arg0 */
+struct Obj_001F0A50_a0 {
+    u8 pad_0[0x40];
+    f32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+    u8 pad_4C[0x8];
+    f32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_Obj_001F0A50_a0[1 - 2 * (sizeof(Obj_001F0A50_a0) != 0x5c)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:001F0E20:arg0 */
+struct Obj_001F0E20_a0 {
+    u8 pad_0[0x40];
+    f32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+    f32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    f32 unk_54; /* 0x54 */
+    u8 pad_58[0x4];
+    f32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_001F0E20_a0[1 - 2 * (sizeof(Obj_001F0E20_a0) != 0x60)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:001F1190:arg0 */
+struct Obj_001F1190_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x8];
+    s32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_001F1190_a0[1 - 2 * (sizeof(Obj_001F1190_a0) != 0x48)];
+
+/* 0x6c bytes; used by 1 functions; e.g. arg:001F1380:arg0 */
+struct Obj_001F1380_a0 {
+    u8 pad_0[0x24];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    u8 pad_2C[0x10];
+    s8 * unk_3C; /* 0x3c */
+    u8 pad_40[0x4];
+    s8 * unk_44; /* 0x44 */
+    u8 pad_48[0x18];
+    s32 unk_60; /* 0x60 */
+    f32 unk_64; /* 0x64 */
+    f32 unk_68; /* 0x68 */
+};
+typedef char dbz_size_check_Obj_001F1380_a0[1 - 2 * (sizeof(Obj_001F1380_a0) != 0x6c)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:001F1490:arg0 */
+struct Obj_001F1490_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_001F1490_a0[1 - 2 * (sizeof(Obj_001F1490_a0) != 0x44)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:001F1600:arg0 */
+struct Obj_001F1600_a0 {
+    u8 pad_0[0x24];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    u8 pad_2C[0x10];
+    s32 unk_3C; /* 0x3c */
+    s8 * unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_001F1600_a0[1 - 2 * (sizeof(Obj_001F1600_a0) != 0x44)];
+
+/* 0x88 bytes; used by 1 functions; e.g. arg:001F16B0:arg0 */
+struct Obj_001F16B0_a0 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x44];
+    f32 unk_80; /* 0x80 */
+    f32 unk_84; /* 0x84 */
+};
+typedef char dbz_size_check_Obj_001F16B0_a0[1 - 2 * (sizeof(Obj_001F16B0_a0) != 0x88)];
+
+/* 0x88 bytes; used by 1 functions; e.g. arg:001F1770:arg0 */
+struct Obj_001F1770_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x10];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    u8 pad_2C[0xc];
+    s8 * unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    u8 pad_40[0x40];
+    f32 unk_80; /* 0x80 */
+    f32 unk_84; /* 0x84 */
+};
+typedef char dbz_size_check_Obj_001F1770_a0[1 - 2 * (sizeof(Obj_001F1770_a0) != 0x88)];
+
+/* 0x6c bytes; used by 1 functions; e.g. arg:001F1890:arg0 */
+struct Obj_001F1890_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x2c];
+    s32 unk_60; /* 0x60 */
+    u8 pad_64[0x4];
+    s32 unk_68; /* 0x68 */
+};
+typedef char dbz_size_check_Obj_001F1890_a0[1 - 2 * (sizeof(Obj_001F1890_a0) != 0x6c)];
+
+/* 0x6c bytes; used by 1 functions; e.g. arg:001F1A00:arg0 */
+struct Obj_001F1A00_a0 {
+    u8 pad_0[0x24];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    u8 pad_2C[0x3c];
+    s8 * unk_68; /* 0x68 */
+};
+typedef char dbz_size_check_Obj_001F1A00_a0[1 - 2 * (sizeof(Obj_001F1A00_a0) != 0x6c)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:001F1AB0:arg0 */
+struct Obj_001F1AB0_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_001F1AB0_a0[1 - 2 * (sizeof(Obj_001F1AB0_a0) != 0x44)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:001F1C30:arg0 */
+struct Obj_001F1C30_a0 {
+    u8 pad_0[0x24];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    u8 pad_2C[0x10];
+    s32 unk_3C; /* 0x3c */
+    s8 * unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_001F1C30_a0[1 - 2 * (sizeof(Obj_001F1C30_a0) != 0x44)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:001F1CE0:arg0 */
+struct Obj_001F1CE0_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x1c];
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_Obj_001F1CE0_a0[1 - 2 * (sizeof(Obj_001F1CE0_a0) != 0x5c)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:001F1EA0:arg0 */
+struct Obj_001F1EA0_a0 {
+    u8 pad_0[0x24];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    u8 pad_2C[0x2c];
+    s8 * unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_Obj_001F1EA0_a0[1 - 2 * (sizeof(Obj_001F1EA0_a0) != 0x5c)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:001F1F50:arg0 */
+struct Obj_001F1F50_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x20];
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_Obj_001F1F50_a0[1 - 2 * (sizeof(Obj_001F1F50_a0) != 0x5c)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:001F20A0:arg0 */
+struct Obj_001F20A0_a0 {
+    u8 pad_0[0x24];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    u8 pad_2C[0x2c];
+    s8 * unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_Obj_001F20A0_a0[1 - 2 * (sizeof(Obj_001F20A0_a0) != 0x5c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:001F2150:arg0 */
+struct Obj_001F2150_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_001F2150_a0[1 - 2 * (sizeof(Obj_001F2150_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:001F22A0:arg0 */
+struct Obj_001F22A0_a0 {
+    u8 pad_0[0x24];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    u8 pad_2C[0xc];
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_001F22A0_a0[1 - 2 * (sizeof(Obj_001F22A0_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:001F2350:arg0 */
+struct Obj_001F2350_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_001F2350_a0[1 - 2 * (sizeof(Obj_001F2350_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:001F24B0:arg0 */
+struct Obj_001F24B0_a0 {
+    u8 pad_0[0x24];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    u8 pad_2C[0xc];
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_001F24B0_a0[1 - 2 * (sizeof(Obj_001F24B0_a0) != 0x3c)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001F2570:arg0 */
+struct Obj_001F2570_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0xc];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001F2570_a0[1 - 2 * (sizeof(Obj_001F2570_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001F2760:arg0 */
+struct Obj_001F2760_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001F2760_a0[1 - 2 * (sizeof(Obj_001F2760_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001F2A90:arg0 */
+struct Obj_001F2A90_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0xc];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001F2A90_a0[1 - 2 * (sizeof(Obj_001F2A90_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001F2CB0:arg0 */
+struct Obj_001F2CB0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001F2CB0_a0[1 - 2 * (sizeof(Obj_001F2CB0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001F2FD0:arg0 */
+struct Obj_001F2FD0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0xc];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001F2FD0_a0[1 - 2 * (sizeof(Obj_001F2FD0_a0) != 0x34)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:001F3180:arg0 */
+struct Obj_001F3180_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_001F3180_a0[1 - 2 * (sizeof(Obj_001F3180_a0) != 0x14)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001F32F0:arg0 */
+struct Obj_001F32F0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0xc];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001F32F0_a0[1 - 2 * (sizeof(Obj_001F32F0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001F34E0:arg0 */
+struct Obj_001F34E0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001F34E0_a0[1 - 2 * (sizeof(Obj_001F34E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001F3740:arg0 */
+struct Obj_001F3740_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0xc];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001F3740_a0[1 - 2 * (sizeof(Obj_001F3740_a0) != 0x34)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:001F38F0:arg0 */
+struct Obj_001F38F0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_001F38F0_a0[1 - 2 * (sizeof(Obj_001F38F0_a0) != 0x14)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001F3A60:arg0 */
+struct Obj_001F3A60_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0xc];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001F3A60_a0[1 - 2 * (sizeof(Obj_001F3A60_a0) != 0x34)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:001F3C10:arg0 */
+struct Obj_001F3C10_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_001F3C10_a0[1 - 2 * (sizeof(Obj_001F3C10_a0) != 0x14)];
+
+/* 0x24 bytes; used by 1 functions; e.g. arg:001F3D80:arg0 */
+struct Obj_001F3D80_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+};
+typedef char dbz_size_check_Obj_001F3D80_a0[1 - 2 * (sizeof(Obj_001F3D80_a0) != 0x24)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:001F3DF0:arg0 */
+struct Obj_001F3DF0_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_001F3DF0_a0[1 - 2 * (sizeof(Obj_001F3DF0_a0) != 0x34)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001F5210:arg2, tbl:0044B750:arg2 */
+struct Obj_001F5210_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_001F5210_a2[1 - 2 * (sizeof(Obj_001F5210_a2) != 0x10)];
+
+/* 0x14 bytes; used by 3 functions; e.g. arg:001F5A70:arg0, arg:002CE980:arg0>0x10, arg:002ECBD0:arg0>0x10 */
+struct Obj_001F5A70_a0 {
+    u8 pad_0[0x4];
+    Descriptor * unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_001F5A70_a0[1 - 2 * (sizeof(Obj_001F5A70_a0) != 0x14)];
+
+/* 0x14 bytes; used by 3 functions; e.g. arg:001F5AB0:arg0, arg:002CE0A0:arg0>0x10, arg:002CE3D0:arg0>0x10 */
+struct Obj_001F5AB0_a0 {
+    u8 pad_0[0x4];
+    Descriptor * unk_4; /* 0x4 */
+    u8 pad_8[0x8];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_001F5AB0_a0[1 - 2 * (sizeof(Obj_001F5AB0_a0) != 0x14)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:001F5CB0:arg0 */
+struct Obj_001F5CB0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_001F5CB0_a0[1 - 2 * (sizeof(Obj_001F5CB0_a0) != 0x14)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:001FF4F0:arg2 */
+struct Obj_001FF4F0_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s16 unk_8; /* 0x8 */
+    u8 pad_A[0x2];
+};
+typedef char dbz_size_check_Obj_001FF4F0_a2[1 - 2 * (sizeof(Obj_001FF4F0_a2) != 0xc)];
+
+/* 0x40 bytes; used by 2 functions; e.g. arg:002009B0:arg0, arg:00201150:arg0, tbl:0044B8C4:arg0 */
+struct Obj_002009B0_a0 {
+    u8 pad_0[0x14];
+    s8 * unk_14; /* 0x14 */
+    u8 pad_18[0x24];
+    s8 * unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002009B0_a0[1 - 2 * (sizeof(Obj_002009B0_a0) != 0x40)];
+
+/* 0x2c bytes; used by 3 functions; e.g. arg:00201300:arg0, arg:00201F50:arg0, arg:002021C0:arg0 */
+struct Obj_00201300_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    u8 pad_18[0x8];
+    s8 * unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    s8 * unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_00201300_a0[1 - 2 * (sizeof(Obj_00201300_a0) != 0x2c)];
+
+/* 0x40 bytes; used by 2 functions; e.g. arg:002016F0:arg0, arg:00201BD0:arg0, tbl:0044B8B0:arg0 */
+struct Obj_002016F0_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x4];
+    s8 * unk_14; /* 0x14 */
+    u8 pad_18[0x24];
+    s8 * unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002016F0_a0[1 - 2 * (sizeof(Obj_002016F0_a0) != 0x40)];
+
+/* 0x48 bytes; used by 6 functions; e.g. arg:00202890:arg1, arg:00202A40:arg1, arg:00202B50:arg1 */
+struct Obj_00202890_a1 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x24];
+    f32 unk_30; /* 0x30 */
+    u8 pad_34[0xc];
+    f32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_00202890_a1[1 - 2 * (sizeof(Obj_00202890_a1) != 0x48)];
+
+/* 0x50 bytes; used by 3 functions; e.g. arg:00202FA0:arg0, arg:00203250:arg0, arg:002034F0:arg0 */
+struct Obj_00202FA0_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s8 * unk_3C; /* 0x3c */
+    u8 pad_40[0xc];
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_00202FA0_a0[1 - 2 * (sizeof(Obj_00202FA0_a0) != 0x50)];
+
+/* 0x50 bytes; used by 3 functions; e.g. arg:002038F0:arg0, arg:00203F10:arg0, arg:00204300:arg0 */
+struct Obj_002038F0_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s8 * unk_3C; /* 0x3c */
+    u8 pad_40[0xc];
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_002038F0_a0[1 - 2 * (sizeof(Obj_002038F0_a0) != 0x50)];
+
+/* 0x50 bytes; used by 3 functions; e.g. arg:002048B0:arg0, arg:00204ED0:arg0, arg:002052F0:arg0 */
+struct Obj_002048B0_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s8 * unk_3C; /* 0x3c */
+    u8 pad_40[0xc];
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_002048B0_a0[1 - 2 * (sizeof(Obj_002048B0_a0) != 0x50)];
+
+/* 0x50 bytes; used by 3 functions; e.g. arg:00205550:arg0, arg:00205BC0:arg0, arg:00205FD0:arg0 */
+struct Obj_00205550_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s8 * unk_3C; /* 0x3c */
+    u8 pad_40[0xc];
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_00205550_a0[1 - 2 * (sizeof(Obj_00205550_a0) != 0x50)];
+
+/* 0x2c bytes; used by 2 functions; e.g. arg:00206C90:arg0, arg:00207200:arg0, tbl:0044B820:arg0 */
+struct Obj_00206C90_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s8 * unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    s8 * unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_00206C90_a0[1 - 2 * (sizeof(Obj_00206C90_a0) != 0x2c)];
+
+/* 0x2c bytes; used by 2 functions; e.g. arg:002072D0:arg0, arg:002077D0:arg0, tbl:0044B810:arg0 */
+struct Obj_002072D0_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s8 * unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    s8 * unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_002072D0_a0[1 - 2 * (sizeof(Obj_002072D0_a0) != 0x2c)];
+
+/* 0x2c bytes; used by 2 functions; e.g. arg:002078A0:arg0, arg:00207CC0:arg0, tbl:0044B800:arg0 */
+struct Obj_002078A0_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s8 * unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    s8 * unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_002078A0_a0[1 - 2 * (sizeof(Obj_002078A0_a0) != 0x2c)];
+
+/* 0x2c bytes; used by 2 functions; e.g. arg:00207D90:arg0, arg:00208260:arg0, tbl:0044B7F0:arg0 */
+struct Obj_00207D90_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s8 * unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    s8 * unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_00207D90_a0[1 - 2 * (sizeof(Obj_00207D90_a0) != 0x2c)];
+
+/* 0x3c bytes; used by 2 functions; e.g. arg:00208320:arg0, arg:00208F70:arg0 */
+struct Obj_00208320_a0 {
+    u8 pad_0[0x30];
+    Resource_30 * unk_30; /* 0x30 */
+    Resource_30 * unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_00208320_a0[1 - 2 * (sizeof(Obj_00208320_a0) != 0x3c)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00209390:arg0 */
+struct Obj_00209390_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00209390_a0[1 - 2 * (sizeof(Obj_00209390_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00209B50:arg0 */
+struct Obj_00209B50_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00209B50_a0[1 - 2 * (sizeof(Obj_00209B50_a0) != 0x34)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:00209FC0:arg0, arg:0020A0F0:arg0 */
+struct Obj_00209FC0_a0 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x14];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_00209FC0_a0[1 - 2 * (sizeof(Obj_00209FC0_a0) != 0x30)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:0020AA20:arg1, stack:00260410:0x10, stack:002604F0:0x10 */
+struct Obj_0020AA20_a1 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s128 unk_20; /* 0x20 */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0xc];
+};
+typedef char dbz_size_check_Obj_0020AA20_a1[1 - 2 * (sizeof(Obj_0020AA20_a1) != 0x50)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:0020ABE0:arg0, stack:002078A0:0x60 */
+struct Obj_0020ABE0_a0 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_0020ABE0_a0[1 - 2 * (sizeof(Obj_0020ABE0_a0) != 0x10)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:0020B1C0:arg1, stack:0020F970:0x210 */
+struct Obj_0020B1C0_a1 {
+    u8 pad_0[0x8];
+    f32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Obj_0020B1C0_a1[1 - 2 * (sizeof(Obj_0020B1C0_a1) != 0xc)];
+
+/* 0x78 bytes; used by 2 functions; e.g. arg:0020B1C0:arg2, arg:0020F970:arg0 */
+struct Obj_0020B1C0_a2 {
+    u8 pad_0[0x14];
+    f32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0x2];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s32 unk_2C; /* 0x2c */
+    u8 pad_30[0x14];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0x4];
+    s32 unk_4C; /* 0x4c */
+    u8 pad_50[0x18];
+    f32 unk_68; /* 0x68 */
+    f32 unk_6C; /* 0x6c */
+    f32 unk_70; /* 0x70 */
+    f32 unk_74; /* 0x74 */
+};
+typedef char dbz_size_check_Obj_0020B1C0_a2[1 - 2 * (sizeof(Obj_0020B1C0_a2) != 0x78)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0020B360:arg0 */
+struct Obj_0020B360_a0 {
+    u8 pad_0[0x1c];
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0x2];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x8];
+    s16 unk_3C; /* 0x3c */
+    s16 unk_3E; /* 0x3e */
+};
+typedef char dbz_size_check_Obj_0020B360_a0[1 - 2 * (sizeof(Obj_0020B360_a0) != 0x40)];
+
+/* 0x2140 bytes; used by 1 functions; e.g. arg:0020B600:arg0 */
+struct Obj_0020B600_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4c];
+    s32 unk_88; /* 0x88 */
+    u8 pad_8C[0x10];
+    s8 * unk_9C; /* 0x9c */
+    u8 pad_A0[0x2044];
+    s32 unk_20E4; /* 0x20e4 */
+    u8 pad_20E8[0x4];
+    s32 unk_20EC; /* 0x20ec */
+    u8 pad_20F0[0x30];
+    s32 unk_2120; /* 0x2120 */
+    s32 unk_2124; /* 0x2124 */
+    s32 unk_2128; /* 0x2128 */
+    u8 pad_212C[0x4];
+    s32 unk_2130; /* 0x2130 */
+    u8 pad_2134[0x8];
+    s32 unk_213C; /* 0x213c */
+};
+typedef char dbz_size_check_Obj_0020B600_a0[1 - 2 * (sizeof(Obj_0020B600_a0) != 0x2140)];
+
+/* 0x2134 bytes; used by 1 functions; e.g. arg:0020BA60:arg0 */
+struct Obj_0020BA60_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4c];
+    s32 unk_88; /* 0x88 */
+    u8 pad_8C[0x8];
+    Descriptor * unk_94; /* 0x94 */
+    u8 pad_98[0x204c];
+    s32 unk_20E4; /* 0x20e4 */
+    u8 pad_20E8[0x4];
+    s32 unk_20EC; /* 0x20ec */
+    u8 pad_20F0[0x30];
+    s32 unk_2120; /* 0x2120 */
+    s32 unk_2124; /* 0x2124 */
+    s32 unk_2128; /* 0x2128 */
+    u8 pad_212C[0x4];
+    s32 unk_2130; /* 0x2130 */
+};
+typedef char dbz_size_check_Obj_0020BA60_a0[1 - 2 * (sizeof(Obj_0020BA60_a0) != 0x2134)];
+
+/* 0x2104 bytes; used by 1 functions; e.g. arg:0020BBD0:arg0 */
+struct Obj_0020BBD0_a0 {
+    u8 pad_0[0x9c];
+    s8 * unk_9C; /* 0x9c */
+    u8 pad_A0[0x204c];
+    s32 unk_20EC; /* 0x20ec */
+    f32 unk_20F0; /* 0x20f0 */
+    u8 pad_20F4[0x4];
+    f32 unk_20F8; /* 0x20f8 */
+    f32 unk_20FC; /* 0x20fc */
+    s32 unk_2100; /* 0x2100 */
+};
+typedef char dbz_size_check_Obj_0020BBD0_a0[1 - 2 * (sizeof(Obj_0020BBD0_a0) != 0x2104)];
+
+/* 0x2134 bytes; used by 1 functions; e.g. arg:0020DDD0:arg1, stack:0025D8D0:0x10 */
+struct Obj_0020DDD0_a1 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x20dc];
+    s32 unk_2118; /* 0x2118 */
+    s32 unk_211C; /* 0x211c */
+    u8 pad_2120[0x10];
+    s32 unk_2130; /* 0x2130 */
+};
+typedef char dbz_size_check_Obj_0020DDD0_a1[1 - 2 * (sizeof(Obj_0020DDD0_a1) != 0x2134)];
+
+/* 0x56c bytes; used by 1 functions; e.g. arg:0020E730:arg1 */
+struct Obj_0020E730_a1 {
+    u8 pad_0[0x538];
+    s8 * unk_538; /* 0x538 */
+    u8 pad_53C[0x2c];
+    s32 unk_568; /* 0x568 */
+};
+typedef char dbz_size_check_Obj_0020E730_a1[1 - 2 * (sizeof(Obj_0020E730_a1) != 0x56c)];
+
+/* 0xac bytes; used by 1 functions; e.g. arg:0020F4D0:arg0, stack:0025FC90:0x10 */
+struct Obj_0020F4D0_a0 {
+    u8 pad_0[0x6c];
+    s8 * unk_6C; /* 0x6c */
+    u8 pad_70[0x20];
+    s16 unk_90; /* 0x90 */
+    u8 pad_92[0xa];
+    s16 unk_9C; /* 0x9c */
+    u8 pad_9E[0xa];
+    s16 unk_A8; /* 0xa8 */
+    u8 pad_AA[0x2];
+};
+typedef char dbz_size_check_Obj_0020F4D0_a0[1 - 2 * (sizeof(Obj_0020F4D0_a0) != 0xac)];
+
+/* 0xb0 bytes; used by 1 functions; e.g. arg:0020F5A0:arg0, stack:0025FCF0:0x10 */
+struct Obj_0020F5A0_a0 {
+    u8 pad_0[0x6c];
+    s8 * unk_6C; /* 0x6c */
+    u8 pad_70[0x20];
+    s16 unk_90; /* 0x90 */
+    u8 pad_92[0x8];
+    s16 unk_9A; /* 0x9a */
+    u8 pad_9C[0xa];
+    s16 unk_A6; /* 0xa6 */
+    u8 pad_A8[0x4];
+    s16 unk_AC; /* 0xac */
+    u8 pad_AE[0x2];
+};
+typedef char dbz_size_check_Obj_0020F5A0_a0[1 - 2 * (sizeof(Obj_0020F5A0_a0) != 0xb0)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00210240:arg0 */
+struct Obj_00210240_a0 {
+    u8 pad_0[0x14];
+    f32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0x2];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s32 unk_2C; /* 0x2c */
+    u8 pad_30[0x4];
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0xc];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0x4];
+    s32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+    f32 unk_54; /* 0x54 */
+    f32 unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_00210240_a0[1 - 2 * (sizeof(Obj_00210240_a0) != 0x68)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00210C20:arg0 */
+struct Obj_00210C20_a0 {
+    u8 pad_0[0x14];
+    f32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0x2];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s32 unk_2C; /* 0x2c */
+    u8 pad_30[0x4];
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0xc];
+    f32 unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    u8 pad_50[0x4];
+    f32 unk_54; /* 0x54 */
+    f32 unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+    f32 unk_60; /* 0x60 */
+    f32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_00210C20_a0[1 - 2 * (sizeof(Obj_00210C20_a0) != 0x68)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:002114A0:arg0 */
+struct Obj_002114A0_a0 {
+    u8 pad_0[0x1c];
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0x2e];
+    s32 unk_4C; /* 0x4c */
+    u8 pad_50[0xc];
+    s32 unk_5C; /* 0x5c */
+    u8 pad_60[0x6];
+    s16 unk_66; /* 0x66 */
+};
+typedef char dbz_size_check_Obj_002114A0_a0[1 - 2 * (sizeof(Obj_002114A0_a0) != 0x68)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:002115A0:arg0 */
+struct Obj_002115A0_a0 {
+    u8 pad_0[0x50];
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x12];
+    s16 unk_66; /* 0x66 */
+};
+typedef char dbz_size_check_Obj_002115A0_a0[1 - 2 * (sizeof(Obj_002115A0_a0) != 0x68)];
+
+/* 0x70 bytes; used by 1 functions; e.g. arg:002117F0:arg0 */
+struct Obj_002117F0_a0 {
+    u8 pad_0[0x1c];
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0x2e];
+    s32 unk_4C; /* 0x4c */
+    u8 pad_50[0xc];
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0x8];
+    s16 unk_66; /* 0x66 */
+    u8 pad_68[0x4];
+    s16 unk_6C; /* 0x6c */
+    u8 pad_6E[0x2];
+};
+typedef char dbz_size_check_Obj_002117F0_a0[1 - 2 * (sizeof(Obj_002117F0_a0) != 0x70)];
+
+/* 0x70 bytes; used by 1 functions; e.g. arg:00211980:arg0 */
+struct Obj_00211980_a0 {
+    u8 pad_0[0x1c];
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0x2e];
+    s32 unk_4C; /* 0x4c */
+    u8 pad_50[0xc];
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0x8];
+    s16 unk_66; /* 0x66 */
+    u8 pad_68[0x4];
+    s16 unk_6C; /* 0x6c */
+    u8 pad_6E[0x2];
+};
+typedef char dbz_size_check_Obj_00211980_a0[1 - 2 * (sizeof(Obj_00211980_a0) != 0x70)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00211AF0:arg0 */
+struct Obj_00211AF0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x2c];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0x1a];
+    s16 unk_66; /* 0x66 */
+};
+typedef char dbz_size_check_Obj_00211AF0_a0[1 - 2 * (sizeof(Obj_00211AF0_a0) != 0x68)];
+
+/* 0x70 bytes; used by 1 functions; e.g. arg:00211BD0:arg0 */
+struct Obj_00211BD0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x8];
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0x22];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0x10];
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0xe];
+    s16 unk_6C; /* 0x6c */
+    u8 pad_6E[0x2];
+};
+typedef char dbz_size_check_Obj_00211BD0_a0[1 - 2 * (sizeof(Obj_00211BD0_a0) != 0x70)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00211D80:arg0 */
+struct Obj_00211D80_a0 {
+    u8 pad_0[0x1c];
+    s16 unk_1C; /* 0x1c */
+    s16 unk_1E; /* 0x1e */
+    u8 pad_20[0x34];
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    u8 pad_5C[0x4];
+    s32 unk_60; /* 0x60 */
+    s16 unk_64; /* 0x64 */
+    u8 pad_66[0x2];
+};
+typedef char dbz_size_check_Obj_00211D80_a0[1 - 2 * (sizeof(Obj_00211D80_a0) != 0x68)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00211F80:arg0 */
+struct Obj_00211F80_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x2c];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00211F80_a0[1 - 2 * (sizeof(Obj_00211F80_a0) != 0x4c)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:00212050:arg0 */
+struct Obj_00212050_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x2c];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0x4];
+    s32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_00212050_a0[1 - 2 * (sizeof(Obj_00212050_a0) != 0x54)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:00212160:arg0 */
+struct Obj_00212160_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x2c];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0x4];
+    s32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_00212160_a0[1 - 2 * (sizeof(Obj_00212160_a0) != 0x54)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002122A0:arg0 */
+struct Obj_002122A0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x8];
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0xa];
+    s32 unk_28; /* 0x28 */
+    u8 pad_2C[0x14];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    u8 pad_50[0xc];
+    s32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_002122A0_a0[1 - 2 * (sizeof(Obj_002122A0_a0) != 0x60)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00212480:arg0 */
+struct Obj_00212480_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x2c];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00212480_a0[1 - 2 * (sizeof(Obj_00212480_a0) != 0x4c)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00212570:arg0 */
+struct Obj_00212570_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x52];
+    s16 unk_66; /* 0x66 */
+};
+typedef char dbz_size_check_Obj_00212570_a0[1 - 2 * (sizeof(Obj_00212570_a0) != 0x68)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00212600:arg0 */
+struct Obj_00212600_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x52];
+    s16 unk_66; /* 0x66 */
+};
+typedef char dbz_size_check_Obj_00212600_a0[1 - 2 * (sizeof(Obj_00212600_a0) != 0x68)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:00212650:arg0 */
+struct Obj_00212650_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_00212650_a0[1 - 2 * (sizeof(Obj_00212650_a0) != 0x14)];
+
+/* 0xb0 bytes; used by 1 functions; e.g. arg:00212690:arg0, stack:00248910:0xa0 */
+struct Obj_00212690_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x8];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0x6];
+    s32 unk_64; /* 0x64 */
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    u8 pad_74[0x10];
+    s32 unk_84; /* 0x84 */
+    u8 pad_88[0x28];
+};
+typedef char dbz_size_check_Obj_00212690_a0[1 - 2 * (sizeof(Obj_00212690_a0) != 0xb0)];
+
+/* 0xa8 bytes; used by 1 functions; e.g. arg:00212730:arg0 */
+struct Obj_00212730_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x8];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0xa];
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+    u8 pad_7C[0x8];
+    s32 unk_84; /* 0x84 */
+    s32 unk_88; /* 0x88 */
+    u8 pad_8C[0x8];
+    s16 unk_94; /* 0x94 */
+    s16 unk_96; /* 0x96 */
+    s16 unk_98; /* 0x98 */
+    u8 pad_9A[0x6];
+    s16 unk_A0; /* 0xa0 */
+    s16 unk_A2; /* 0xa2 */
+    s16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x2];
+};
+typedef char dbz_size_check_Obj_00212730_a0[1 - 2 * (sizeof(Obj_00212730_a0) != 0xa8)];
+
+/* 0xa8 bytes; used by 1 functions; e.g. arg:002129B0:arg0 */
+struct Obj_002129B0_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x8];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0xa];
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+    u8 pad_7C[0x8];
+    f32 unk_84; /* 0x84 */
+    u8 pad_88[0x8];
+    s16 unk_90; /* 0x90 */
+    u8 pad_92[0x2];
+    s16 unk_94; /* 0x94 */
+    s16 unk_96; /* 0x96 */
+    s16 unk_98; /* 0x98 */
+    u8 pad_9A[0x6];
+    s16 unk_A0; /* 0xa0 */
+    s16 unk_A2; /* 0xa2 */
+    s16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x2];
+};
+typedef char dbz_size_check_Obj_002129B0_a0[1 - 2 * (sizeof(Obj_002129B0_a0) != 0xa8)];
+
+/* 0xa8 bytes; used by 1 functions; e.g. arg:00212DA0:arg0 */
+struct Obj_00212DA0_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x8];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0xa];
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    u8 pad_74[0xc];
+    f32 unk_80; /* 0x80 */
+    f32 unk_84; /* 0x84 */
+    u8 pad_88[0x8];
+    s16 unk_90; /* 0x90 */
+    u8 pad_92[0x2];
+    s16 unk_94; /* 0x94 */
+    s16 unk_96; /* 0x96 */
+    s16 unk_98; /* 0x98 */
+    u8 pad_9A[0x6];
+    s16 unk_A0; /* 0xa0 */
+    s16 unk_A2; /* 0xa2 */
+    s16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x2];
+};
+typedef char dbz_size_check_Obj_00212DA0_a0[1 - 2 * (sizeof(Obj_00212DA0_a0) != 0xa8)];
+
+/* 0xa8 bytes; used by 1 functions; e.g. arg:00213180:arg0 */
+struct Obj_00213180_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x2];
+    s16 unk_54; /* 0x54 */
+    u8 pad_56[0x4];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0xa];
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+    u8 pad_7C[0x8];
+    f32 unk_84; /* 0x84 */
+    u8 pad_88[0x8];
+    s16 unk_90; /* 0x90 */
+    u8 pad_92[0x2];
+    s16 unk_94; /* 0x94 */
+    s16 unk_96; /* 0x96 */
+    s16 unk_98; /* 0x98 */
+    u8 pad_9A[0x6];
+    s16 unk_A0; /* 0xa0 */
+    s16 unk_A2; /* 0xa2 */
+    s16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x2];
+};
+typedef char dbz_size_check_Obj_00213180_a0[1 - 2 * (sizeof(Obj_00213180_a0) != 0xa8)];
+
+/* 0xb0 bytes; used by 1 functions; e.g. arg:00213570:arg0 */
+struct Obj_00213570_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x2];
+    s16 unk_54; /* 0x54 */
+    u8 pad_56[0x4];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    s16 unk_5E; /* 0x5e */
+    s8 * unk_60; /* 0x60 */
+    u8 pad_64[0x4];
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    u8 pad_70[0x4];
+    s32 unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+    u8 pad_7C[0x8];
+    f32 unk_84; /* 0x84 */
+    u8 pad_88[0x4];
+    s32 unk_8C; /* 0x8c */
+    s16 unk_90; /* 0x90 */
+    u8 pad_92[0x2];
+    s16 unk_94; /* 0x94 */
+    u8 pad_96[0x2];
+    s16 unk_98; /* 0x98 */
+    s16 unk_9A; /* 0x9a */
+    u8 pad_9C[0x4];
+    s16 unk_A0; /* 0xa0 */
+    u8 pad_A2[0x2];
+    s16 unk_A4; /* 0xa4 */
+    s16 unk_A6; /* 0xa6 */
+    u8 pad_A8[0x4];
+    s16 unk_AC; /* 0xac */
+    s16 unk_AE; /* 0xae */
+};
+typedef char dbz_size_check_Obj_00213570_a0[1 - 2 * (sizeof(Obj_00213570_a0) != 0xb0)];
+
+/* 0xb0 bytes; used by 1 functions; e.g. arg:00213AE0:arg0 */
+struct Obj_00213AE0_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x2];
+    s16 unk_54; /* 0x54 */
+    u8 pad_56[0x4];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    s16 unk_5E; /* 0x5e */
+    s8 * unk_60; /* 0x60 */
+    u8 pad_64[0x4];
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    u8 pad_70[0x4];
+    s32 unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+    u8 pad_7C[0x8];
+    f32 unk_84; /* 0x84 */
+    u8 pad_88[0x4];
+    s32 unk_8C; /* 0x8c */
+    s16 unk_90; /* 0x90 */
+    u8 pad_92[0x2];
+    s16 unk_94; /* 0x94 */
+    u8 pad_96[0x2];
+    s16 unk_98; /* 0x98 */
+    u8 pad_9A[0x6];
+    s16 unk_A0; /* 0xa0 */
+    u8 pad_A2[0x2];
+    s16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x8];
+    s16 unk_AE; /* 0xae */
+};
+typedef char dbz_size_check_Obj_00213AE0_a0[1 - 2 * (sizeof(Obj_00213AE0_a0) != 0xb0)];
+
+/* 0xa8 bytes; used by 1 functions; e.g. arg:00213F30:arg0 */
+struct Obj_00213F30_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x8];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0xa];
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    u8 pad_74[0x10];
+    s32 unk_84; /* 0x84 */
+    u8 pad_88[0xc];
+    s16 unk_94; /* 0x94 */
+    s16 unk_96; /* 0x96 */
+    s16 unk_98; /* 0x98 */
+    u8 pad_9A[0x6];
+    s16 unk_A0; /* 0xa0 */
+    s16 unk_A2; /* 0xa2 */
+    s16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x2];
+};
+typedef char dbz_size_check_Obj_00213F30_a0[1 - 2 * (sizeof(Obj_00213F30_a0) != 0xa8)];
+
+/* 0xb0 bytes; used by 1 functions; e.g. arg:00214370:arg0 */
+struct Obj_00214370_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x8];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0xa];
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    u8 pad_74[0x4];
+    s32 unk_78; /* 0x78 */
+    u8 pad_7C[0x8];
+    s32 unk_84; /* 0x84 */
+    u8 pad_88[0xc];
+    s16 unk_94; /* 0x94 */
+    s16 unk_96; /* 0x96 */
+    s16 unk_98; /* 0x98 */
+    u8 pad_9A[0x6];
+    s16 unk_A0; /* 0xa0 */
+    s16 unk_A2; /* 0xa2 */
+    s16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x8];
+    s16 unk_AE; /* 0xae */
+};
+typedef char dbz_size_check_Obj_00214370_a0[1 - 2 * (sizeof(Obj_00214370_a0) != 0xb0)];
+
+/* 0xa8 bytes; used by 1 functions; e.g. arg:002145E0:arg0 */
+struct Obj_002145E0_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x8];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0xa];
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+    u8 pad_7C[0x8];
+    s32 unk_84; /* 0x84 */
+    u8 pad_88[0xc];
+    s16 unk_94; /* 0x94 */
+    s16 unk_96; /* 0x96 */
+    s16 unk_98; /* 0x98 */
+    u8 pad_9A[0x6];
+    s16 unk_A0; /* 0xa0 */
+    s16 unk_A2; /* 0xa2 */
+    s16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x2];
+};
+typedef char dbz_size_check_Obj_002145E0_a0[1 - 2 * (sizeof(Obj_002145E0_a0) != 0xa8)];
+
+/* 0xa8 bytes; used by 1 functions; e.g. arg:00214870:arg0 */
+struct Obj_00214870_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x8];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0xa];
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    u8 pad_78[0x8];
+    f32 unk_80; /* 0x80 */
+    s32 unk_84; /* 0x84 */
+    u8 pad_88[0xc];
+    s16 unk_94; /* 0x94 */
+    s16 unk_96; /* 0x96 */
+    s16 unk_98; /* 0x98 */
+    u8 pad_9A[0x6];
+    s16 unk_A0; /* 0xa0 */
+    s16 unk_A2; /* 0xa2 */
+    s16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x2];
+};
+typedef char dbz_size_check_Obj_00214870_a0[1 - 2 * (sizeof(Obj_00214870_a0) != 0xa8)];
+
+/* 0xa8 bytes; used by 1 functions; e.g. arg:00214B50:arg0 */
+struct Obj_00214B50_a0 {
+    u8 pad_0[0x50];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x8];
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    u8 pad_5E[0xa];
+    s32 unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    u8 pad_78[0xc];
+    s32 unk_84; /* 0x84 */
+    u8 pad_88[0xc];
+    s16 unk_94; /* 0x94 */
+    s16 unk_96; /* 0x96 */
+    s16 unk_98; /* 0x98 */
+    u8 pad_9A[0x6];
+    s16 unk_A0; /* 0xa0 */
+    s16 unk_A2; /* 0xa2 */
+    s16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x2];
+};
+typedef char dbz_size_check_Obj_00214B50_a0[1 - 2 * (sizeof(Obj_00214B50_a0) != 0xa8)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:002152E0:arg0 */
+struct Obj_002152E0_a0 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002152E0_a0[1 - 2 * (sizeof(Obj_002152E0_a0) != 0x10)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00215EB0:arg0 */
+struct Obj_00215EB0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x8];
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0x22];
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0x4];
+    s32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00215EB0_a0[1 - 2 * (sizeof(Obj_00215EB0_a0) != 0x4c)];
+
+/* 0x2c bytes; used by 3 functions; e.g. arg:002163D0:arg0, arg:002164D0:arg0, arg:00216640:arg0 */
+struct Obj_002163D0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x18];
+    s16 unk_20; /* 0x20 */
+    s16 unk_22; /* 0x22 */
+    u8 pad_24[0x4];
+    f32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_002163D0_a0[1 - 2 * (sizeof(Obj_002163D0_a0) != 0x2c)];
+
+/* 0x24 bytes; used by 2 functions; e.g. arg:00216770:arg0, arg:00217D10:arg0, tbl:00469CB0:arg0 */
+struct Obj_00216770_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0xc];
+    s16 unk_20; /* 0x20 */
+    s16 unk_22; /* 0x22 */
+};
+typedef char dbz_size_check_Obj_00216770_a0[1 - 2 * (sizeof(Obj_00216770_a0) != 0x24)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00216880:arg0 */
+struct Obj_00216880_a0 {
+    u8 pad_0[0x3c];
+    f32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_00216880_a0[1 - 2 * (sizeof(Obj_00216880_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00216A60:arg0 */
+struct Obj_00216A60_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_00216A60_a0[1 - 2 * (sizeof(Obj_00216A60_a0) != 0x40)];
+
+/* 0x2c bytes; used by 10 functions; e.g. arg:00216F50:arg0, arg:00217070:arg0, arg:00217200:arg0 */
+struct Obj_00216F50_a0 {
+    s8 * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s16 unk_20; /* 0x20 */
+    s16 unk_22; /* 0x22 */
+    s16 unk_24; /* 0x24 */
+    u8 pad_26[0x2];
+    s32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_00216F50_a0[1 - 2 * (sizeof(Obj_00216F50_a0) != 0x2c)];
+
+/* 0x2c bytes; used by 4 functions; e.g. arg:00217B70:arg0, arg:00217BC0:arg0, arg:00217C50:arg0 */
+struct Obj_00217B70_a0 {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x18];
+    s16 unk_20; /* 0x20 */
+    s16 unk_22; /* 0x22 */
+    s16 unk_24; /* 0x24 */
+    u8 pad_26[0x2];
+    s32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_00217B70_a0[1 - 2 * (sizeof(Obj_00217B70_a0) != 0x2c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:00217DD0:arg1 */
+struct Obj_00217DD0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_00217DD0_a1[1 - 2 * (sizeof(Obj_00217DD0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:00217F70:arg1 */
+struct Obj_00217F70_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_00217F70_a1[1 - 2 * (sizeof(Obj_00217F70_a1) != 0x30)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:00218440:arg1, stack:001B3EA0:0x30, stack:001B3FE0:0x20 */
+struct Obj_00218440_a1 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_00218440_a1[1 - 2 * (sizeof(Obj_00218440_a1) != 0x2c)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:002186D0:arg0 */
+struct Obj_002186D0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    f32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_002186D0_a0[1 - 2 * (sizeof(Obj_002186D0_a0) != 0x44)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00218C40:arg0 */
+struct Obj_00218C40_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x18];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00218C40_a0[1 - 2 * (sizeof(Obj_00218C40_a0) != 0x20)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:0021A220:arg0, tbl:0046A414:arg0 */
+struct Obj_0021A220_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    u8 pad_C[0x8];
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+};
+typedef char dbz_size_check_Obj_0021A220_a0[1 - 2 * (sizeof(Obj_0021A220_a0) != 0x18)];
+
+/* 0x58 bytes; used by 4 functions; e.g. arg:0021A500:arg0, arg:0021A620:arg0, arg:0021A7D0:arg0 */
+struct Obj_0021A500_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+    u8 pad_38[0x8];
+    Resource * unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x8];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x2];
+    s16 unk_54; /* 0x54 */
+    s16 unk_56; /* 0x56 */
+};
+typedef char dbz_size_check_Obj_0021A500_a0[1 - 2 * (sizeof(Obj_0021A500_a0) != 0x58)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0021AFE0:arg1, stack:001D6770:0x80, stack:001DA5C0:0x80 */
+struct Obj_0021AFE0_a1 {
+    CharacterShotControl * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0021AFE0_a1[1 - 2 * (sizeof(Obj_0021AFE0_a1) != 0x20)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:0021B7A0:arg0 */
+struct Obj_0021B7A0_a0 {
+    u8 pad_0[0x30];
+    RenderNode * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_0021B7A0_a0[1 - 2 * (sizeof(Obj_0021B7A0_a0) != 0x38)];
+
+/* 0x34 bytes; used by 2 functions; e.g. arg:0021C080:arg0, arg:0023AB60:arg1[0x4]>0x30 */
+struct Obj_0021C080_a0 {
+    u8 pad_0[0x28];
+    s8 * unk_28; /* 0x28 */
+    s8 * unk_2C; /* 0x2c */
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0021C080_a0[1 - 2 * (sizeof(Obj_0021C080_a0) != 0x34)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:0021C080:arg1 */
+struct Obj_0021C080_a1 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    u8 unk_10; /* 0x10 */
+    u8 unk_11; /* 0x11 */
+    u8 unk_12; /* 0x12 */
+    u8 unk_13; /* 0x13 */
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_0021C080_a1[1 - 2 * (sizeof(Obj_0021C080_a1) != 0x18)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:0021C250:arg0, ret:0021C250 */
+struct Obj_0021C250_a0 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_Obj_0021C250_a0[1 - 2 * (sizeof(Obj_0021C250_a0) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:0021C250:arg1 */
+struct Obj_0021C250_a1 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_Obj_0021C250_a1[1 - 2 * (sizeof(Obj_0021C250_a1) != 0x4)];
+
+/* 0x20 bytes; used by 5 functions; e.g. ret:0021C3E0 */
+struct Obj_0021C3E0_ret {
+    u8 pad_0[0x10];
+    s16 unk_10; /* 0x10 */
+    u8 pad_12[0x8];
+    s16 unk_1A; /* 0x1a */
+    u8 pad_1C[0x2];
+    s16 unk_1E; /* 0x1e */
+};
+typedef char dbz_size_check_Obj_0021C3E0_ret[1 - 2 * (sizeof(Obj_0021C3E0_ret) != 0x20)];
+
+/* 0x60 bytes; used by 14 functions; e.g. ret:0021C400 */
+struct Obj_0021C400_ret {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x4];
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x4];
+    u32 unk_20; /* 0x20 */
+    u8 pad_24[0x10];
+    f32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x10];
+    u16 unk_4C; /* 0x4c */
+    s16 unk_4E; /* 0x4e */
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+    s16 unk_54; /* 0x54 */
+    s16 unk_56; /* 0x56 */
+    s16 unk_58; /* 0x58 */
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    s16 unk_5E; /* 0x5e */
+};
+typedef char dbz_size_check_Obj_0021C400_ret[1 - 2 * (sizeof(Obj_0021C400_ret) != 0x60)];
+
+/* 0xf4 bytes; used by 7 functions; e.g. ret:0021C430 */
+struct Obj_0021C430_ret {
+    u8 pad_0[0x2];
+    s16 unk_2; /* 0x2 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    u32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x26];
+    s16 unk_42; /* 0x42 */
+    u8 pad_44[0xa4];
+    s32 unk_E8; /* 0xe8 */
+    f32 unk_EC; /* 0xec */
+    f32 unk_F0; /* 0xf0 */
+};
+typedef char dbz_size_check_Obj_0021C430_ret[1 - 2 * (sizeof(Obj_0021C430_ret) != 0xf4)];
+
+/* 0x38 bytes; used by 11 functions; e.g. arg:0021DCF0:arg0, arg:0021E250:arg0, arg:0021E420:arg0 */
+struct Obj_0021DCF0_a0 {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    u8 pad_C[0x4];
+    s16 unk_10; /* 0x10 */
+    u8 pad_12[0x2];
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    f32 unk_1C; /* 0x1c */
+    f32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    f32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_0021DCF0_a0[1 - 2 * (sizeof(Obj_0021DCF0_a0) != 0x38)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0021F0E0:arg0 */
+struct Obj_0021F0E0_a0 {
+    u8 pad_0[0x30];
+    Obj_0021DCF0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0021F0E0_a0[1 - 2 * (sizeof(Obj_0021F0E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0021F3A0:arg0 */
+struct Obj_0021F3A0_a0 {
+    u8 pad_0[0x30];
+    Obj_0021DCF0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0021F3A0_a0[1 - 2 * (sizeof(Obj_0021F3A0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00221110:arg0 */
+struct Obj_00221110_a0 {
+    u8 pad_0[0x30];
+    Obj_0021DCF0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00221110_a0[1 - 2 * (sizeof(Obj_00221110_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002214B0:arg0 */
+struct Obj_002214B0_a0 {
+    u8 pad_0[0x30];
+    Obj_0021DCF0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002214B0_a0[1 - 2 * (sizeof(Obj_002214B0_a0) != 0x34)];
+
+/* 0x28 bytes; used by 1 functions; e.g. arg:00221E10:arg0 */
+struct Obj_00221E10_a0 {
+    u8 pad_0[0xa];
+    s16 unk_A; /* 0xa */
+    u8 pad_C[0x4];
+    s16 unk_10; /* 0x10 */
+    u8 pad_12[0x2];
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    f32 unk_1C; /* 0x1c */
+    u8 pad_20[0x4];
+    f32 unk_24; /* 0x24 */
+};
+typedef char dbz_size_check_Obj_00221E10_a0[1 - 2 * (sizeof(Obj_00221E10_a0) != 0x28)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:00222280:arg0 */
+struct Obj_00222280_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x2];
+    s16 unk_3A; /* 0x3a */
+    u8 pad_3C[0x10];
+    f32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s32 unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_00222280_a0[1 - 2 * (sizeof(Obj_00222280_a0) != 0x60)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00222440:arg0 */
+struct Obj_00222440_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s16 unk_38; /* 0x38 */
+    s16 unk_3A; /* 0x3a */
+    u8 pad_3C[0x10];
+    s32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s32 unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_00222440_a0[1 - 2 * (sizeof(Obj_00222440_a0) != 0x68)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002228F0:arg0 */
+struct Obj_002228F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x14];
+    f32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s32 unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_002228F0_a0[1 - 2 * (sizeof(Obj_002228F0_a0) != 0x60)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:00222A90:arg0 */
+struct Obj_00222A90_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    u8 pad_34[0x18];
+    f32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_00222A90_a0[1 - 2 * (sizeof(Obj_00222A90_a0) != 0x54)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00222BF0:arg0 */
+struct Obj_00222BF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s16 unk_38; /* 0x38 */
+    s16 unk_3A; /* 0x3a */
+    u8 pad_3C[0x8];
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s32 unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_00222BF0_a0[1 - 2 * (sizeof(Obj_00222BF0_a0) != 0x68)];
+
+/* 0x68 bytes; used by 2 functions; e.g. arg:00223660:arg0, arg:00223DA0:arg0, tbl:0046A540:arg0 */
+struct Obj_00223660_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s16 unk_38; /* 0x38 */
+    s16 unk_3A; /* 0x3a */
+    u8 pad_3C[0x8];
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    f32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s32 unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_00223660_a0[1 - 2 * (sizeof(Obj_00223660_a0) != 0x68)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002238B0:arg0 */
+struct Obj_002238B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s16 unk_38; /* 0x38 */
+    s16 unk_3A; /* 0x3a */
+    u8 pad_3C[0x10];
+    f32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s32 unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_002238B0_a0[1 - 2 * (sizeof(Obj_002238B0_a0) != 0x60)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:00224680:arg0 */
+struct Obj_00224680_a0 {
+    u8 pad_0[0x28];
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_00224680_a0[1 - 2 * (sizeof(Obj_00224680_a0) != 0x30)];
+
+/* 0x7 bytes; used by 1 functions; e.g. arg:00224BB0:arg0 */
+struct Obj_00224BB0_a0 {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+    s8 unk_4; /* 0x4 */
+    s8 unk_5; /* 0x5 */
+    s8 unk_6; /* 0x6 */
+};
+typedef char dbz_size_check_Obj_00224BB0_a0[1 - 2 * (sizeof(Obj_00224BB0_a0) != 0x7)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:002253B0:arg0 */
+struct Obj_002253B0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_002253B0_a0[1 - 2 * (sizeof(Obj_002253B0_a0) != 0x8)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:00225600:arg0, tbl:0046A69C:arg0 */
+struct Obj_00225600_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_00225600_a0[1 - 2 * (sizeof(Obj_00225600_a0) != 0x8)];
+
+/* 0xc bytes; used by 6 functions; e.g. arg:002259D0:arg0, arg:00225AC0:arg0, arg:00225D40:arg0 */
+struct Obj_002259D0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Obj_002259D0_a0[1 - 2 * (sizeof(Obj_002259D0_a0) != 0xc)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:0022BF80:arg0, proven:Obj_0022BF80_a0 */
+struct Obj_0022BF80_a0 {
+    QueryRenderAnimation * unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_0022BF80_a0[1 - 2 * (sizeof(Obj_0022BF80_a0) != 0x14)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:0022BFF0:arg0, arg:002599C0:arg0>0x48 */
+struct Obj_0022BFF0_a0 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x8];
+    s8 * unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_Obj_0022BFF0_a0[1 - 2 * (sizeof(Obj_0022BFF0_a0) != 0x1c)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:002300E0:arg0, g:00470570>0x0[0x2020]>0x1b80 */
+struct Obj_002300E0_a0 {
+    s16 unk_0; /* 0x0 */
+    s16 unk_2; /* 0x2 */
+    u8 pad_4[0x2];
+    s8 unk_6; /* 0x6 */
+    u8 unk_7; /* 0x7 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_002300E0_a0[1 - 2 * (sizeof(Obj_002300E0_a0) != 0x18)];
+
+/* 0x1354 bytes; used by 1 functions; e.g. arg:002359F0:arg0 */
+struct Obj_002359F0_a0 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+};
+typedef char dbz_size_check_Obj_002359F0_a0[1 - 2 * (sizeof(Obj_002359F0_a0) != 0x1354)];
+
+/* 0x1358 bytes; used by 1 functions; e.g. arg:00235BE0:arg0 */
+struct Obj_00235BE0_a0 {
+    u8 pad_0[0xcac];
+    s16 unk_CAC; /* 0xcac */
+    u8 pad_CAE[0x6a2];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+};
+typedef char dbz_size_check_Obj_00235BE0_a0[1 - 2 * (sizeof(Obj_00235BE0_a0) != 0x1358)];
+
+/* 0x7 bytes; used by 1 functions; e.g. arg:00236020:arg0 */
+struct Obj_00236020_a0 {
+    u8 pad_0[0x6];
+    s8 unk_6; /* 0x6 */
+};
+typedef char dbz_size_check_Obj_00236020_a0[1 - 2 * (sizeof(Obj_00236020_a0) != 0x7)];
+
+/* 0x152 bytes; used by 1 functions; e.g. arg:00236640:arg0 */
+struct Obj_00236640_a0 {
+    u8 pad_0[0x150];
+    s16 unk_150; /* 0x150 */
+};
+typedef char dbz_size_check_Obj_00236640_a0[1 - 2 * (sizeof(Obj_00236640_a0) != 0x152)];
+
+/* 0x28 bytes; used by 2 functions; e.g. arg:00237AE0:arg0, arg:00237E00:arg0, tbl:0046ABDC:arg0 */
+struct Obj_00237AE0_a0 {
+    f32 unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    RenderNode * unk_10; /* 0x10 */
+    u8 pad_14[0xc];
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+};
+typedef char dbz_size_check_Obj_00237AE0_a0[1 - 2 * (sizeof(Obj_00237AE0_a0) != 0x28)];
+
+/* 0x2c bytes; used by 3 functions; e.g. arg:00237BB0:arg0, arg:00237EC0:arg0, arg:002380F0:arg0 */
+struct Obj_00237BB0_a0 {
+    f32 unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    RenderNode * unk_10; /* 0x10 */
+    u8 pad_14[0xc];
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_00237BB0_a0[1 - 2 * (sizeof(Obj_00237BB0_a0) != 0x2c)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00238200:arg0 */
+struct Obj_00238200_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00238200_a0[1 - 2 * (sizeof(Obj_00238200_a0) != 0x38)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:00238340:arg0 */
+struct Obj_00238340_a0 {
+    u8 pad_0[0x3c];
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_00238340_a0[1 - 2 * (sizeof(Obj_00238340_a0) != 0x48)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:002383D0:arg0 */
+struct Obj_002383D0_a0 {
+    u8 pad_0[0x30];
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    u8 pad_38[0x4];
+    s32 unk_3C; /* 0x3c */
+    s8 * unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_002383D0_a0[1 - 2 * (sizeof(Obj_002383D0_a0) != 0x44)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00239110:arg0 */
+struct Obj_00239110_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00239110_a0[1 - 2 * (sizeof(Obj_00239110_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00239200:arg0 */
+struct Obj_00239200_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00239200_a0[1 - 2 * (sizeof(Obj_00239200_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002392F0:arg0 */
+struct Obj_002392F0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002392F0_a0[1 - 2 * (sizeof(Obj_002392F0_a0) != 0x34)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:002393E0:arg0 */
+struct Obj_002393E0_a0 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x10];
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_002393E0_a0[1 - 2 * (sizeof(Obj_002393E0_a0) != 0x50)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:00239480:arg0 */
+struct Obj_00239480_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    f32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0xc];
+    s8 * unk_48; /* 0x48 */
+    s8 * unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_00239480_a0[1 - 2 * (sizeof(Obj_00239480_a0) != 0x50)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:00239720:arg0 */
+struct Obj_00239720_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    f32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0xc];
+    s8 * unk_48; /* 0x48 */
+    s8 * unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_00239720_a0[1 - 2 * (sizeof(Obj_00239720_a0) != 0x50)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:00239920:arg0 */
+struct Obj_00239920_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    f32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0xc];
+    s8 * unk_48; /* 0x48 */
+    s8 * unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_00239920_a0[1 - 2 * (sizeof(Obj_00239920_a0) != 0x50)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00239CC0:arg0 */
+struct Obj_00239CC0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00239CC0_a0[1 - 2 * (sizeof(Obj_00239CC0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00239DA0:arg0 */
+struct Obj_00239DA0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00239DA0_a0[1 - 2 * (sizeof(Obj_00239DA0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00239E80:arg0 */
+struct Obj_00239E80_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00239E80_a0[1 - 2 * (sizeof(Obj_00239E80_a0) != 0x34)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:00239F60:arg0 */
+struct Obj_00239F60_a0 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x14];
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_00239F60_a0[1 - 2 * (sizeof(Obj_00239F60_a0) != 0x54)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0023A000:arg0 */
+struct Obj_0023A000_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x10];
+    Render * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0023A000_a0[1 - 2 * (sizeof(Obj_0023A000_a0) != 0x20)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:0023A150:arg0 */
+struct Obj_0023A150_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    f32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x18];
+    s8 * unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_0023A150_a0[1 - 2 * (sizeof(Obj_0023A150_a0) != 0x54)];
+
+/* 0x58 bytes; used by 1 functions; e.g. arg:0023A240:arg0 */
+struct Obj_0023A240_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    f32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x14];
+    s8 * unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+};
+typedef char dbz_size_check_Obj_0023A240_a0[1 - 2 * (sizeof(Obj_0023A240_a0) != 0x58)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:0023A3B0:arg0 */
+struct Obj_0023A3B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    f32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x14];
+    s8 * unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_0023A3B0_a0[1 - 2 * (sizeof(Obj_0023A3B0_a0) != 0x54)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:0023AB60:arg1, arg:0023AB60:arg1[0x4] */
+struct Obj_0023AB60_a1 {
+    u8 pad_0[0x30];
+    Obj_0021C080_a0 * unk_30; /* 0x30 */
+    u8 pad_34[0x1c];
+    s8 * unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_0023AB60_a1[1 - 2 * (sizeof(Obj_0023AB60_a1) != 0x54)];
+
+/* 0x80 bytes; used by 28 functions; e.g. arg:0023AB60:arg2, ret:0021C620 */
+struct Obj_0023AB60_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    f32 unk_28; /* 0x28 */
+    f32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    f32 unk_40; /* 0x40 */
+    u8 pad_44[0x8];
+    u16 unk_4C; /* 0x4c */
+    s16 unk_4E; /* 0x4e */
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+    s16 unk_54; /* 0x54 */
+    s16 unk_56; /* 0x56 */
+    s16 unk_58; /* 0x58 */
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    s16 unk_5E; /* 0x5e */
+    f32 unk_60; /* 0x60 */
+    f32 unk_64; /* 0x64 */
+    f32 unk_68; /* 0x68 */
+    f32 unk_6C; /* 0x6c */
+    f32 unk_70; /* 0x70 */
+    f32 unk_74; /* 0x74 */
+    f32 unk_78; /* 0x78 */
+    f32 unk_7C; /* 0x7c */
+};
+typedef char dbz_size_check_Obj_0023AB60_a2[1 - 2 * (sizeof(Obj_0023AB60_a2) != 0x80)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:0023BBE0:arg1, stack:0023C690:0xd0 */
+struct Obj_0023BBE0_a1 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_0023BBE0_a1[1 - 2 * (sizeof(Obj_0023BBE0_a1) != 0x14)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:0023BBE0:arg2, stack:0023C690:0xf0 */
+struct Obj_0023BBE0_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_0023BBE0_a2[1 - 2 * (sizeof(Obj_0023BBE0_a2) != 0x10)];
+
+/* 0x40 bytes; used by 6 functions; e.g. arg:0023F3F0:arg0, arg:002538E0:arg1, arg:00253A50:arg1 */
+struct Obj_0023F3F0_a0 {
+    f32 unk_0; /* 0x0 */
+    u8 pad_4[0x1c];
+    f32 unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    f32 unk_28; /* 0x28 */
+    u8 pad_2C[0x4];
+    s32 unk_30; /* 0x30 */
+    s16 unk_34; /* 0x34 */
+    s16 unk_36; /* 0x36 */
+    s8 unk_38; /* 0x38 */
+    u8 pad_39[0x7];
+};
+typedef char dbz_size_check_Obj_0023F3F0_a0[1 - 2 * (sizeof(Obj_0023F3F0_a0) != 0x40)];
+
+/* 0x14 bytes; used by 8 functions; e.g. arg:0023F3F0:arg2, arg:00253600:arg0, arg:00253690:arg0 */
+struct Obj_0023F3F0_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    Obj_00253490_a0 * unk_8; /* 0x8 */
+    Obj_00253490_a0 * unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_0023F3F0_a2[1 - 2 * (sizeof(Obj_0023F3F0_a2) != 0x14)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:00241280:arg0, stack:002410D0:0x30 */
+struct Obj_00241280_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x8];
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0x2];
+    s16 unk_20; /* 0x20 */
+    s16 unk_22; /* 0x22 */
+    s16 unk_24; /* 0x24 */
+    u8 pad_26[0xa];
+};
+typedef char dbz_size_check_Obj_00241280_a0[1 - 2 * (sizeof(Obj_00241280_a0) != 0x30)];
+
+/* 0x38c bytes; used by 20 functions; e.g. ret:00243DC0, g:0046FE48>0x0[0x1a4] */
+struct Obj_00243DC0_ret {
+    File * unk_0; /* 0x0 */
+    File_50 * unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x180];
+    s32 unk_194; /* 0x194 */
+    s32 unk_198; /* 0x198 */
+    s32 unk_19C; /* 0x19c */
+    s32 unk_1A0; /* 0x1a0 */
+    u8 pad_1A4[0x1a4];
+    Resource_a1 * unk_348; /* 0x348 */
+    u8 pad_34C[0x3c];
+    Descriptor * unk_388; /* 0x388 */
+};
+typedef char dbz_size_check_Obj_00243DC0_ret[1 - 2 * (sizeof(Obj_00243DC0_ret) != 0x38c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:00243DE0:arg1, stack:001CB380:0x10, stack:001CB3E0:0x10 */
+struct Obj_00243DE0_a1 {
+    s128 unk_0; /* 0x0 */
+    s128 unk_10; /* 0x10 */
+    s128 unk_20; /* 0x20 */
+};
+typedef char dbz_size_check_Obj_00243DE0_a1[1 - 2 * (sizeof(Obj_00243DE0_a1) != 0x30)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:00244660:arg0 */
+struct Obj_00244660_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    f32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_00244660_a0[1 - 2 * (sizeof(Obj_00244660_a0) != 0x48)];
+
+/* 0x14 bytes; used by 6 functions; e.g. ret:00246CA0 */
+struct Obj_00246CA0_ret {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_00246CA0_ret[1 - 2 * (sizeof(Obj_00246CA0_ret) != 0x14)];
+
+/* 0x1354 bytes; used by 1 functions; e.g. arg:00246D50:arg0 */
+struct Obj_00246D50_a0 {
+    u8 pad_0[0xb9c];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x7b0];
+    s32 unk_1350; /* 0x1350 */
+};
+typedef char dbz_size_check_Obj_00246D50_a0[1 - 2 * (sizeof(Obj_00246D50_a0) != 0x1354)];
+
+/* 0x1354 bytes; used by 1 functions; e.g. arg:00246EB0:arg0 */
+struct Obj_00246EB0_a0 {
+    u8 pad_0[0xb9c];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x7b0];
+    s32 unk_1350; /* 0x1350 */
+};
+typedef char dbz_size_check_Obj_00246EB0_a0[1 - 2 * (sizeof(Obj_00246EB0_a0) != 0x1354)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:00247770:arg0 */
+struct Obj_00247770_a0 {
+    u8 pad_0[0x38];
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_00247770_a0[1 - 2 * (sizeof(Obj_00247770_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002477C0:arg0 */
+struct Obj_002477C0_a0 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002477C0_a0[1 - 2 * (sizeof(Obj_002477C0_a0) != 0x3c)];
+
+/* 0x58 bytes; used by 1 functions; e.g. arg:00247E00:arg0 */
+struct Obj_00247E00_a0 {
+    u8 pad_0[0x38];
+    s8 * unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    f32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x8];
+    s32 unk_50; /* 0x50 */
+    s8 * unk_54; /* 0x54 */
+};
+typedef char dbz_size_check_Obj_00247E00_a0[1 - 2 * (sizeof(Obj_00247E00_a0) != 0x58)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:00247F70:arg0 */
+struct Obj_00247F70_a0 {
+    u8 pad_0[0x38];
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x10];
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_00247F70_a0[1 - 2 * (sizeof(Obj_00247F70_a0) != 0x50)];
+
+/* 0x1354 bytes; used by 2 functions; e.g. arg:00248640:arg1, arg:00248910:arg1, stack:00248640:0x60>0x0 */
+struct Obj_00248640_a1 {
+    u8 pad_0[0xb70];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x30];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x7a8];
+    s32 unk_1350; /* 0x1350 */
+};
+typedef char dbz_size_check_Obj_00248640_a1[1 - 2 * (sizeof(Obj_00248640_a1) != 0x1354)];
+
+/* 0xec bytes; used by 17 functions; e.g. arg:00248E00:arg3, arg:00249100:arg3, arg:002499A0:arg3 */
+struct Obj_00248E00_a3 {
+    u8 pad_0[0x10];
+    s16 unk_10; /* 0x10 */
+    u8 pad_12[0x8];
+    s16 unk_1A; /* 0x1a */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x8];
+    f32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s16 unk_30; /* 0x30 */
+    u8 pad_32[0x4];
+    s16 unk_36; /* 0x36 */
+    u8 pad_38[0x20];
+    s16 unk_58; /* 0x58 */
+    u8 pad_5A[0x4];
+    s16 unk_5E; /* 0x5e */
+    u8 pad_60[0x4];
+    s16 unk_64; /* 0x64 */
+    u8 pad_66[0x4];
+    s16 unk_6A; /* 0x6a */
+    u8 pad_6C[0x22];
+    s16 unk_8E; /* 0x8e */
+    u8 pad_90[0x6];
+    s16 unk_96; /* 0x96 */
+    u8 pad_98[0x34];
+    s32 unk_CC; /* 0xcc */
+    u8 pad_D0[0x10];
+    s16 unk_E0; /* 0xe0 */
+    u8 pad_E2[0x6];
+    u32 unk_E8; /* 0xe8 */
+};
+typedef char dbz_size_check_Obj_00248E00_a3[1 - 2 * (sizeof(Obj_00248E00_a3) != 0xec)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:002499A0:arg0, stack:0024A8F0:0x50, stack:0024FB20:0x50 */
+struct Obj_002499A0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002499A0_a0[1 - 2 * (sizeof(Obj_002499A0_a0) != 0x10)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00249B00:arg0 */
+struct Obj_00249B00_a0 {
+    u8 pad_0[0x34];
+    s16 unk_34; /* 0x34 */
+    s16 unk_36; /* 0x36 */
+    s8 * unk_38; /* 0x38 */
+    s8 * unk_3C; /* 0x3c */
+    u8 pad_40[0x4];
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00249B00_a0[1 - 2 * (sizeof(Obj_00249B00_a0) != 0x4c)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00249D50:arg0 */
+struct Obj_00249D50_a0 {
+    u8 pad_0[0x6];
+    s16 unk_6; /* 0x6 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00249D50_a0[1 - 2 * (sizeof(Obj_00249D50_a0) != 0x10)];
+
+/* 0x60 bytes; used by 3 functions; e.g. arg:00249F50:arg0, arg:0024A680:arg0, arg:0024AA00:arg0 */
+struct Obj_00249F50_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0xc];
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_00249F50_a0[1 - 2 * (sizeof(Obj_00249F50_a0) != 0x60)];
+
+/* 0x60 bytes; used by 3 functions; e.g. arg:0024A0B0:arg0, arg:0024A760:arg0, arg:0024ACE0:arg0 */
+struct Obj_0024A0B0_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    Character4 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x24];
+    f32 unk_34; /* 0x34 */
+    u8 pad_38[0xc];
+    s8 * unk_44; /* 0x44 */
+    u8 pad_48[0x4];
+    f32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+    s8 * unk_54; /* 0x54 */
+    s8 * unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_0024A0B0_a0[1 - 2 * (sizeof(Obj_0024A0B0_a0) != 0x60)];
+
+/* 0x5c bytes; used by 3 functions; e.g. arg:0024A350:arg0, arg:0024A8A0:arg0, arg:0024B260:arg0 */
+struct Obj_0024A350_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    u8 pad_C[0x34];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x8];
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_Obj_0024A350_a0[1 - 2 * (sizeof(Obj_0024A350_a0) != 0x5c)];
+
+/* 0x60 bytes; used by 3 functions; e.g. arg:0024A440:arg0, arg:0024A8F0:arg0, arg:0024B2B0:arg0 */
+struct Obj_0024A440_a0 {
+    u8 pad_0[0x4];
+    s16 unk_4; /* 0x4 */
+    u8 pad_6[0x2];
+    Character2 * unk_8; /* 0x8 */
+    Obj_00248E00_a3 * unk_C; /* 0xc */
+    u8 pad_10[0x24];
+    f32 unk_34; /* 0x34 */
+    u8 pad_38[0x8];
+    s32 unk_40; /* 0x40 */
+    Resource * unk_44; /* 0x44 */
+    u8 pad_48[0x4];
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    Resource * unk_54; /* 0x54 */
+    Resource * unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_0024A440_a0[1 - 2 * (sizeof(Obj_0024A440_a0) != 0x60)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:0024B6A0:arg0 */
+struct Obj_0024B6A0_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_0024B6A0_a0[1 - 2 * (sizeof(Obj_0024B6A0_a0) != 0x4c)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:0024B810:arg0 */
+struct Obj_0024B810_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    u8 pad_6[0x2];
+    s8 * unk_8; /* 0x8 */
+    u8 pad_C[0x38];
+    s8 * unk_44; /* 0x44 */
+    s8 * unk_48; /* 0x48 */
+    u8 pad_4C[0x4];
+    f32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_0024B810_a0[1 - 2 * (sizeof(Obj_0024B810_a0) != 0x54)];
+
+/* 0x60 bytes; used by 11 functions; e.g. arg:0024BAB0:arg0, arg:0024C250:arg0, arg:0024C900:arg0 */
+struct Obj_0024BAB0_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    u8 pad_C[0x34];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_0024BAB0_a0[1 - 2 * (sizeof(Obj_0024BAB0_a0) != 0x60)];
+
+/* 0x60 bytes; used by 11 functions; e.g. arg:0024BBA0:arg0, arg:0024C2C0:arg0, arg:0024C950:arg0 */
+struct Obj_0024BBA0_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    Character2 * unk_8; /* 0x8 */
+    Obj_00248E00_a3 * unk_C; /* 0xc */
+    u8 pad_10[0x4];
+    f32 unk_14; /* 0x14 */
+    u8 pad_18[0x18];
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    Resource * unk_44; /* 0x44 */
+    Resource * unk_48; /* 0x48 */
+    Resource * unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    Resource * unk_54; /* 0x54 */
+    Resource * unk_58; /* 0x58 */
+    Resource * unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_0024BBA0_a0[1 - 2 * (sizeof(Obj_0024BBA0_a0) != 0x60)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:0024BE30:arg0 */
+struct Obj_0024BE30_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x38];
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_0024BE30_a0[1 - 2 * (sizeof(Obj_0024BE30_a0) != 0x50)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:0024BFA0:arg0, stack:0024BFA0:0x6c>0x0 */
+struct Obj_0024BFA0_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x38];
+    s8 * unk_48; /* 0x48 */
+    s8 * unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_0024BFA0_a0[1 - 2 * (sizeof(Obj_0024BFA0_a0) != 0x50)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:0024C4E0:arg0 */
+struct Obj_0024C4E0_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    s32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_0024C4E0_a0[1 - 2 * (sizeof(Obj_0024C4E0_a0) != 0x48)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:0024C610:arg0, stack:0024C610:0x4c>0x0 */
+struct Obj_0024C610_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    s8 * unk_44; /* 0x44 */
+    u8 pad_48[0x4];
+    s32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_0024C610_a0[1 - 2 * (sizeof(Obj_0024C610_a0) != 0x54)];
+
+/* 0x5c bytes; used by 2 functions; e.g. arg:0024CB00:arg0, arg:0024CDD0:arg0 */
+struct Obj_0024CB00_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    u8 pad_6[0x2];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x44];
+    Resource * unk_54; /* 0x54 */
+    s8 * unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_Obj_0024CB00_a0[1 - 2 * (sizeof(Obj_0024CB00_a0) != 0x5c)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:0024CC60:arg0 */
+struct Obj_0024CC60_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x44];
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_Obj_0024CC60_a0[1 - 2 * (sizeof(Obj_0024CC60_a0) != 0x5c)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:0024D4C0:arg0 */
+struct Obj_0024D4C0_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    u8 pad_6[0x2];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x44];
+    f32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_0024D4C0_a0[1 - 2 * (sizeof(Obj_0024D4C0_a0) != 0x60)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:0024DB10:arg0, stack:0024DB10:0xec>0x0 */
+struct Obj_0024DB10_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x44];
+    f32 unk_54; /* 0x54 */
+    s8 * unk_58; /* 0x58 */
+    s8 * unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_0024DB10_a0[1 - 2 * (sizeof(Obj_0024DB10_a0) != 0x60)];
+
+/* 0x58 bytes; used by 1 functions; e.g. arg:0024E440:arg0, proven:Obj_0024E440_a0 */
+struct Obj_0024E440_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x44];
+    s32 unk_54; /* 0x54 */
+};
+typedef char dbz_size_check_Obj_0024E440_a0[1 - 2 * (sizeof(Obj_0024E440_a0) != 0x58)];
+
+/* 0x58 bytes; used by 1 functions; e.g. arg:0024E4D0:arg0, stack:0024E4D0:0x6c>0x0 */
+struct Obj_0024E4D0_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x24];
+    f32 unk_34; /* 0x34 */
+    u8 pad_38[0x1c];
+    s8 * unk_54; /* 0x54 */
+};
+typedef char dbz_size_check_Obj_0024E4D0_a0[1 - 2 * (sizeof(Obj_0024E4D0_a0) != 0x58)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:0024E910:arg0 */
+struct Obj_0024E910_a0 {
+    u8 pad_0[0x4];
+    s16 unk_4; /* 0x4 */
+    u8 pad_6[0x2];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_0024E910_a0[1 - 2 * (sizeof(Obj_0024E910_a0) != 0x4c)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:0024ECE0:arg0, stack:0024ECE0:0x6c>0x0 */
+struct Obj_0024ECE0_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    s8 * unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_0024ECE0_a0[1 - 2 * (sizeof(Obj_0024ECE0_a0) != 0x48)];
+
+/* 0x58 bytes; used by 1 functions; e.g. arg:0024F150:arg0 */
+struct Obj_0024F150_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x44];
+    Resource * unk_54; /* 0x54 */
+};
+typedef char dbz_size_check_Obj_0024F150_a0[1 - 2 * (sizeof(Obj_0024F150_a0) != 0x58)];
+
+/* 0x58 bytes; used by 1 functions; e.g. arg:0024F260:arg0, stack:0024F260:0x6c>0x0 */
+struct Obj_0024F260_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x44];
+    s8 * unk_54; /* 0x54 */
+};
+typedef char dbz_size_check_Obj_0024F260_a0[1 - 2 * (sizeof(Obj_0024F260_a0) != 0x58)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:0024F6B0:arg0 */
+struct Obj_0024F6B0_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    s32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_0024F6B0_a0[1 - 2 * (sizeof(Obj_0024F6B0_a0) != 0x48)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:0024F7F0:arg0, stack:0024F7F0:0x7c>0x0 */
+struct Obj_0024F7F0_a0 {
+    u8 pad_0[0x4];
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    s8 * unk_44; /* 0x44 */
+    u8 pad_48[0x4];
+    f32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_0024F7F0_a0[1 - 2 * (sizeof(Obj_0024F7F0_a0) != 0x54)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:0024FC50:arg0 */
+struct Obj_0024FC50_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_0024FC50_a0[1 - 2 * (sizeof(Obj_0024FC50_a0) != 0x4c)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:0024FEA0:arg0, stack:0024FEA0:0xec>0x0 */
+struct Obj_0024FEA0_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    s8 * unk_44; /* 0x44 */
+    s8 * unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_0024FEA0_a0[1 - 2 * (sizeof(Obj_0024FEA0_a0) != 0x4c)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:002507B0:arg0 */
+struct Obj_002507B0_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    u8 pad_6[0x2];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    f32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_002507B0_a0[1 - 2 * (sizeof(Obj_002507B0_a0) != 0x50)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:00250DC0:arg0, stack:00250DC0:0xec>0x0 */
+struct Obj_00250DC0_a0 {
+    f32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    u8 pad_10[0x34];
+    f32 unk_44; /* 0x44 */
+    s8 * unk_48; /* 0x48 */
+    s8 * unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_00250DC0_a0[1 - 2 * (sizeof(Obj_00250DC0_a0) != 0x50)];
+
+/* 0x68 bytes; used by 28 functions; e.g. arg:002518B0:arg0, g:0046FE54>0x0 */
+struct Obj_002518B0_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x48];
+    Resource * unk_5C; /* 0x5c */
+    s16 unk_60; /* 0x60 */
+    s16 unk_62; /* 0x62 */
+    s16 unk_64; /* 0x64 */
+    u8 pad_66[0x2];
+};
+typedef char dbz_size_check_Obj_002518B0_a0[1 - 2 * (sizeof(Obj_002518B0_a0) != 0x68)];
+
+/* 0xd0 bytes; used by 4 functions; e.g. arg:00251A60:arg0, arg:00251C20:arg0>0xc, arg:00251DA0:arg0>0xc */
+struct Obj_00251A60_a0 {
+    u8 pad_0[0x4];
+    s16 unk_4; /* 0x4 */
+    u8 pad_6[0x2];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s16 unk_10; /* 0x10 */
+    u8 pad_12[0x1a];
+    s32 unk_2C; /* 0x2c */
+    u8 pad_30[0x40];
+    s16 unk_70; /* 0x70 */
+    s16 unk_72; /* 0x72 */
+    s16 unk_74; /* 0x74 */
+    s16 unk_76; /* 0x76 */
+    s16 unk_78; /* 0x78 */
+    s16 unk_7A; /* 0x7a */
+    s16 unk_7C; /* 0x7c */
+    s16 unk_7E; /* 0x7e */
+    u8 pad_80[0x2];
+    s16 unk_82; /* 0x82 */
+    s16 unk_84; /* 0x84 */
+    s16 unk_86; /* 0x86 */
+    s32 unk_88; /* 0x88 */
+    s16 unk_8C; /* 0x8c */
+    s16 unk_8E; /* 0x8e */
+    s16 unk_90; /* 0x90 */
+    s16 unk_92; /* 0x92 */
+    s16 unk_94; /* 0x94 */
+    s16 unk_96; /* 0x96 */
+    s16 unk_98; /* 0x98 */
+    s16 unk_9A; /* 0x9a */
+    s16 unk_9C; /* 0x9c */
+    s16 unk_9E; /* 0x9e */
+    s16 unk_A0; /* 0xa0 */
+    s16 unk_A2; /* 0xa2 */
+    s32 unk_A4; /* 0xa4 */
+    s32 unk_A8; /* 0xa8 */
+    u8 pad_AC[0x20];
+    f32 unk_CC; /* 0xcc */
+};
+typedef char dbz_size_check_Obj_00251A60_a0[1 - 2 * (sizeof(Obj_00251A60_a0) != 0xd0)];
+
+/* 0x40 bytes; used by 3 functions; e.g. arg:00251C20:arg0, arg:00251DA0:arg0, arg:00251F30:arg0 */
+struct Obj_00251C20_a0 {
+    s32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    Character4 * unk_8; /* 0x8 */
+    Obj_00251A60_a0 * unk_C; /* 0xc */
+    u8 pad_10[0x14];
+    f32 unk_24; /* 0x24 */
+    u8 pad_28[0x18];
+};
+typedef char dbz_size_check_Obj_00251C20_a0[1 - 2 * (sizeof(Obj_00251C20_a0) != 0x40)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002523B0:arg0 */
+struct Obj_002523B0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002523B0_a0[1 - 2 * (sizeof(Obj_002523B0_a0) != 0x34)];
+
+/* 0x30 bytes; used by 11 functions; e.g. arg:00252D00:arg1, arg:00252D50:arg1, arg:00252E20:arg1 */
+struct Obj_00252D00_a1 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_00252D00_a1[1 - 2 * (sizeof(Obj_00252D00_a1) != 0x30)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:00253320:arg0, stack:002538E0:0x40, stack:00253A50:0x40 */
+struct Obj_00253320_a0 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x24];
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    u8 pad_40[0x20];
+};
+typedef char dbz_size_check_Obj_00253320_a0[1 - 2 * (sizeof(Obj_00253320_a0) != 0x60)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00253320:arg1 */
+struct Obj_00253320_a1 {
+    u8 pad_0[0x20];
+    f32 unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    f32 unk_28; /* 0x28 */
+    f32 unk_2C; /* 0x2c */
+    Render * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00253320_a1[1 - 2 * (sizeof(Obj_00253320_a1) != 0x34)];
+
+/* 0x18 bytes; used by 9 functions; e.g. arg:00253490:arg0, arg:0023F3F0:arg2>0x8, arg:00253600:arg0>0x8 */
+struct Obj_00253490_a0 {
+    s8 * unk_0; /* 0x0 */
+    Resource_a1 * unk_4; /* 0x4 */
+    Resource_a1 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+    s8 unk_14; /* 0x14 */
+    u8 pad_15[0x3];
+};
+typedef char dbz_size_check_Obj_00253490_a0[1 - 2 * (sizeof(Obj_00253490_a0) != 0x18)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:00253690:arg2, stack:00237BB0:0x40, stack:00237EC0:0x40 */
+struct Obj_00253690_a2 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+};
+typedef char dbz_size_check_Obj_00253690_a2[1 - 2 * (sizeof(Obj_00253690_a2) != 0xc)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00254100:arg0 */
+struct Obj_00254100_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00254100_a0[1 - 2 * (sizeof(Obj_00254100_a0) != 0x10)];
+
+/* 0x24 bytes; used by 1 functions; e.g. arg:002543B0:arg0 */
+struct Obj_002543B0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x1c];
+    s16 unk_20; /* 0x20 */
+    u8 pad_22[0x2];
+};
+typedef char dbz_size_check_Obj_002543B0_a0[1 - 2 * (sizeof(Obj_002543B0_a0) != 0x24)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:002544A0:arg0 */
+struct Obj_002544A0_a0 {
+    u8 pad_0[0x30];
+    f32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    f32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_002544A0_a0[1 - 2 * (sizeof(Obj_002544A0_a0) != 0x50)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002545E0:arg0 */
+struct Obj_002545E0_a0 {
+    u8 pad_0[0x34];
+    RenderNode * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002545E0_a0[1 - 2 * (sizeof(Obj_002545E0_a0) != 0x38)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00254650:arg0 */
+struct Obj_00254650_a0 {
+    u8 pad_0[0x34];
+    RenderNode * unk_34; /* 0x34 */
+    u8 pad_38[0x10];
+    RenderNode * unk_48; /* 0x48 */
+    RenderNode * unk_4C; /* 0x4c */
+    u8 pad_50[0x10];
+    RenderNode * unk_60; /* 0x60 */
+    RenderNode * unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_00254650_a0[1 - 2 * (sizeof(Obj_00254650_a0) != 0x68)];
+
+/* 0x64 bytes; used by 1 functions; e.g. arg:002547A0:arg0 */
+struct Obj_002547A0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    u8 pad_38[0x28];
+    RenderNode * unk_60; /* 0x60 */
+};
+typedef char dbz_size_check_Obj_002547A0_a0[1 - 2 * (sizeof(Obj_002547A0_a0) != 0x64)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:00254970:arg0 */
+struct Obj_00254970_a0 {
+    u8 pad_0[0x34];
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    RenderNode * unk_3C; /* 0x3c */
+    RenderNode * unk_40; /* 0x40 */
+    RenderNode * unk_44; /* 0x44 */
+    RenderNode * unk_48; /* 0x48 */
+    RenderNode * unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_00254970_a0[1 - 2 * (sizeof(Obj_00254970_a0) != 0x50)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00254AC0:arg0 */
+struct Obj_00254AC0_a0 {
+    u8 pad_0[0x34];
+    RenderNode * unk_34; /* 0x34 */
+    u8 pad_38[0x28];
+    RenderNode * unk_60; /* 0x60 */
+    RenderNode * unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_00254AC0_a0[1 - 2 * (sizeof(Obj_00254AC0_a0) != 0x68)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00254B50:arg0 */
+struct Obj_00254B50_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00254B50_a0[1 - 2 * (sizeof(Obj_00254B50_a0) != 0x34)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:00254CD0:arg0 */
+struct Obj_00254CD0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_00254CD0_a0[1 - 2 * (sizeof(Obj_00254CD0_a0) != 0x3c)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00254DB0:arg0 */
+struct Obj_00254DB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    u8 pad_40[0x4];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0x8];
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+    u8 pad_54[0xe];
+    s16 unk_62; /* 0x62 */
+    s16 unk_64; /* 0x64 */
+    u8 pad_66[0x2];
+};
+typedef char dbz_size_check_Obj_00254DB0_a0[1 - 2 * (sizeof(Obj_00254DB0_a0) != 0x68)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00255610:arg0 */
+struct Obj_00255610_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0xe];
+    s16 unk_4A; /* 0x4a */
+    s16 unk_4C; /* 0x4c */
+    s16 unk_4E; /* 0x4e */
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x10];
+    s16 unk_62; /* 0x62 */
+    s16 unk_64; /* 0x64 */
+    u8 pad_66[0x2];
+};
+typedef char dbz_size_check_Obj_00255610_a0[1 - 2 * (sizeof(Obj_00255610_a0) != 0x68)];
+
+/* 0x64 bytes; used by 1 functions; e.g. arg:002559B0:arg0 */
+struct Obj_002559B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    f32 unk_40; /* 0x40 */
+    u8 pad_44[0x4];
+    u16 unk_48; /* 0x48 */
+    u16 unk_4A; /* 0x4a */
+    u16 unk_4C; /* 0x4c */
+    u16 unk_4E; /* 0x4e */
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x10];
+    s16 unk_62; /* 0x62 */
+};
+typedef char dbz_size_check_Obj_002559B0_a0[1 - 2 * (sizeof(Obj_002559B0_a0) != 0x64)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:00255E10:arg0 */
+struct Obj_00255E10_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x14];
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+};
+typedef char dbz_size_check_Obj_00255E10_a0[1 - 2 * (sizeof(Obj_00255E10_a0) != 0x54)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:002569E0:arg0, arg:00256BF0:arg0>0x30, arg:00256D50:arg0>0x30 */
+struct Obj_002569E0_a0 {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002569E0_a0[1 - 2 * (sizeof(Obj_002569E0_a0) != 0x10)];
+
+/* 0x58 bytes; used by 1 functions; e.g. arg:00256BF0:arg0 */
+struct Obj_00256BF0_a0 {
+    u8 pad_0[0x30];
+    Obj_002569E0_a0 * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    u8 pad_3C[0x18];
+    RenderNode * unk_54; /* 0x54 */
+};
+typedef char dbz_size_check_Obj_00256BF0_a0[1 - 2 * (sizeof(Obj_00256BF0_a0) != 0x58)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:00256D50:arg0 */
+struct Obj_00256D50_a0 {
+    u8 pad_0[0x30];
+    Obj_002569E0_a0 * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_00256D50_a0[1 - 2 * (sizeof(Obj_00256D50_a0) != 0x3c)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00256EB0:arg0 */
+struct Obj_00256EB0_a0 {
+    u8 pad_0[0x34];
+    RenderNode * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00256EB0_a0[1 - 2 * (sizeof(Obj_00256EB0_a0) != 0x38)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00256F80:arg0 */
+struct Obj_00256F80_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00256F80_a0[1 - 2 * (sizeof(Obj_00256F80_a0) != 0x34)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002570A0:arg0 */
+struct Obj_002570A0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x4];
+    f32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002570A0_a0[1 - 2 * (sizeof(Obj_002570A0_a0) != 0x40)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:002573F0:arg0 */
+struct Obj_002573F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    u8 pad_40[0x4];
+    f32 unk_44; /* 0x44 */
+    u8 pad_48[0x10];
+    f32 unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+    u8 pad_60[0x4];
+    s16 unk_64; /* 0x64 */
+    s16 unk_66; /* 0x66 */
+};
+typedef char dbz_size_check_Obj_002573F0_a0[1 - 2 * (sizeof(Obj_002573F0_a0) != 0x68)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:00257860:arg0 */
+struct Obj_00257860_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x4];
+    f32 unk_3C; /* 0x3c */
+    f32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_00257860_a0[1 - 2 * (sizeof(Obj_00257860_a0) != 0x44)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00257BC0:arg0 */
+struct Obj_00257BC0_a0 {
+    u8 pad_0[0x34];
+    RenderNode * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00257BC0_a0[1 - 2 * (sizeof(Obj_00257BC0_a0) != 0x38)];
+
+/* 0x64 bytes; used by 1 functions; e.g. arg:00257C30:arg0 */
+struct Obj_00257C30_a0 {
+    u8 pad_0[0x34];
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    RenderNode * unk_3C; /* 0x3c */
+    RenderNode * unk_40; /* 0x40 */
+    RenderNode * unk_44; /* 0x44 */
+    u8 pad_48[0x18];
+    RenderNode * unk_60; /* 0x60 */
+};
+typedef char dbz_size_check_Obj_00257C30_a0[1 - 2 * (sizeof(Obj_00257C30_a0) != 0x64)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:00257CE0:arg0 */
+struct Obj_00257CE0_a0 {
+    u8 pad_0[0x34];
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    RenderNode * unk_3C; /* 0x3c */
+    RenderNode * unk_40; /* 0x40 */
+    RenderNode * unk_44; /* 0x44 */
+    RenderNode * unk_48; /* 0x48 */
+    RenderNode * unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_00257CE0_a0[1 - 2 * (sizeof(Obj_00257CE0_a0) != 0x50)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00257DA0:arg0 */
+struct Obj_00257DA0_a0 {
+    u8 pad_0[0x34];
+    RenderNode * unk_34; /* 0x34 */
+    u8 pad_38[0x28];
+    RenderNode * unk_60; /* 0x60 */
+    RenderNode * unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_00257DA0_a0[1 - 2 * (sizeof(Obj_00257DA0_a0) != 0x68)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00257E30:arg0 */
+struct Obj_00257E30_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00257E30_a0[1 - 2 * (sizeof(Obj_00257E30_a0) != 0x34)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:00257FB0:arg0 */
+struct Obj_00257FB0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_00257FB0_a0[1 - 2 * (sizeof(Obj_00257FB0_a0) != 0x3c)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:00258090:arg0 */
+struct Obj_00258090_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x14];
+    s16 unk_50; /* 0x50 */
+    u8 pad_52[0x2];
+};
+typedef char dbz_size_check_Obj_00258090_a0[1 - 2 * (sizeof(Obj_00258090_a0) != 0x54)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00258310:arg0 */
+struct Obj_00258310_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    f32 unk_40; /* 0x40 */
+    u8 pad_44[0x6];
+    u16 unk_4A; /* 0x4a */
+    u16 unk_4C; /* 0x4c */
+    u16 unk_4E; /* 0x4e */
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+    u8 pad_54[0x10];
+    s16 unk_64; /* 0x64 */
+    u8 pad_66[0x2];
+};
+typedef char dbz_size_check_Obj_00258310_a0[1 - 2 * (sizeof(Obj_00258310_a0) != 0x68)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:002587F0:arg0 */
+struct Obj_002587F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    u8 pad_40[0x10];
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+};
+typedef char dbz_size_check_Obj_002587F0_a0[1 - 2 * (sizeof(Obj_002587F0_a0) != 0x54)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:00258AC0:arg0 */
+struct Obj_00258AC0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    RenderNode * unk_3C; /* 0x3c */
+    u8 pad_40[0x14];
+    RenderNode * unk_54; /* 0x54 */
+    RenderNode * unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_Obj_00258AC0_a0[1 - 2 * (sizeof(Obj_00258AC0_a0) != 0x5c)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00258C20:arg0 */
+struct Obj_00258C20_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00258C20_a0[1 - 2 * (sizeof(Obj_00258C20_a0) != 0x34)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00258E80:arg0 */
+struct Obj_00258E80_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x28];
+    s32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_00258E80_a0[1 - 2 * (sizeof(Obj_00258E80_a0) != 0x68)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:00258F80:arg0 */
+struct Obj_00258F80_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x28];
+    s32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_00258F80_a0[1 - 2 * (sizeof(Obj_00258F80_a0) != 0x68)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:002591E0:arg0 */
+struct Obj_002591E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    f32 unk_40; /* 0x40 */
+    u8 pad_44[0x14];
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_002591E0_a0[1 - 2 * (sizeof(Obj_002591E0_a0) != 0x68)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:002596A0:arg0 */
+struct Obj_002596A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    u8 pad_40[0x24];
+    s32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_002596A0_a0[1 - 2 * (sizeof(Obj_002596A0_a0) != 0x68)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00259920:arg0 */
+struct Obj_00259920_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00259920_a0[1 - 2 * (sizeof(Obj_00259920_a0) != 0x34)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:002599C0:arg0 */
+struct Obj_002599C0_a0 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    u8 pad_40[0x4];
+    s32 unk_44; /* 0x44 */
+    Obj_0022BFF0_a0 * unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_002599C0_a0[1 - 2 * (sizeof(Obj_002599C0_a0) != 0x4c)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00259B70:arg0 */
+struct Obj_00259B70_a0 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00259B70_a0[1 - 2 * (sizeof(Obj_00259B70_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00259BB0:arg0 */
+struct Obj_00259BB0_a0 {
+    u8 pad_0[0x30];
+    f32 unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00259BB0_a0[1 - 2 * (sizeof(Obj_00259BB0_a0) != 0x38)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:0025ABC0:arg1, arg:0025B1D0:arg1, tbl:00449F6C:arg1 */
+struct Obj_0025ABC0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025ABC0_a1[1 - 2 * (sizeof(Obj_0025ABC0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:0025AC60:arg1, arg:0025ACA0:arg1, proven:Obj_0025AC60_a1 */
+struct Obj_0025AC60_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025AC60_a1[1 - 2 * (sizeof(Obj_0025AC60_a1) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:0025ACD0:arg1, arg:0025AD50:arg1, tbl:00449F3C:arg1 */
+struct Obj_0025ACD0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025ACD0_a1[1 - 2 * (sizeof(Obj_0025ACD0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:0025AE10:arg1, arg:0025AEC0:arg1, tbl:00449F30:arg1 */
+struct Obj_0025AE10_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025AE10_a1[1 - 2 * (sizeof(Obj_0025AE10_a1) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:0025AF40:arg1, arg:0025AFB0:arg1, tbl:00449F24:arg1 */
+struct Obj_0025AF40_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025AF40_a1[1 - 2 * (sizeof(Obj_0025AF40_a1) != 0x30)];
+
+/* 0x58 bytes; used by 3 functions; e.g. arg:0025B340:arg0, arg:0025B4D0:arg0, arg:0025B8F0:arg0 */
+struct Obj_0025B340_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    Shot_78 * unk_8; /* 0x8 */
+    u8 pad_C[0xc];
+    s8 * unk_18; /* 0x18 */
+    u8 pad_1C[0x3c];
+};
+typedef char dbz_size_check_Obj_0025B340_a0[1 - 2 * (sizeof(Obj_0025B340_a0) != 0x58)];
+
+/* 0x58 bytes; used by 3 functions; e.g. arg:0025B6D0:arg0, arg:0025B790:arg0, arg:0025B840:arg0 */
+struct Obj_0025B6D0_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s8 * unk_8; /* 0x8 */
+    u8 pad_C[0x14];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x34];
+};
+typedef char dbz_size_check_Obj_0025B6D0_a0[1 - 2 * (sizeof(Obj_0025B6D0_a0) != 0x58)];
+
+/* 0x1358 bytes; used by 1 functions; e.g. arg:0025BAC0:arg0, lvar:0025BAC0:0x38, stack:0025BAC0:0x38>0x0 */
+struct Obj_0025BAC0_a0 {
+    u8 pad_0[0x1354];
+    s32 unk_1354; /* 0x1354 */
+};
+typedef char dbz_size_check_Obj_0025BAC0_a0[1 - 2 * (sizeof(Obj_0025BAC0_a0) != 0x1358)];
+
+/* 0x9c bytes; used by 1 functions; e.g. arg:0025BAC0:arg1, lvar:0025BAC0:0x48, stack:0025BAC0:0x48>0x0 */
+struct Obj_0025BAC0_a1 {
+    u8 pad_0[0x52];
+    s16 unk_52; /* 0x52 */
+    s16 unk_54; /* 0x54 */
+    s16 unk_56; /* 0x56 */
+    s16 unk_58; /* 0x58 */
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    s16 unk_5E; /* 0x5e */
+    f32 unk_60; /* 0x60 */
+    f32 unk_64; /* 0x64 */
+    s32 unk_68; /* 0x68 */
+    s32 unk_6C; /* 0x6c */
+    u8 pad_70[0x4];
+    s32 unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+    s32 unk_7C; /* 0x7c */
+    s32 unk_80; /* 0x80 */
+    s32 unk_84; /* 0x84 */
+    s32 unk_88; /* 0x88 */
+    s32 unk_8C; /* 0x8c */
+    s32 unk_90; /* 0x90 */
+    s32 unk_94; /* 0x94 */
+    s32 unk_98; /* 0x98 */
+};
+typedef char dbz_size_check_Obj_0025BAC0_a1[1 - 2 * (sizeof(Obj_0025BAC0_a1) != 0x9c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0025BD40:arg0, stack:00243BD0:0xf0, stack:00245A80:0x30 */
+struct Obj_0025BD40_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    u8 pad_18[0x8];
+};
+typedef char dbz_size_check_Obj_0025BD40_a0[1 - 2 * (sizeof(Obj_0025BD40_a0) != 0x20)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0025D740:arg0 */
+struct Obj_0025D740_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0025D740_a0[1 - 2 * (sizeof(Obj_0025D740_a0) != 0x3c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025D810:arg1 */
+struct Obj_0025D810_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025D810_a1[1 - 2 * (sizeof(Obj_0025D810_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025D8D0:arg1 */
+struct Obj_0025D8D0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025D8D0_a1[1 - 2 * (sizeof(Obj_0025D8D0_a1) != 0x30)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0025D980:arg0 */
+struct Obj_0025D980_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0025D980_a0[1 - 2 * (sizeof(Obj_0025D980_a0) != 0x34)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025DA10:arg1 */
+struct Obj_0025DA10_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025DA10_a1[1 - 2 * (sizeof(Obj_0025DA10_a1) != 0x30)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:0025DA80:arg1 */
+struct Obj_0025DA80_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+    u8 pad_30[0x10];
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_0025DA80_a1[1 - 2 * (sizeof(Obj_0025DA80_a1) != 0x44)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:0025DAC0:arg1 */
+struct Obj_0025DAC0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+    u8 pad_30[0x10];
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_0025DAC0_a1[1 - 2 * (sizeof(Obj_0025DAC0_a1) != 0x44)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:0025DB00:arg1 */
+struct Obj_0025DB00_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+    u8 pad_30[0x10];
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_0025DB00_a1[1 - 2 * (sizeof(Obj_0025DB00_a1) != 0x44)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025DB40:arg1 */
+struct Obj_0025DB40_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025DB40_a1[1 - 2 * (sizeof(Obj_0025DB40_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025DB70:arg1 */
+struct Obj_0025DB70_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025DB70_a1[1 - 2 * (sizeof(Obj_0025DB70_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025DBA0:arg1 */
+struct Obj_0025DBA0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025DBA0_a1[1 - 2 * (sizeof(Obj_0025DBA0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025DC00:arg1 */
+struct Obj_0025DC00_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025DC00_a1[1 - 2 * (sizeof(Obj_0025DC00_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025DC50:arg1 */
+struct Obj_0025DC50_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025DC50_a1[1 - 2 * (sizeof(Obj_0025DC50_a1) != 0x30)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:0025DCA0:arg0 */
+struct Obj_0025DCA0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_0025DCA0_a0[1 - 2 * (sizeof(Obj_0025DCA0_a0) != 0x4c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025DDD0:arg1 */
+struct Obj_0025DDD0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025DDD0_a1[1 - 2 * (sizeof(Obj_0025DDD0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025DED0:arg1 */
+struct Obj_0025DED0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025DED0_a1[1 - 2 * (sizeof(Obj_0025DED0_a1) != 0x30)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:0025DF20:arg0 */
+struct Obj_0025DF20_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_0025DF20_a0[1 - 2 * (sizeof(Obj_0025DF20_a0) != 0x4c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025E050:arg1 */
+struct Obj_0025E050_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025E050_a1[1 - 2 * (sizeof(Obj_0025E050_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025E150:arg1 */
+struct Obj_0025E150_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025E150_a1[1 - 2 * (sizeof(Obj_0025E150_a1) != 0x30)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0025E1A0:arg0 */
+struct Obj_0025E1A0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0025E1A0_a0[1 - 2 * (sizeof(Obj_0025E1A0_a0) != 0x3c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025E270:arg1 */
+struct Obj_0025E270_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025E270_a1[1 - 2 * (sizeof(Obj_0025E270_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025E350:arg1 */
+struct Obj_0025E350_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025E350_a1[1 - 2 * (sizeof(Obj_0025E350_a1) != 0x30)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0025E3A0:arg0 */
+struct Obj_0025E3A0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0025E3A0_a0[1 - 2 * (sizeof(Obj_0025E3A0_a0) != 0x3c)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:0025E470:arg1, arg:0025E6A0:arg1, tbl:00449FEC:arg1 */
+struct Obj_0025E470_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025E470_a1[1 - 2 * (sizeof(Obj_0025E470_a1) != 0x30)];
+
+/* 0x29 bytes; used by 1 functions; e.g. arg:0025E530:arg0 */
+struct Obj_0025E530_a0 {
+    u8 pad_0[0x28];
+    s8 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_0025E530_a0[1 - 2 * (sizeof(Obj_0025E530_a0) != 0x29)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0025E5A0:arg0 */
+struct Obj_0025E5A0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0025E5A0_a0[1 - 2 * (sizeof(Obj_0025E5A0_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0025E760:arg0 */
+struct Obj_0025E760_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0025E760_a0[1 - 2 * (sizeof(Obj_0025E760_a0) != 0x3c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025E830:arg1 */
+struct Obj_0025E830_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025E830_a1[1 - 2 * (sizeof(Obj_0025E830_a1) != 0x30)];
+
+/* 0x29 bytes; used by 1 functions; e.g. arg:0025E8F0:arg0 */
+struct Obj_0025E8F0_a0 {
+    u8 pad_0[0x28];
+    s8 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_0025E8F0_a0[1 - 2 * (sizeof(Obj_0025E8F0_a0) != 0x29)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0025E960:arg0 */
+struct Obj_0025E960_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0025E960_a0[1 - 2 * (sizeof(Obj_0025E960_a0) != 0x3c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025EA30:arg1 */
+struct Obj_0025EA30_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025EA30_a1[1 - 2 * (sizeof(Obj_0025EA30_a1) != 0x30)];
+
+/* 0x29 bytes; used by 1 functions; e.g. arg:0025EAF0:arg0 */
+struct Obj_0025EAF0_a0 {
+    u8 pad_0[0x28];
+    s8 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_0025EAF0_a0[1 - 2 * (sizeof(Obj_0025EAF0_a0) != 0x29)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0025EB60:arg0 */
+struct Obj_0025EB60_a0 {
+    u8 pad_0[0x34];
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0025EB60_a0[1 - 2 * (sizeof(Obj_0025EB60_a0) != 0x40)];
+
+/* 0x30 bytes; used by 25 functions; e.g. arg:0025ED90:arg1, arg:0025EEE0:arg1, arg:0025F0C0:arg1 */
+struct Obj_0025ED90_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025ED90_a1[1 - 2 * (sizeof(Obj_0025ED90_a1) != 0x30)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0025EE10:arg0 */
+struct Obj_0025EE10_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x16];
+    s8 unk_2A; /* 0x2a */
+    u8 pad_2B[0x1];
+    f32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0025EE10_a0[1 - 2 * (sizeof(Obj_0025EE10_a0) != 0x34)];
+
+/* 0x34 bytes; used by 5 functions; e.g. arg:0025EEE0:arg0, arg:0025F0C0:arg0, arg:0025F230:arg0 */
+struct Obj_0025EEE0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x16];
+    s8 unk_2A; /* 0x2a */
+    s8 unk_2B; /* 0x2b */
+    f32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0025EEE0_a0[1 - 2 * (sizeof(Obj_0025EEE0_a0) != 0x34)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:0025F050:arg0 */
+struct Obj_0025F050_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x16];
+    s8 unk_2A; /* 0x2a */
+    s8 unk_2B; /* 0x2b */
+};
+typedef char dbz_size_check_Obj_0025F050_a0[1 - 2 * (sizeof(Obj_0025F050_a0) != 0x2c)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0025F160:arg0 */
+struct Obj_0025F160_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x16];
+    s8 unk_2A; /* 0x2a */
+    u8 pad_2B[0x1];
+    f32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0025F160_a0[1 - 2 * (sizeof(Obj_0025F160_a0) != 0x34)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:0025F3A0:arg0 */
+struct Obj_0025F3A0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x16];
+    s8 unk_2A; /* 0x2a */
+    s8 unk_2B; /* 0x2b */
+};
+typedef char dbz_size_check_Obj_0025F3A0_a0[1 - 2 * (sizeof(Obj_0025F3A0_a0) != 0x2c)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0025F4B0:arg0 */
+struct Obj_0025F4B0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x16];
+    s8 unk_2A; /* 0x2a */
+    u8 pad_2B[0x1];
+    f32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0025F4B0_a0[1 - 2 * (sizeof(Obj_0025F4B0_a0) != 0x34)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025F6F0:arg1 */
+struct Obj_0025F6F0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025F6F0_a1[1 - 2 * (sizeof(Obj_0025F6F0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025F900:arg1, proven:Obj_0025F900_a1 */
+struct Obj_0025F900_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025F900_a1[1 - 2 * (sizeof(Obj_0025F900_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025F930:arg1 */
+struct Obj_0025F930_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025F930_a1[1 - 2 * (sizeof(Obj_0025F930_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025F960:arg1 */
+struct Obj_0025F960_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025F960_a1[1 - 2 * (sizeof(Obj_0025F960_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025F990:arg1, proven:Obj_0025F990_a1 */
+struct Obj_0025F990_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025F990_a1[1 - 2 * (sizeof(Obj_0025F990_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0025F9C0:arg1, proven:Obj_0025F9C0_a1 */
+struct Obj_0025F9C0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_0025F9C0_a1[1 - 2 * (sizeof(Obj_0025F9C0_a1) != 0x30)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:0025FA60:arg0 */
+struct Obj_0025FA60_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x14];
+    s8 unk_28; /* 0x28 */
+    u8 pad_29[0x3];
+};
+typedef char dbz_size_check_Obj_0025FA60_a0[1 - 2 * (sizeof(Obj_0025FA60_a0) != 0x2c)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:0025FAC0:arg0, tbl:00449C18:arg0 */
+struct Obj_0025FAC0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x14];
+    s8 unk_28; /* 0x28 */
+    u8 pad_29[0x3];
+};
+typedef char dbz_size_check_Obj_0025FAC0_a0[1 - 2 * (sizeof(Obj_0025FAC0_a0) != 0x2c)];
+
+/* 0x30 bytes; used by 8 functions; e.g. arg:002600B0:arg1, arg:00260160:arg1, arg:002601A0:arg1 */
+struct Obj_002600B0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002600B0_a1[1 - 2 * (sizeof(Obj_002600B0_a1) != 0x30)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:00260210:arg0 */
+struct Obj_00260210_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x14];
+    s8 unk_28; /* 0x28 */
+    u8 pad_29[0x3];
+};
+typedef char dbz_size_check_Obj_00260210_a0[1 - 2 * (sizeof(Obj_00260210_a0) != 0x2c)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:00260320:arg0 */
+struct Obj_00260320_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x24];
+    s8 unk_28; /* 0x28 */
+    u8 pad_29[0x3];
+};
+typedef char dbz_size_check_Obj_00260320_a0[1 - 2 * (sizeof(Obj_00260320_a0) != 0x2c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002605C0:arg1 */
+struct Obj_002605C0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002605C0_a1[1 - 2 * (sizeof(Obj_002605C0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:00260690:arg1 */
+struct Obj_00260690_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_00260690_a1[1 - 2 * (sizeof(Obj_00260690_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:00260770:arg1 */
+struct Obj_00260770_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_00260770_a1[1 - 2 * (sizeof(Obj_00260770_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002607F0:arg1 */
+struct Obj_002607F0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002607F0_a1[1 - 2 * (sizeof(Obj_002607F0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:00260870:arg1 */
+struct Obj_00260870_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_00260870_a1[1 - 2 * (sizeof(Obj_00260870_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:00260940:arg1 */
+struct Obj_00260940_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_00260940_a1[1 - 2 * (sizeof(Obj_00260940_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002609D0:arg1 */
+struct Obj_002609D0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002609D0_a1[1 - 2 * (sizeof(Obj_002609D0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:00260A30:arg1 */
+struct Obj_00260A30_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_00260A30_a1[1 - 2 * (sizeof(Obj_00260A30_a1) != 0x30)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00264480:arg0 */
+struct Obj_00264480_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    RenderNode * unk_3C; /* 0x3c */
+    u8 pad_40[0x4];
+    s32 unk_44; /* 0x44 */
+    u16 unk_48; /* 0x48 */
+    u8 pad_4A[0x2];
+};
+typedef char dbz_size_check_Obj_00264480_a0[1 - 2 * (sizeof(Obj_00264480_a0) != 0x4c)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00264610:arg0 */
+struct Obj_00264610_a0 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_00264610_a0[1 - 2 * (sizeof(Obj_00264610_a0) != 0x40)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00264700:arg0 */
+struct Obj_00264700_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    u8 pad_40[0x4];
+    f32 unk_44; /* 0x44 */
+    u16 unk_48; /* 0x48 */
+    u8 pad_4A[0x2];
+};
+typedef char dbz_size_check_Obj_00264700_a0[1 - 2 * (sizeof(Obj_00264700_a0) != 0x4c)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00264960:arg0 */
+struct Obj_00264960_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_00264960_a0[1 - 2 * (sizeof(Obj_00264960_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00264A80:arg0 */
+struct Obj_00264A80_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s8 * unk_38; /* 0x38 */
+    RenderNode * unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_00264A80_a0[1 - 2 * (sizeof(Obj_00264A80_a0) != 0x40)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00264C20:arg0 */
+struct Obj_00264C20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    u8 pad_40[0x8];
+    u16 unk_48; /* 0x48 */
+    u16 unk_4A; /* 0x4a */
+};
+typedef char dbz_size_check_Obj_00264C20_a0[1 - 2 * (sizeof(Obj_00264C20_a0) != 0x4c)];
+
+/* 0x4c bytes; used by 4 functions; e.g. arg:00265020:arg0, arg:00265420:arg0, arg:002655F0:arg0 */
+struct Obj_00265020_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    RenderNode * unk_C; /* 0xc */
+    RenderNode * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    RenderNode * unk_20; /* 0x20 */
+    RenderNode * unk_24; /* 0x24 */
+    RenderNode * unk_28; /* 0x28 */
+    u8 pad_2C[0x4];
+    u8 unk_30; /* 0x30 */
+    u8 unk_31; /* 0x31 */
+    u16 unk_32; /* 0x32 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00265020_a0[1 - 2 * (sizeof(Obj_00265020_a0) != 0x4c)];
+
+/* 0x50 bytes; used by 2 functions; e.g. arg:00265700:arg0, arg:00265B40:arg0>0x34 */
+struct Obj_00265700_a0 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    u8 pad_2C[0x14];
+    f32 unk_40; /* 0x40 */
+    u8 pad_44[0x8];
+    Obj_002C04B0_a0 * unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_00265700_a0[1 - 2 * (sizeof(Obj_00265700_a0) != 0x50)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00265B40:arg0 */
+struct Obj_00265B40_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    Obj_00265700_a0 * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00265B40_a0[1 - 2 * (sizeof(Obj_00265B40_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00265BF0:arg0 */
+struct Obj_00265BF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s8 * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00265BF0_a0[1 - 2 * (sizeof(Obj_00265BF0_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00266070:arg0 */
+struct Obj_00266070_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s8 * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00266070_a0[1 - 2 * (sizeof(Obj_00266070_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00266150:arg0 */
+struct Obj_00266150_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s8 * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00266150_a0[1 - 2 * (sizeof(Obj_00266150_a0) != 0x38)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:002661D0:arg1 */
+struct Obj_002661D0_a1 {
+    s8 * unk_0; /* 0x0 */
+    File * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_002661D0_a1[1 - 2 * (sizeof(Obj_002661D0_a1) != 0x8)];
+
+/* 0xac bytes; used by 3 functions; e.g. arg:00266390:arg0, arg:00267090:arg0, arg:00267910:arg0>0x30 */
+struct Obj_00266390_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x30];
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    u8 pad_5C[0x1c];
+    s32 unk_78; /* 0x78 */
+    s32 unk_7C; /* 0x7c */
+    s32 unk_80; /* 0x80 */
+    s32 unk_84; /* 0x84 */
+    s32 unk_88; /* 0x88 */
+    Descriptor * unk_8C; /* 0x8c */
+    SceneEffectRender_30 * unk_90; /* 0x90 */
+    u16 unk_94; /* 0x94 */
+    u8 unk_96; /* 0x96 */
+    u8 unk_97; /* 0x97 */
+    u8 pad_98[0x1];
+    u8 unk_99; /* 0x99 */
+    u8 pad_9A[0x2];
+    f32 unk_9C; /* 0x9c */
+    f32 unk_A0; /* 0xa0 */
+    s32 unk_A4; /* 0xa4 */
+    s8 unk_A8; /* 0xa8 */
+    u8 pad_A9[0x3];
+};
+typedef char dbz_size_check_Obj_00266390_a0[1 - 2 * (sizeof(Obj_00266390_a0) != 0xac)];
+
+/* 0xa4 bytes; used by 4 functions; e.g. arg:002667D0:arg0, arg:00266CD0:arg0, arg:00267300:arg0 */
+struct Obj_002667D0_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    RenderNode * unk_10; /* 0x10 */
+    u8 pad_14[0x30];
+    RenderNode * unk_44; /* 0x44 */
+    RenderNode * unk_48; /* 0x48 */
+    RenderNode * unk_4C; /* 0x4c */
+    RenderNode * unk_50; /* 0x50 */
+    RenderNode * unk_54; /* 0x54 */
+    RenderNode * unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s32 unk_68; /* 0x68 */
+    s32 unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    RenderNode * unk_78; /* 0x78 */
+    RenderNode * unk_7C; /* 0x7c */
+    RenderNode * unk_80; /* 0x80 */
+    RenderNode * unk_84; /* 0x84 */
+    RenderNode * unk_88; /* 0x88 */
+    Descriptor * unk_8C; /* 0x8c */
+    u8 pad_90[0x4];
+    s16 unk_94; /* 0x94 */
+    u8 pad_96[0x1];
+    u8 unk_97; /* 0x97 */
+    u8 pad_98[0x1];
+    u8 unk_99; /* 0x99 */
+    u8 pad_9A[0x6];
+    s32 unk_A0; /* 0xa0 */
+};
+typedef char dbz_size_check_Obj_002667D0_a0[1 - 2 * (sizeof(Obj_002667D0_a0) != 0xa4)];
+
+/* 0xa0 bytes; used by 1 functions; e.g. arg:002668F0:arg0 */
+struct Obj_002668F0_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x44];
+    RenderNode * unk_4C; /* 0x4c */
+    RenderNode * unk_50; /* 0x50 */
+    RenderNode * unk_54; /* 0x54 */
+    RenderNode * unk_58; /* 0x58 */
+    u8 pad_5C[0x24];
+    RenderNode * unk_80; /* 0x80 */
+    RenderNode * unk_84; /* 0x84 */
+    RenderNode * unk_88; /* 0x88 */
+    u8 pad_8C[0x8];
+    s16 unk_94; /* 0x94 */
+    u8 pad_96[0x6];
+    s32 unk_9C; /* 0x9c */
+};
+typedef char dbz_size_check_Obj_002668F0_a0[1 - 2 * (sizeof(Obj_002668F0_a0) != 0xa0)];
+
+/* 0xa0 bytes; used by 1 functions; e.g. arg:00266AC0:arg0 */
+struct Obj_00266AC0_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x44];
+    RenderNode * unk_4C; /* 0x4c */
+    RenderNode * unk_50; /* 0x50 */
+    RenderNode * unk_54; /* 0x54 */
+    RenderNode * unk_58; /* 0x58 */
+    u8 pad_5C[0x20];
+    RenderNode * unk_7C; /* 0x7c */
+    RenderNode * unk_80; /* 0x80 */
+    RenderNode * unk_84; /* 0x84 */
+    RenderNode * unk_88; /* 0x88 */
+    u8 pad_8C[0x8];
+    s16 unk_94; /* 0x94 */
+    u8 pad_96[0x6];
+    s32 unk_9C; /* 0x9c */
+};
+typedef char dbz_size_check_Obj_00266AC0_a0[1 - 2 * (sizeof(Obj_00266AC0_a0) != 0xa0)];
+
+/* 0x90 bytes; used by 1 functions; e.g. arg:00266EC0:arg0 */
+struct Obj_00266EC0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x30];
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    u8 pad_5C[0x1c];
+    s32 unk_78; /* 0x78 */
+    s32 unk_7C; /* 0x7c */
+    u8 pad_80[0x8];
+    s32 unk_88; /* 0x88 */
+    s32 unk_8C; /* 0x8c */
+};
+typedef char dbz_size_check_Obj_00266EC0_a0[1 - 2 * (sizeof(Obj_00266EC0_a0) != 0x90)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00267910:arg0 */
+struct Obj_00267910_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_00266390_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00267910_a0[1 - 2 * (sizeof(Obj_00267910_a0) != 0x34)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002679F0:arg0 */
+struct Obj_002679F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002667D0_a0 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002679F0_a0[1 - 2 * (sizeof(Obj_002679F0_a0) != 0x38)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:00267E00:arg0 */
+struct Obj_00267E00_a0 {
+    u8 pad_0[0x3c];
+    s8 * unk_3C; /* 0x3c */
+    s8 * unk_40; /* 0x40 */
+    u8 pad_44[0xd];
+    u8 unk_51; /* 0x51 */
+    u8 unk_52; /* 0x52 */
+    u8 unk_53; /* 0x53 */
+};
+typedef char dbz_size_check_Obj_00267E00_a0[1 - 2 * (sizeof(Obj_00267E00_a0) != 0x54)];
+
+/* 0x56 bytes; used by 1 functions; e.g. arg:00268170:arg0 */
+struct Obj_00268170_a0 {
+    u8 pad_0[0x55];
+    u8 unk_55; /* 0x55 */
+};
+typedef char dbz_size_check_Obj_00268170_a0[1 - 2 * (sizeof(Obj_00268170_a0) != 0x56)];
+
+/* 0x58 bytes; used by 3 functions; e.g. arg:002682E0:arg0, arg:00268550:arg0, arg:00268E40:arg0>0x30 */
+struct Obj_002682E0_a0 {
+    RenderNode * unk_0; /* 0x0 */
+    RenderNode * unk_4; /* 0x4 */
+    RenderNode * unk_8; /* 0x8 */
+    RenderNode * unk_C; /* 0xc */
+    RenderNode * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    u8 pad_1C[0x10];
+    RenderNode * unk_2C; /* 0x2c */
+    RenderNode * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    RenderNode * unk_40; /* 0x40 */
+    SceneEffectRender_30 * unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    u8 unk_50; /* 0x50 */
+    s8 unk_51; /* 0x51 */
+    u8 pad_52[0x1];
+    u8 unk_53; /* 0x53 */
+    u8 pad_54[0x1];
+    u8 unk_55; /* 0x55 */
+    u8 pad_56[0x2];
+};
+typedef char dbz_size_check_Obj_002682E0_a0[1 - 2 * (sizeof(Obj_002682E0_a0) != 0x58)];
+
+/* 0x54 bytes; used by 2 functions; e.g. arg:00268860:arg0, arg:002695B0:arg0>0x30 */
+struct Obj_00268860_a0 {
+    RenderNode * unk_0; /* 0x0 */
+    RenderNode * unk_4; /* 0x4 */
+    RenderNode * unk_8; /* 0x8 */
+    RenderNode * unk_C; /* 0xc */
+    RenderNode * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    u8 pad_1C[0x10];
+    RenderNode * unk_2C; /* 0x2c */
+    RenderNode * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    RenderNode * unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0x5];
+    s8 unk_51; /* 0x51 */
+    u8 pad_52[0x2];
+};
+typedef char dbz_size_check_Obj_00268860_a0[1 - 2 * (sizeof(Obj_00268860_a0) != 0x54)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:00268A80:arg0 */
+struct Obj_00268A80_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x38];
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_00268A80_a0[1 - 2 * (sizeof(Obj_00268A80_a0) != 0x44)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00268BF0:arg0 */
+struct Obj_00268BF0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00268BF0_a0[1 - 2 * (sizeof(Obj_00268BF0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00268D00:arg0 */
+struct Obj_00268D00_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00268D00_a0[1 - 2 * (sizeof(Obj_00268D00_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00268E40:arg0 */
+struct Obj_00268E40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002682E0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00268E40_a0[1 - 2 * (sizeof(Obj_00268E40_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002693E0:arg0 */
+struct Obj_002693E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002693E0_a0[1 - 2 * (sizeof(Obj_002693E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002695B0:arg0 */
+struct Obj_002695B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_00268860_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002695B0_a0[1 - 2 * (sizeof(Obj_002695B0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00269AC0:arg0 */
+struct Obj_00269AC0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00269AC0_a0[1 - 2 * (sizeof(Obj_00269AC0_a0) != 0x34)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026A4F0:arg0 */
+struct Obj_0026A4F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026A4F0_a0[1 - 2 * (sizeof(Obj_0026A4F0_a0) != 0x20)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0026A680:arg0 */
+struct Obj_0026A680_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x8];
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0026A680_a0[1 - 2 * (sizeof(Obj_0026A680_a0) != 0x40)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0026ADC0:arg0 */
+struct Obj_0026ADC0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0026ADC0_a0[1 - 2 * (sizeof(Obj_0026ADC0_a0) != 0x34)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0026AEB0:arg0 */
+struct Obj_0026AEB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0026AEB0_a0[1 - 2 * (sizeof(Obj_0026AEB0_a0) != 0x40)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026B010:arg0 */
+struct Obj_0026B010_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026B010_a0[1 - 2 * (sizeof(Obj_0026B010_a0) != 0x20)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0026B100:arg0 */
+struct Obj_0026B100_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0026B100_a0[1 - 2 * (sizeof(Obj_0026B100_a0) != 0x40)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026B250:arg0 */
+struct Obj_0026B250_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026B250_a0[1 - 2 * (sizeof(Obj_0026B250_a0) != 0x20)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0026B310:arg0 */
+struct Obj_0026B310_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0026B310_a0[1 - 2 * (sizeof(Obj_0026B310_a0) != 0x40)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026B460:arg0 */
+struct Obj_0026B460_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026B460_a0[1 - 2 * (sizeof(Obj_0026B460_a0) != 0x20)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0026B560:arg0 */
+struct Obj_0026B560_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0026B560_a0[1 - 2 * (sizeof(Obj_0026B560_a0) != 0x40)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0026BD50:arg0 */
+struct Obj_0026BD50_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0026BD50_a0[1 - 2 * (sizeof(Obj_0026BD50_a0) != 0x34)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0026C7C0:arg0 */
+struct Obj_0026C7C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0026C7C0_a0[1 - 2 * (sizeof(Obj_0026C7C0_a0) != 0x40)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0026C910:arg0 */
+struct Obj_0026C910_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0026C910_a0[1 - 2 * (sizeof(Obj_0026C910_a0) != 0x34)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0026C9F0:arg0 */
+struct Obj_0026C9F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0026C9F0_a0[1 - 2 * (sizeof(Obj_0026C9F0_a0) != 0x40)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0026CB30:arg0 */
+struct Obj_0026CB30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0026CB30_a0[1 - 2 * (sizeof(Obj_0026CB30_a0) != 0x34)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0026CC30:arg0 */
+struct Obj_0026CC30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x18];
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0026CC30_a0[1 - 2 * (sizeof(Obj_0026CC30_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0026CD50:arg0 */
+struct Obj_0026CD50_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0026CD50_a0[1 - 2 * (sizeof(Obj_0026CD50_a0) != 0x40)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026CF80:arg0 */
+struct Obj_0026CF80_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026CF80_a0[1 - 2 * (sizeof(Obj_0026CF80_a0) != 0x20)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0026D030:arg0 */
+struct Obj_0026D030_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0026D030_a0[1 - 2 * (sizeof(Obj_0026D030_a0) != 0x40)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0026D150:arg0 */
+struct Obj_0026D150_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0026D150_a0[1 - 2 * (sizeof(Obj_0026D150_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0026D230:arg0 */
+struct Obj_0026D230_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0026D230_a0[1 - 2 * (sizeof(Obj_0026D230_a0) != 0x34)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:0026D320:arg1, g:004707FC>0x0>0x28 */
+struct Obj_0026D320_a1 {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_Obj_0026D320_a1[1 - 2 * (sizeof(Obj_0026D320_a1) != 0x1c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026E000:arg0, arg:00276CE0:arg0, stack:00276DC0:0xc0 */
+struct Obj_0026E000_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x18];
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026E000_a0[1 - 2 * (sizeof(Obj_0026E000_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026E640:arg0 */
+struct Obj_0026E640_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026E640_a0[1 - 2 * (sizeof(Obj_0026E640_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026E780:arg0 */
+struct Obj_0026E780_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026E780_a0[1 - 2 * (sizeof(Obj_0026E780_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026E950:arg0 */
+struct Obj_0026E950_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026E950_a0[1 - 2 * (sizeof(Obj_0026E950_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026EC70:arg0 */
+struct Obj_0026EC70_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026EC70_a0[1 - 2 * (sizeof(Obj_0026EC70_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026ED60:arg0 */
+struct Obj_0026ED60_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026ED60_a0[1 - 2 * (sizeof(Obj_0026ED60_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026EF00:arg0 */
+struct Obj_0026EF00_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026EF00_a0[1 - 2 * (sizeof(Obj_0026EF00_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026F670:arg0 */
+struct Obj_0026F670_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026F670_a0[1 - 2 * (sizeof(Obj_0026F670_a0) != 0x20)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0026F740:arg0 */
+struct Obj_0026F740_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0026F740_a0[1 - 2 * (sizeof(Obj_0026F740_a0) != 0x34)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026FB30:arg0 */
+struct Obj_0026FB30_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026FB30_a0[1 - 2 * (sizeof(Obj_0026FB30_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026FBB0:arg0 */
+struct Obj_0026FBB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026FBB0_a0[1 - 2 * (sizeof(Obj_0026FBB0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0026FC30:arg0 */
+struct Obj_0026FC30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0026FC30_a0[1 - 2 * (sizeof(Obj_0026FC30_a0) != 0x20)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:002702A0:arg0 */
+struct Obj_002702A0_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x3];
+    u8 unk_7; /* 0x7 */
+};
+typedef char dbz_size_check_Obj_002702A0_a0[1 - 2 * (sizeof(Obj_002702A0_a0) != 0x8)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00271080:arg0 */
+struct Obj_00271080_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00271080_a0[1 - 2 * (sizeof(Obj_00271080_a0) != 0x38)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002719D0:arg0 */
+struct Obj_002719D0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002719D0_a0[1 - 2 * (sizeof(Obj_002719D0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00271A20:arg0 */
+struct Obj_00271A20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00271A20_a0[1 - 2 * (sizeof(Obj_00271A20_a0) != 0x20)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00271AF0:arg0 */
+struct Obj_00271AF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00271AF0_a0[1 - 2 * (sizeof(Obj_00271AF0_a0) != 0x34)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00272380:arg0 */
+struct Obj_00272380_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00272380_a0[1 - 2 * (sizeof(Obj_00272380_a0) != 0x20)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00272440:arg0 */
+struct Obj_00272440_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00272440_a0[1 - 2 * (sizeof(Obj_00272440_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00272510:arg0 */
+struct Obj_00272510_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00272510_a0[1 - 2 * (sizeof(Obj_00272510_a0) != 0x34)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00272660:arg0 */
+struct Obj_00272660_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00272660_a0[1 - 2 * (sizeof(Obj_00272660_a0) != 0x20)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002730B0:arg0 */
+struct Obj_002730B0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s16 unk_C; /* 0xc */
+    u8 pad_E[0x2];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002730B0_a0[1 - 2 * (sizeof(Obj_002730B0_a0) != 0x14)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:00273AF0:arg0 */
+struct Obj_00273AF0_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s32 unk_8; /* 0x8 */
+    s16 unk_C; /* 0xc */
+    u8 pad_E[0x2];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_00273AF0_a0[1 - 2 * (sizeof(Obj_00273AF0_a0) != 0x14)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00274A00:arg0 */
+struct Obj_00274A00_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00274A00_a0[1 - 2 * (sizeof(Obj_00274A00_a0) != 0x34)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00274B40:arg0 */
+struct Obj_00274B40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00274B40_a0[1 - 2 * (sizeof(Obj_00274B40_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00274C10:arg0 */
+struct Obj_00274C10_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00274C10_a0[1 - 2 * (sizeof(Obj_00274C10_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00274E70:arg0 */
+struct Obj_00274E70_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00274E70_a0[1 - 2 * (sizeof(Obj_00274E70_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00275050:arg0 */
+struct Obj_00275050_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00275050_a0[1 - 2 * (sizeof(Obj_00275050_a0) != 0x20)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:00275230:arg0 */
+struct Obj_00275230_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x18];
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_00275230_a0[1 - 2 * (sizeof(Obj_00275230_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002759F0:arg0 */
+struct Obj_002759F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x18];
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002759F0_a0[1 - 2 * (sizeof(Obj_002759F0_a0) != 0x3c)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002763B0:arg0 */
+struct Obj_002763B0_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002763B0_a0[1 - 2 * (sizeof(Obj_002763B0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00276400:arg0 */
+struct Obj_00276400_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00276400_a0[1 - 2 * (sizeof(Obj_00276400_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00276470:arg0 */
+struct Obj_00276470_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00276470_a0[1 - 2 * (sizeof(Obj_00276470_a0) != 0x34)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00276610:arg0 */
+struct Obj_00276610_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00276610_a0[1 - 2 * (sizeof(Obj_00276610_a0) != 0x20)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00276840:arg0 */
+struct Obj_00276840_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00276840_a0[1 - 2 * (sizeof(Obj_00276840_a0) != 0x34)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002778D0:arg0 */
+struct Obj_002778D0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002778D0_a0[1 - 2 * (sizeof(Obj_002778D0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00277A90:arg0 */
+struct Obj_00277A90_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00277A90_a0[1 - 2 * (sizeof(Obj_00277A90_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00277C80:arg0 */
+struct Obj_00277C80_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00277C80_a0[1 - 2 * (sizeof(Obj_00277C80_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002782D0:arg0 */
+struct Obj_002782D0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002782D0_a0[1 - 2 * (sizeof(Obj_002782D0_a0) != 0x20)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00278490:arg0 */
+struct Obj_00278490_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00278490_a0[1 - 2 * (sizeof(Obj_00278490_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00278980:arg0 */
+struct Obj_00278980_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00278980_a0[1 - 2 * (sizeof(Obj_00278980_a0) != 0x38)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00278B00:arg0 */
+struct Obj_00278B00_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00278B00_a0[1 - 2 * (sizeof(Obj_00278B00_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00278CA0:arg0 */
+struct Obj_00278CA0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00278CA0_a0[1 - 2 * (sizeof(Obj_00278CA0_a0) != 0x20)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00278D40:arg0 */
+struct Obj_00278D40_a0 {
+    u8 pad_0[0x48];
+    s8 * unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00278D40_a0[1 - 2 * (sizeof(Obj_00278D40_a0) != 0x4c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00278EA0:arg0 */
+struct Obj_00278EA0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00278EA0_a0[1 - 2 * (sizeof(Obj_00278EA0_a0) != 0x20)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:00279010:arg0 */
+struct Obj_00279010_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_00279010_a0[1 - 2 * (sizeof(Obj_00279010_a0) != 0x3c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002793C0:arg0 */
+struct Obj_002793C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002793C0_a0[1 - 2 * (sizeof(Obj_002793C0_a0) != 0x20)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00279C80:arg0 */
+struct Obj_00279C80_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00279C80_a0[1 - 2 * (sizeof(Obj_00279C80_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00279CD0:arg0 */
+struct Obj_00279CD0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00279CD0_a0[1 - 2 * (sizeof(Obj_00279CD0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00279D30:arg0 */
+struct Obj_00279D30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00279D30_a0[1 - 2 * (sizeof(Obj_00279D30_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00279E60:arg0 */
+struct Obj_00279E60_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00279E60_a0[1 - 2 * (sizeof(Obj_00279E60_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00279FD0:arg0 */
+struct Obj_00279FD0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00279FD0_a0[1 - 2 * (sizeof(Obj_00279FD0_a0) != 0x34)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:0027A4C0:arg0 */
+struct Obj_0027A4C0_a0 {
+    s8 unk_0; /* 0x0 */
+    u8 pad_1[0x6];
+    u8 unk_7; /* 0x7 */
+    u8 pad_8[0x20];
+    s32 unk_28; /* 0x28 */
+    u8 pad_2C[0xc];
+    s8 * unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s8 * unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s8 * unk_4C; /* 0x4c */
+    s8 * unk_50; /* 0x50 */
+    u8 pad_54[0x8];
+    f32 unk_5C; /* 0x5c */
+    f32 unk_60; /* 0x60 */
+    f32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_0027A4C0_a0[1 - 2 * (sizeof(Obj_0027A4C0_a0) != 0x68)];
+
+/* 0x80 bytes; used by 2 functions; e.g. arg:0027AAE0:arg0, arg:0027D1D0:arg0>0x30 */
+struct Obj_0027AAE0_a0 {
+    s8 unk_0; /* 0x0 */
+    u8 pad_1[0x3];
+    s8 unk_4; /* 0x4 */
+    u8 pad_5[0x2];
+    u8 unk_7; /* 0x7 */
+    u8 unk_8; /* 0x8 */
+    u8 pad_9[0x1];
+    s8 unk_A; /* 0xa */
+    u8 pad_B[0x5];
+    s64 unk_10; /* 0x10 */
+    u8 pad_18[0x10];
+    Tcb * unk_28; /* 0x28 */
+    u8 pad_2C[0xc];
+    s8 * unk_38; /* 0x38 */
+    u8 pad_3C[0x8];
+    RenderNode * unk_44; /* 0x44 */
+    u8 pad_48[0xc];
+    s32 unk_54; /* 0x54 */
+    u8 pad_58[0x10];
+    s32 unk_68; /* 0x68 */
+    u8 pad_6C[0xc];
+    s32 unk_78; /* 0x78 */
+    u8 pad_7C[0x4];
+};
+typedef char dbz_size_check_Obj_0027AAE0_a0[1 - 2 * (sizeof(Obj_0027AAE0_a0) != 0x80)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0027B7E0:arg0 */
+struct Obj_0027B7E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0027B7E0_a0[1 - 2 * (sizeof(Obj_0027B7E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 4 functions; e.g. arg:0027B860:arg0, arg:0027BDF0:arg0, arg:0027C140:arg0 */
+struct Obj_0027B860_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0027B860_a0[1 - 2 * (sizeof(Obj_0027B860_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0027CB20:arg0 */
+struct Obj_0027CB20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_00282AE0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0027CB20_a0[1 - 2 * (sizeof(Obj_0027CB20_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0027CF80:arg0 */
+struct Obj_0027CF80_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0027CF80_a0[1 - 2 * (sizeof(Obj_0027CF80_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0027D1D0:arg0 */
+struct Obj_0027D1D0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_0027AAE0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0027D1D0_a0[1 - 2 * (sizeof(Obj_0027D1D0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 2 functions; e.g. arg:0027D330:arg0, arg:0027DDC0:arg0, arg:0027FE10:arg0>0x38>0x0 */
+struct Obj_0027D330_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0027D330_a0[1 - 2 * (sizeof(Obj_0027D330_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0027DAA0:arg0 */
+struct Obj_0027DAA0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0027DAA0_a0[1 - 2 * (sizeof(Obj_0027DAA0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0027DAB0:arg0 */
+struct Obj_0027DAB0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0027DAB0_a0[1 - 2 * (sizeof(Obj_0027DAB0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0027DAC0:arg0 */
+struct Obj_0027DAC0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0027DAC0_a0[1 - 2 * (sizeof(Obj_0027DAC0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0027DAE0:arg0 */
+struct Obj_0027DAE0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0027DAE0_a0[1 - 2 * (sizeof(Obj_0027DAE0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0027DAF0:arg0, arg:002EC270:arg0>0x30>0x8 */
+struct Obj_0027DAF0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0027DAF0_a0[1 - 2 * (sizeof(Obj_0027DAF0_a0) != 0x34)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0027E880:arg0 */
+struct Obj_0027E880_a0 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0027E880_a0[1 - 2 * (sizeof(Obj_0027E880_a0) != 0x3c)];
+
+/* 0x48 bytes; used by 7 functions; e.g. arg:0027E9C0:arg0, arg:0027F070:arg0>0x38, arg:0027F290:arg0>0x38 */
+struct Obj_0027E9C0_a0 {
+    s8 * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    u8 pad_C[0x2c];
+    Render * unk_38; /* 0x38 */
+    u8 pad_3C[0x1];
+    u8 unk_3D; /* 0x3d */
+    u8 pad_3E[0x2];
+    s32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_0027E9C0_a0[1 - 2 * (sizeof(Obj_0027E9C0_a0) != 0x48)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0027EA60:arg0 */
+struct Obj_0027EA60_a0 {
+    u8 pad_0[0xc];
+    s8 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    RenderNode * unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x4];
+    u8 unk_3C; /* 0x3c */
+    u8 pad_3D[0x3];
+};
+typedef char dbz_size_check_Obj_0027EA60_a0[1 - 2 * (sizeof(Obj_0027EA60_a0) != 0x40)];
+
+/* 0x44 bytes; used by 2 functions; e.g. arg:0027EC10:arg0, arg:0027FE10:arg0>0x38 */
+struct Obj_0027EC10_a0 {
+    Obj_0027D330_a0 * unk_0; /* 0x0 */
+    Obj_0027D330_a0 * unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    RenderNode * unk_C; /* 0xc */
+    RenderNode * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    RenderNode * unk_20; /* 0x20 */
+    RenderNode * unk_24; /* 0x24 */
+    RenderNode * unk_28; /* 0x28 */
+    RenderNode * unk_2C; /* 0x2c */
+    RenderNode * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    u8 pad_38[0x8];
+    f32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_0027EC10_a0[1 - 2 * (sizeof(Obj_0027EC10_a0) != 0x44)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:0027EE70:arg0 */
+struct Obj_0027EE70_a0 {
+    u8 pad_0[0x14];
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    RenderNode * unk_20; /* 0x20 */
+    RenderNode * unk_24; /* 0x24 */
+    RenderNode * unk_28; /* 0x28 */
+    RenderNode * unk_2C; /* 0x2c */
+    RenderNode * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_0027EE70_a0[1 - 2 * (sizeof(Obj_0027EE70_a0) != 0x38)];
+
+/* 0x3c bytes; used by 5 functions; e.g. arg:0027F070:arg0, arg:0027F290:arg0, arg:0027F4A0:arg0 */
+struct Obj_0027F070_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s8 unk_34; /* 0x34 */
+    s8 unk_35; /* 0x35 */
+    u8 pad_36[0x2];
+    Obj_0027E9C0_a0 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0027F070_a0[1 - 2 * (sizeof(Obj_0027F070_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0027F8B0:arg0 */
+struct Obj_0027F8B0_a0 {
+    u8 pad_0[0x34];
+    s8 unk_34; /* 0x34 */
+    s8 unk_35; /* 0x35 */
+    u8 pad_36[0x2];
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0027F8B0_a0[1 - 2 * (sizeof(Obj_0027F8B0_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0027F9F0:arg0 */
+struct Obj_0027F9F0_a0 {
+    u8 pad_0[0x34];
+    s8 unk_34; /* 0x34 */
+    u8 pad_35[0x3];
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0027F9F0_a0[1 - 2 * (sizeof(Obj_0027F9F0_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0027FAE0:arg0 */
+struct Obj_0027FAE0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x18];
+    Obj_0027E9C0_a0 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0027FAE0_a0[1 - 2 * (sizeof(Obj_0027FAE0_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0027FCA0:arg0 */
+struct Obj_0027FCA0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x15];
+    s8 unk_35; /* 0x35 */
+    u8 pad_36[0x2];
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0027FCA0_a0[1 - 2 * (sizeof(Obj_0027FCA0_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0027FE10:arg0 */
+struct Obj_0027FE10_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x18];
+    Obj_0027EC10_a0 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0027FE10_a0[1 - 2 * (sizeof(Obj_0027FE10_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002802E0:arg0 */
+struct Obj_002802E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x18];
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002802E0_a0[1 - 2 * (sizeof(Obj_002802E0_a0) != 0x3c)];
+
+/* 0x28 bytes; used by 1 functions; e.g. arg:00280730:arg0, proven:Obj_00280730_a0 */
+struct Obj_00280730_a0 {
+    u8 pad_0[0x8];
+    s8 * unk_8; /* 0x8 */
+    u8 pad_C[0x10];
+    f32 unk_1C; /* 0x1c */
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+};
+typedef char dbz_size_check_Obj_00280730_a0[1 - 2 * (sizeof(Obj_00280730_a0) != 0x28)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:002807E0:arg0 */
+struct Obj_002807E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x18];
+    s8 * unk_38; /* 0x38 */
+    u8 pad_3C[0x2];
+    u16 unk_3E; /* 0x3e */
+    u8 pad_40[0x4];
+    f32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_002807E0_a0[1 - 2 * (sizeof(Obj_002807E0_a0) != 0x48)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00280AB0:arg0 */
+struct Obj_00280AB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+    s8 * unk_38; /* 0x38 */
+    u8 pad_3C[0x2];
+    u16 unk_3E; /* 0x3e */
+};
+typedef char dbz_size_check_Obj_00280AB0_a0[1 - 2 * (sizeof(Obj_00280AB0_a0) != 0x40)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:00280C70:arg0 */
+struct Obj_00280C70_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    File * unk_30; /* 0x30 */
+    u8 pad_34[0xa];
+    u16 unk_3E; /* 0x3e */
+    s16 unk_40; /* 0x40 */
+    u8 pad_42[0x2];
+};
+typedef char dbz_size_check_Obj_00280C70_a0[1 - 2 * (sizeof(Obj_00280C70_a0) != 0x44)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:00280D20:arg0 */
+struct Obj_00280D20_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_00280D20_a0[1 - 2 * (sizeof(Obj_00280D20_a0) != 0x3c)];
+
+/* 0x58 bytes; used by 3 functions; e.g. arg:00280D90:arg0, arg:00280DF0:arg0, arg:00280E40:arg0 */
+struct Obj_00280D90_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s8 unk_3C; /* 0x3c */
+    u8 pad_3D[0x1];
+    u16 unk_3E; /* 0x3e */
+    s16 unk_40; /* 0x40 */
+    u8 pad_42[0x2];
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    f32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+    f32 unk_54; /* 0x54 */
+};
+typedef char dbz_size_check_Obj_00280D90_a0[1 - 2 * (sizeof(Obj_00280D90_a0) != 0x58)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:00280DC0:arg0, arg:0027DDC0:arg0>0x30>0x2c */
+struct Obj_00280DC0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s8 unk_3C; /* 0x3c */
+    u8 pad_3D[0x7];
+    s32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_00280DC0_a0[1 - 2 * (sizeof(Obj_00280DC0_a0) != 0x48)];
+
+/* 0x40 bytes; used by 4 functions; e.g. arg:00280F20:arg0, arg:00281870:arg0, arg:00281E40:arg0>0x30 */
+struct Obj_00280F20_a0 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    u8 pad_3[0x1];
+    s8 unk_4; /* 0x4 */
+    u8 unk_5; /* 0x5 */
+    s8 unk_6; /* 0x6 */
+    s8 unk_7; /* 0x7 */
+    s8 unk_8; /* 0x8 */
+    u8 pad_9[0x3];
+    s32 unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    RenderNode * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    RenderNode * unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_00280F20_a0[1 - 2 * (sizeof(Obj_00280F20_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002811D0:arg0 */
+struct Obj_002811D0_a0 {
+    u8 unk_0; /* 0x0 */
+    u8 pad_1[0x3];
+    s8 unk_4; /* 0x4 */
+    u8 pad_5[0x3];
+    u8 unk_8; /* 0x8 */
+    u8 unk_9; /* 0x9 */
+    u8 pad_A[0xa];
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+    s8 * unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s8 * unk_38; /* 0x38 */
+    s8 * unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002811D0_a0[1 - 2 * (sizeof(Obj_002811D0_a0) != 0x40)];
+
+/* 0x38 bytes; used by 2 functions; e.g. arg:00281A40:arg0, arg:00282710:arg0>0x30 */
+struct Obj_00281A40_a0 {
+    u8 pad_0[0x1];
+    u8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    u8 pad_3[0x1];
+    s8 unk_4; /* 0x4 */
+    u8 pad_5[0x3];
+    s8 unk_8; /* 0x8 */
+    u8 pad_9[0x3];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x4];
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    RenderNode * unk_20; /* 0x20 */
+    RenderNode * unk_24; /* 0x24 */
+    RenderNode * unk_28; /* 0x28 */
+    RenderNode * unk_2C; /* 0x2c */
+    RenderNode * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00281A40_a0[1 - 2 * (sizeof(Obj_00281A40_a0) != 0x38)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00281C60:arg0 */
+struct Obj_00281C60_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00281C60_a0[1 - 2 * (sizeof(Obj_00281C60_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00281CC0:arg0 */
+struct Obj_00281CC0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00281CC0_a0[1 - 2 * (sizeof(Obj_00281CC0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00281D20:arg0 */
+struct Obj_00281D20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00281D20_a0[1 - 2 * (sizeof(Obj_00281D20_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00281E40:arg0 */
+struct Obj_00281E40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_00280F20_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00281E40_a0[1 - 2 * (sizeof(Obj_00281E40_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00282620:arg0 */
+struct Obj_00282620_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00282620_a0[1 - 2 * (sizeof(Obj_00282620_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00282710:arg0 */
+struct Obj_00282710_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_00281A40_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00282710_a0[1 - 2 * (sizeof(Obj_00282710_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00282830:arg0 */
+struct Obj_00282830_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_00280F20_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00282830_a0[1 - 2 * (sizeof(Obj_00282830_a0) != 0x34)];
+
+/* 0x34 bytes; used by 4 functions; e.g. arg:002828C0:arg0, arg:002828D0:arg0, arg:002E3230:arg0 */
+struct Obj_002828C0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002828C0_a0[1 - 2 * (sizeof(Obj_002828C0_a0) != 0x34)];
+
+/* 0x80 bytes; used by 3 functions; e.g. arg:00282AE0:arg0, arg:002E33D0:arg0, arg:0027CB20:arg0>0x30 */
+struct Obj_00282AE0_a0 {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    u8 pad_2[0x2];
+    s8 unk_4; /* 0x4 */
+    u8 pad_5[0x1];
+    u8 unk_6; /* 0x6 */
+    u8 unk_7; /* 0x7 */
+    u8 pad_8[0x1];
+    s8 unk_9; /* 0x9 */
+    u8 unk_A; /* 0xa */
+    u8 pad_B[0x1];
+    u8 unk_C; /* 0xc */
+    u8 unk_D; /* 0xd */
+    u8 pad_E[0x2];
+    s64 unk_10; /* 0x10 */
+    s64 unk_18; /* 0x18 */
+    s64 unk_20; /* 0x20 */
+    s32 unk_28; /* 0x28 */
+    u8 pad_2C[0x8];
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x18];
+    RenderNode * unk_50; /* 0x50 */
+    u8 pad_54[0x24];
+    s32 unk_78; /* 0x78 */
+    u8 pad_7C[0x4];
+};
+typedef char dbz_size_check_Obj_00282AE0_a0[1 - 2 * (sizeof(Obj_00282AE0_a0) != 0x80)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:00282CB0:arg1 */
+struct Obj_00282CB0_a1 {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_Obj_00282CB0_a1[1 - 2 * (sizeof(Obj_00282CB0_a1) != 0x1c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00283A00:arg0 */
+struct Obj_00283A00_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00283A00_a0[1 - 2 * (sizeof(Obj_00283A00_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00283F30:arg0 */
+struct Obj_00283F30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00283F30_a0[1 - 2 * (sizeof(Obj_00283F30_a0) != 0x20)];
+
+/* 0x23c bytes; used by 1 functions; e.g. arg:00284AA0:arg0 */
+struct Obj_00284AA0_a0 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0xd4];
+    s8 * unk_E4; /* 0xe4 */
+    u8 pad_E8[0x14c];
+    s32 unk_234; /* 0x234 */
+    f32 unk_238; /* 0x238 */
+};
+typedef char dbz_size_check_Obj_00284AA0_a0[1 - 2 * (sizeof(Obj_00284AA0_a0) != 0x23c)];
+
+/* 0x290 bytes; used by 4 functions; e.g. arg:00284CB0:arg0, arg:00286A30:arg0, arg:00286C50:arg0 */
+struct Obj_00284CB0_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    Resource_a1 * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    RenderNode * unk_20; /* 0x20 */
+    RenderNode * unk_24; /* 0x24 */
+    RenderNode * unk_28; /* 0x28 */
+    RenderNode * unk_2C; /* 0x2c */
+    RenderNode * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    RenderNode * unk_3C; /* 0x3c */
+    u8 pad_40[0xa0];
+    Descriptor * unk_E0; /* 0xe0 */
+    Resource * unk_E4; /* 0xe4 */
+    u8 pad_E8[0x14c];
+    s32 unk_234; /* 0x234 */
+    u8 pad_238[0x24];
+    s16 unk_25C; /* 0x25c */
+    s16 unk_25E; /* 0x25e */
+    u8 unk_260; /* 0x260 */
+    u8 unk_261; /* 0x261 */
+    u8 pad_262[0xa];
+    s32 unk_26C; /* 0x26c */
+    u8 pad_270[0x1c];
+    s32 unk_28C; /* 0x28c */
+};
+typedef char dbz_size_check_Obj_00284CB0_a0[1 - 2 * (sizeof(Obj_00284CB0_a0) != 0x290)];
+
+/* 0x288 bytes; used by 6 functions; e.g. arg:00284F10:arg0, arg:00285330:arg0, arg:00285530:arg0 */
+struct Obj_00284F10_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0xc];
+    s8 * unk_14; /* 0x14 */
+    s8 * unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    u8 pad_40[0x1f0];
+    s8 * unk_230; /* 0x230 */
+    u8 pad_234[0x2c];
+    u8 unk_260; /* 0x260 */
+    u8 unk_261; /* 0x261 */
+    u8 unk_262; /* 0x262 */
+    u8 unk_263; /* 0x263 */
+    u8 unk_264; /* 0x264 */
+    u8 unk_265; /* 0x265 */
+    u8 pad_266[0x6];
+    s32 unk_26C; /* 0x26c */
+    u8 pad_270[0x14];
+    f32 unk_284; /* 0x284 */
+};
+typedef char dbz_size_check_Obj_00284F10_a0[1 - 2 * (sizeof(Obj_00284F10_a0) != 0x288)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:00285C10:arg0 */
+struct Obj_00285C10_a0 {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_00285C10_a0[1 - 2 * (sizeof(Obj_00285C10_a0) != 0x44)];
+
+/* 0x284 bytes; used by 1 functions; e.g. arg:00285D90:arg0, g:0046B890 */
+struct Obj_00285D90_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x38];
+    RenderNode * unk_40; /* 0x40 */
+    u8 pad_44[0x222];
+    s8 unk_266; /* 0x266 */
+    s8 unk_267; /* 0x267 */
+    s8 unk_268; /* 0x268 */
+    u8 pad_269[0x17];
+    f32 unk_280; /* 0x280 */
+};
+typedef char dbz_size_check_Obj_00285D90_a0[1 - 2 * (sizeof(Obj_00285D90_a0) != 0x284)];
+
+/* 0x290 bytes; used by 5 functions; e.g. arg:00285EF0:arg0, arg:00286650:arg0, arg:00286840:arg0 */
+struct Obj_00285EF0_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0xc];
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    RenderNode * unk_20; /* 0x20 */
+    RenderNode * unk_24; /* 0x24 */
+    RenderNode * unk_28; /* 0x28 */
+    RenderNode * unk_2C; /* 0x2c */
+    RenderNode * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    RenderNode * unk_3C; /* 0x3c */
+    RenderNode * unk_40; /* 0x40 */
+    u8 pad_44[0x1ec];
+    s8 * unk_230; /* 0x230 */
+    u8 pad_234[0x8];
+    u16 unk_23C; /* 0x23c */
+    u16 unk_23E; /* 0x23e */
+    u16 unk_240; /* 0x240 */
+    u8 pad_242[0x1a];
+    s16 unk_25C; /* 0x25c */
+    s16 unk_25E; /* 0x25e */
+    u8 unk_260; /* 0x260 */
+    u8 unk_261; /* 0x261 */
+    u8 unk_262; /* 0x262 */
+    s8 unk_263; /* 0x263 */
+    s8 unk_264; /* 0x264 */
+    u8 pad_265[0x1];
+    s8 unk_266; /* 0x266 */
+    s8 unk_267; /* 0x267 */
+    s8 unk_268; /* 0x268 */
+    u8 pad_269[0x3];
+    s32 unk_26C; /* 0x26c */
+    s32 unk_270; /* 0x270 */
+    s32 unk_274; /* 0x274 */
+    s32 unk_278; /* 0x278 */
+    f32 unk_27C; /* 0x27c */
+    f32 unk_280; /* 0x280 */
+    u8 pad_284[0x4];
+    s32 unk_288; /* 0x288 */
+    s32 unk_28C; /* 0x28c */
+};
+typedef char dbz_size_check_Obj_00285EF0_a0[1 - 2 * (sizeof(Obj_00285EF0_a0) != 0x290)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00286E70:arg0 */
+struct Obj_00286E70_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    s16 unk_34; /* 0x34 */
+    s16 unk_36; /* 0x36 */
+};
+typedef char dbz_size_check_Obj_00286E70_a0[1 - 2 * (sizeof(Obj_00286E70_a0) != 0x38)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00286FD0:arg0 */
+struct Obj_00286FD0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00286FD0_a0[1 - 2 * (sizeof(Obj_00286FD0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00287060:arg0 */
+struct Obj_00287060_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00287060_a0[1 - 2 * (sizeof(Obj_00287060_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002870D0:arg0 */
+struct Obj_002870D0_a0 {
+    u8 pad_0[0x30];
+    Obj_00285EF0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002870D0_a0[1 - 2 * (sizeof(Obj_002870D0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00287110:arg0 */
+struct Obj_00287110_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_00285EF0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00287110_a0[1 - 2 * (sizeof(Obj_00287110_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002872A0:arg0 */
+struct Obj_002872A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_00285EF0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002872A0_a0[1 - 2 * (sizeof(Obj_002872A0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002878B0:arg0 */
+struct Obj_002878B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002878B0_a0[1 - 2 * (sizeof(Obj_002878B0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00287A70:arg0 */
+struct Obj_00287A70_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_00284CB0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00287A70_a0[1 - 2 * (sizeof(Obj_00287A70_a0) != 0x34)];
+
+/* 0x20 bytes; used by 2 functions; e.g. arg:002889C0:arg0, arg:0028C740:arg0 */
+struct Obj_002889C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002889C0_a0[1 - 2 * (sizeof(Obj_002889C0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 4 functions; e.g. ret:00288AF0 */
+struct Obj_00288AF0_ret {
+    s16 unk_0; /* 0x0 */
+    s16 unk_2; /* 0x2 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    s16 unk_C; /* 0xc */
+    s16 unk_E; /* 0xe */
+    s32 unk_10; /* 0x10 */
+    u16 unk_14; /* 0x14 */
+    u16 unk_16; /* 0x16 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00288AF0_ret[1 - 2 * (sizeof(Obj_00288AF0_ret) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00288BF0:arg0 */
+struct Obj_00288BF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00288BF0_a0[1 - 2 * (sizeof(Obj_00288BF0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00288E70:arg0 */
+struct Obj_00288E70_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00288E70_a0[1 - 2 * (sizeof(Obj_00288E70_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00289210:arg0 */
+struct Obj_00289210_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00289210_a0[1 - 2 * (sizeof(Obj_00289210_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00289380:arg0 */
+struct Obj_00289380_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00289380_a0[1 - 2 * (sizeof(Obj_00289380_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002893F0:arg0 */
+struct Obj_002893F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002893F0_a0[1 - 2 * (sizeof(Obj_002893F0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002898F0:arg0 */
+struct Obj_002898F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002898F0_a0[1 - 2 * (sizeof(Obj_002898F0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00289BE0:arg0 */
+struct Obj_00289BE0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00289BE0_a0[1 - 2 * (sizeof(Obj_00289BE0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00289DF0:arg0 */
+struct Obj_00289DF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00289DF0_a0[1 - 2 * (sizeof(Obj_00289DF0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00289F30:arg0 */
+struct Obj_00289F30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00289F30_a0[1 - 2 * (sizeof(Obj_00289F30_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028A0A0:arg0 */
+struct Obj_0028A0A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028A0A0_a0[1 - 2 * (sizeof(Obj_0028A0A0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028A300:arg0 */
+struct Obj_0028A300_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028A300_a0[1 - 2 * (sizeof(Obj_0028A300_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028A480:arg0 */
+struct Obj_0028A480_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028A480_a0[1 - 2 * (sizeof(Obj_0028A480_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028A730:arg0 */
+struct Obj_0028A730_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028A730_a0[1 - 2 * (sizeof(Obj_0028A730_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028AAA0:arg0 */
+struct Obj_0028AAA0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028AAA0_a0[1 - 2 * (sizeof(Obj_0028AAA0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028AD20:arg0 */
+struct Obj_0028AD20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028AD20_a0[1 - 2 * (sizeof(Obj_0028AD20_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028AE60:arg0 */
+struct Obj_0028AE60_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028AE60_a0[1 - 2 * (sizeof(Obj_0028AE60_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028AFB0:arg0 */
+struct Obj_0028AFB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028AFB0_a0[1 - 2 * (sizeof(Obj_0028AFB0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028B270:arg0 */
+struct Obj_0028B270_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028B270_a0[1 - 2 * (sizeof(Obj_0028B270_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028B380:arg0 */
+struct Obj_0028B380_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028B380_a0[1 - 2 * (sizeof(Obj_0028B380_a0) != 0x20)];
+
+/* 0x20 bytes; used by 2 functions; e.g. arg:0028B720:arg0, arg:0028C580:arg0 */
+struct Obj_0028B720_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028B720_a0[1 - 2 * (sizeof(Obj_0028B720_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028B9B0:arg0 */
+struct Obj_0028B9B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028B9B0_a0[1 - 2 * (sizeof(Obj_0028B9B0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028BDB0:arg0 */
+struct Obj_0028BDB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028BDB0_a0[1 - 2 * (sizeof(Obj_0028BDB0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028BEB0:arg0 */
+struct Obj_0028BEB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028BEB0_a0[1 - 2 * (sizeof(Obj_0028BEB0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028C0F0:arg0 */
+struct Obj_0028C0F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028C0F0_a0[1 - 2 * (sizeof(Obj_0028C0F0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028C250:arg0 */
+struct Obj_0028C250_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028C250_a0[1 - 2 * (sizeof(Obj_0028C250_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028C310:arg0 */
+struct Obj_0028C310_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028C310_a0[1 - 2 * (sizeof(Obj_0028C310_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028C3E0:arg0 */
+struct Obj_0028C3E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028C3E0_a0[1 - 2 * (sizeof(Obj_0028C3E0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028C4C0:arg0 */
+struct Obj_0028C4C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028C4C0_a0[1 - 2 * (sizeof(Obj_0028C4C0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028CCE0:arg0 */
+struct Obj_0028CCE0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028CCE0_a0[1 - 2 * (sizeof(Obj_0028CCE0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028CE10:arg0 */
+struct Obj_0028CE10_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028CE10_a0[1 - 2 * (sizeof(Obj_0028CE10_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028CEF0:arg0 */
+struct Obj_0028CEF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028CEF0_a0[1 - 2 * (sizeof(Obj_0028CEF0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028D1E0:arg0 */
+struct Obj_0028D1E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028D1E0_a0[1 - 2 * (sizeof(Obj_0028D1E0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028D4D0:arg0 */
+struct Obj_0028D4D0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028D4D0_a0[1 - 2 * (sizeof(Obj_0028D4D0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028DE30:arg0 */
+struct Obj_0028DE30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028DE30_a0[1 - 2 * (sizeof(Obj_0028DE30_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0028DEA0:arg0 */
+struct Obj_0028DEA0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028DEA0_a0[1 - 2 * (sizeof(Obj_0028DEA0_a0) != 0x20)];
+
+/* 0x18 bytes; used by 2 functions; e.g. arg:0028DFC0:arg1, g:00470848>0x0 */
+struct Obj_0028DFC0_a1 {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_0028DFC0_a1[1 - 2 * (sizeof(Obj_0028DFC0_a1) != 0x18)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0028E5D0:arg0 */
+struct Obj_0028E5D0_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0028E5D0_a0[1 - 2 * (sizeof(Obj_0028E5D0_a0) != 0x3c)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:0028E640:arg0, arg:0029A4F0:arg0 */
+struct Obj_0028E640_a0 {
+    u8 pad_0[0x30];
+    u16 unk_30; /* 0x30 */
+    s16 unk_32; /* 0x32 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s8 * unk_3C; /* 0x3c */
+    s8 * unk_40; /* 0x40 */
+    u8 pad_44[0x4];
+    s8 * unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_0028E640_a0[1 - 2 * (sizeof(Obj_0028E640_a0) != 0x4c)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:0028E790:arg0 */
+struct Obj_0028E790_a0 {
+    u8 pad_0[0x30];
+    u16 unk_30; /* 0x30 */
+    s16 unk_32; /* 0x32 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s8 * unk_3C; /* 0x3c */
+    s8 * unk_40; /* 0x40 */
+    s8 * unk_44; /* 0x44 */
+    s8 * unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s8 * unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_0028E790_a0[1 - 2 * (sizeof(Obj_0028E790_a0) != 0x54)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0028EB40:arg0 */
+struct Obj_0028EB40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0028EB40_a0[1 - 2 * (sizeof(Obj_0028EB40_a0) != 0x3c)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:0028EB80:arg0 */
+struct Obj_0028EB80_a0 {
+    u8 pad_0[0x50];
+    s32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_0028EB80_a0[1 - 2 * (sizeof(Obj_0028EB80_a0) != 0x54)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:0028EB90:arg0 */
+struct Obj_0028EB90_a0 {
+    u8 pad_0[0x3c];
+    s8 * unk_3C; /* 0x3c */
+    u8 pad_40[0xc];
+    f32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_0028EB90_a0[1 - 2 * (sizeof(Obj_0028EB90_a0) != 0x50)];
+
+/* 0x48 bytes; used by 3 functions; e.g. arg:0028EBB0:arg0, arg:0028EBF0:arg0, arg:0028EC10:arg0 */
+struct Obj_0028EBB0_a0 {
+    u8 pad_0[0x30];
+    u16 unk_30; /* 0x30 */
+    u8 pad_32[0xe];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_0028EBB0_a0[1 - 2 * (sizeof(Obj_0028EBB0_a0) != 0x48)];
+
+/* 0x20 bytes; used by 2 functions; e.g. arg:0028EBB0:arg2, arg:0028EC10:arg1, g:005AA5CC>0x0 */
+struct Obj_0028EBB0_a2 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0028EBB0_a2[1 - 2 * (sizeof(Obj_0028EBB0_a2) != 0x20)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:002904C0:arg0 */
+struct Obj_002904C0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x8];
+    f32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    f32 unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_Obj_002904C0_a0[1 - 2 * (sizeof(Obj_002904C0_a0) != 0x1c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00290780:arg0 */
+struct Obj_00290780_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00290780_a0[1 - 2 * (sizeof(Obj_00290780_a0) != 0x20)];
+
+/* 0x1c bytes; used by 6 functions; e.g. ret:002925A0, g:005AA638>0x0, g:005AB340>0x0 */
+struct Obj_002925A0_ret {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_Obj_002925A0_ret[1 - 2 * (sizeof(Obj_002925A0_ret) != 0x1c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00293E80:arg0 */
+struct Obj_00293E80_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00293E80_a0[1 - 2 * (sizeof(Obj_00293E80_a0) != 0x20)];
+
+/* 0x20 bytes; used by 2 functions; e.g. arg:00295300:arg0, arg:002980F0:arg0 */
+struct Obj_00295300_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00295300_a0[1 - 2 * (sizeof(Obj_00295300_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00297C60:arg0 */
+struct Obj_00297C60_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00297C60_a0[1 - 2 * (sizeof(Obj_00297C60_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00298420:arg0 */
+struct Obj_00298420_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00298420_a0[1 - 2 * (sizeof(Obj_00298420_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002984A0:arg0 */
+struct Obj_002984A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002984A0_a0[1 - 2 * (sizeof(Obj_002984A0_a0) != 0x20)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:00298CC0:arg3, stack:002A6210:0xa0, stack:002A6210:0xb0 */
+struct Obj_00298CC0_a3 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00298CC0_a3[1 - 2 * (sizeof(Obj_00298CC0_a3) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00298E30:arg0, g:005AB380 */
+struct Obj_00298E30_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00298E30_a0[1 - 2 * (sizeof(Obj_00298E30_a0) != 0x10)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029B290:arg0 */
+struct Obj_0029B290_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029B290_a0[1 - 2 * (sizeof(Obj_0029B290_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029B550:arg0 */
+struct Obj_0029B550_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029B550_a0[1 - 2 * (sizeof(Obj_0029B550_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029BA80:arg0 */
+struct Obj_0029BA80_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029BA80_a0[1 - 2 * (sizeof(Obj_0029BA80_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029C110:arg0 */
+struct Obj_0029C110_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029C110_a0[1 - 2 * (sizeof(Obj_0029C110_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029C290:arg0 */
+struct Obj_0029C290_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029C290_a0[1 - 2 * (sizeof(Obj_0029C290_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029C2E0:arg0 */
+struct Obj_0029C2E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029C2E0_a0[1 - 2 * (sizeof(Obj_0029C2E0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029C680:arg0 */
+struct Obj_0029C680_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029C680_a0[1 - 2 * (sizeof(Obj_0029C680_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029C730:arg0 */
+struct Obj_0029C730_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029C730_a0[1 - 2 * (sizeof(Obj_0029C730_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029C9B0:arg0 */
+struct Obj_0029C9B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029C9B0_a0[1 - 2 * (sizeof(Obj_0029C9B0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029CA40:arg0 */
+struct Obj_0029CA40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029CA40_a0[1 - 2 * (sizeof(Obj_0029CA40_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029CC20:arg0 */
+struct Obj_0029CC20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029CC20_a0[1 - 2 * (sizeof(Obj_0029CC20_a0) != 0x20)];
+
+/* 0x2bc bytes; used by 6 functions; e.g. arg:0029DB00:arg0, arg:0029DD30:arg0, arg:0029E120:arg0 */
+struct Obj_0029DB00_a0 {
+    CharacterResourceContext_a0 * unk_0; /* 0x0 */
+    u8 pad_4[0x18c];
+    s8 * unk_190; /* 0x190 */
+    s8 * unk_194; /* 0x194 */
+    s8 * unk_198; /* 0x198 */
+    s8 * unk_19C; /* 0x19c */
+    s8 * unk_1A0; /* 0x1a0 */
+    s8 * unk_1A4; /* 0x1a4 */
+    s8 * unk_1A8; /* 0x1a8 */
+    s8 * unk_1AC; /* 0x1ac */
+    s32 unk_1B0; /* 0x1b0 */
+    s8 * unk_1B4; /* 0x1b4 */
+    s8 unk_1B8; /* 0x1b8 */
+    s8 unk_1B9; /* 0x1b9 */
+    s8 unk_1BA; /* 0x1ba */
+    s8 unk_1BB; /* 0x1bb */
+    s8 unk_1BC; /* 0x1bc */
+    s8 unk_1BD; /* 0x1bd */
+    s8 unk_1BE; /* 0x1be */
+    s8 unk_1BF; /* 0x1bf */
+    s8 unk_1C0; /* 0x1c0 */
+    u8 pad_1C1[0x3];
+    f32 unk_1C4; /* 0x1c4 */
+    s32 unk_1C8; /* 0x1c8 */
+    s32 unk_1CC; /* 0x1cc */
+    s32 unk_1D0; /* 0x1d0 */
+    s16 unk_1D4; /* 0x1d4 */
+    u8 pad_1D6[0x7e];
+    s32 unk_254; /* 0x254 */
+    u8 pad_258[0x8];
+    s8 * unk_260; /* 0x260 */
+    s8 * unk_264; /* 0x264 */
+    s32 unk_268; /* 0x268 */
+    s32 unk_26C; /* 0x26c */
+    f32 unk_270; /* 0x270 */
+    f32 unk_274; /* 0x274 */
+    s32 unk_278; /* 0x278 */
+    s32 unk_27C; /* 0x27c */
+    f32 unk_280; /* 0x280 */
+    f32 unk_284; /* 0x284 */
+    u8 pad_288[0x8];
+    s8 * unk_290; /* 0x290 */
+    u8 pad_294[0x8];
+    s8 * unk_29C; /* 0x29c */
+    s8 * unk_2A0; /* 0x2a0 */
+    s32 unk_2A4; /* 0x2a4 */
+    s32 unk_2A8; /* 0x2a8 */
+    Descriptor * unk_2AC; /* 0x2ac */
+    s8 * unk_2B0; /* 0x2b0 */
+    s8 * unk_2B4; /* 0x2b4 */
+    u8 pad_2B8[0x1];
+    s8 unk_2B9; /* 0x2b9 */
+    s8 unk_2BA; /* 0x2ba */
+    u8 pad_2BB[0x1];
+};
+typedef char dbz_size_check_Obj_0029DB00_a0[1 - 2 * (sizeof(Obj_0029DB00_a0) != 0x2bc)];
+
+/* 0x24 bytes; used by 1 functions; e.g. arg:0029E870:arg0 */
+struct Obj_0029E870_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+};
+typedef char dbz_size_check_Obj_0029E870_a0[1 - 2 * (sizeof(Obj_0029E870_a0) != 0x24)];
+
+/* 0x2b9 bytes; used by 1 functions; e.g. ret:0029E870@0029E9B0 */
+struct Obj_0029E870_ret {
+    u8 pad_0[0x2b8];
+    s8 unk_2B8; /* 0x2b8 */
+};
+typedef char dbz_size_check_Obj_0029E870_ret[1 - 2 * (sizeof(Obj_0029E870_ret) != 0x2b9)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:0029F070:arg0 */
+struct Obj_0029F070_a0 {
+    u8 pad_0[0x8];
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x8];
+    s32 unk_24; /* 0x24 */
+    f32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_Obj_0029F070_a0[1 - 2 * (sizeof(Obj_0029F070_a0) != 0x2c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029F180:arg0 */
+struct Obj_0029F180_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x10];
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029F180_a0[1 - 2 * (sizeof(Obj_0029F180_a0) != 0x20)];
+
+/* 0x24 bytes; used by 1 functions; e.g. arg:0029F180:arg1 */
+struct Obj_0029F180_a1 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+};
+typedef char dbz_size_check_Obj_0029F180_a1[1 - 2 * (sizeof(Obj_0029F180_a1) != 0x24)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0029F350:arg0 */
+struct Obj_0029F350_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x10];
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0029F350_a0[1 - 2 * (sizeof(Obj_0029F350_a0) != 0x20)];
+
+/* 0x24 bytes; used by 1 functions; e.g. arg:0029F350:arg1 */
+struct Obj_0029F350_a1 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+};
+typedef char dbz_size_check_Obj_0029F350_a1[1 - 2 * (sizeof(Obj_0029F350_a1) != 0x24)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:0029F730:arg0 */
+struct Obj_0029F730_a0 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_0029F730_a0[1 - 2 * (sizeof(Obj_0029F730_a0) != 0x14)];
+
+/* 0x80 bytes; used by 1 functions; e.g. arg:0029F830:arg0, stack:0029FA90:0x30 */
+struct Obj_0029F830_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    u8 pad_18[0x8];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0xc];
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    f32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+    u8 pad_4C[0x4];
+    f32 unk_50; /* 0x50 */
+    f32 unk_54; /* 0x54 */
+    u8 pad_58[0x8];
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s32 unk_68; /* 0x68 */
+    f32 unk_6C; /* 0x6c */
+    f32 unk_70; /* 0x70 */
+    f32 unk_74; /* 0x74 */
+    f32 unk_78; /* 0x78 */
+    f32 unk_7C; /* 0x7c */
+};
+typedef char dbz_size_check_Obj_0029F830_a0[1 - 2 * (sizeof(Obj_0029F830_a0) != 0x80)];
+
+/* 0xe0 bytes; used by 1 functions; e.g. arg:0029FA90:arg0 */
+struct Obj_0029FA90_a0 {
+    s32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    f32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    u8 pad_18[0x18];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x48];
+    f32 unk_7C; /* 0x7c */
+    u8 pad_80[0xc];
+    f32 unk_8C; /* 0x8c */
+    u8 pad_90[0x3c];
+    f32 unk_CC; /* 0xcc */
+    u8 pad_D0[0xc];
+    f32 unk_DC; /* 0xdc */
+};
+typedef char dbz_size_check_Obj_0029FA90_a0[1 - 2 * (sizeof(Obj_0029FA90_a0) != 0xe0)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:002A0700:arg2, stack:002A3EC0:0x10 */
+struct Obj_002A0700_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Obj_002A0700_a2[1 - 2 * (sizeof(Obj_002A0700_a2) != 0xc)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:002A09C0:arg0, g:005AB610[0xf0][0x18]>0x10 */
+struct Obj_002A09C0_a0 {
+    u8 pad_0[0x14];
+    u32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_002A09C0_a0[1 - 2 * (sizeof(Obj_002A09C0_a0) != 0x18)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:002A09F0:arg2, stack:002A4470:0x10 */
+struct Obj_002A09F0_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Obj_002A09F0_a2[1 - 2 * (sizeof(Obj_002A09F0_a2) != 0xc)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:002A0AD0:arg2, stack:002A4530:0x10 */
+struct Obj_002A0AD0_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Obj_002A0AD0_a2[1 - 2 * (sizeof(Obj_002A0AD0_a2) != 0xc)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A1690:arg0 */
+struct Obj_002A1690_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A1690_a0[1 - 2 * (sizeof(Obj_002A1690_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A1700:arg0 */
+struct Obj_002A1700_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A1700_a0[1 - 2 * (sizeof(Obj_002A1700_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A17D0:arg0 */
+struct Obj_002A17D0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A17D0_a0[1 - 2 * (sizeof(Obj_002A17D0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A18A0:arg0 */
+struct Obj_002A18A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A18A0_a0[1 - 2 * (sizeof(Obj_002A18A0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A19B0:arg0 */
+struct Obj_002A19B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A19B0_a0[1 - 2 * (sizeof(Obj_002A19B0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A1DB0:arg0 */
+struct Obj_002A1DB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A1DB0_a0[1 - 2 * (sizeof(Obj_002A1DB0_a0) != 0x20)];
+
+/* 0x9 bytes; used by 1 functions; e.g. arg:002A2020:arg3, g:005AB3C0[0x68][0x34]>0x4 */
+struct Obj_002A2020_a3 {
+    u8 pad_0[0x4];
+    s8 unk_4; /* 0x4 */
+    u8 pad_5[0x3];
+    s8 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Obj_002A2020_a3[1 - 2 * (sizeof(Obj_002A2020_a3) != 0x9)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:002A21F0:arg0, stack:002A5030:0x40, stack:002A51E0:0x30 */
+struct Obj_002A21F0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002A21F0_a0[1 - 2 * (sizeof(Obj_002A21F0_a0) != 0x10)];
+
+/* 0x14 bytes; used by 4 functions; e.g. arg:002A24B0:arg0, arg:002A2670:arg0, arg:002A2890:arg0 */
+struct Obj_002A24B0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002A24B0_a0[1 - 2 * (sizeof(Obj_002A24B0_a0) != 0x14)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A2730:arg1 */
+struct Obj_002A2730_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A2730_a1[1 - 2 * (sizeof(Obj_002A2730_a1) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:002A2890:arg1, arg:002A2AA0:arg1, tbl:00454654:arg1 */
+struct Obj_002A2890_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A2890_a1[1 - 2 * (sizeof(Obj_002A2890_a1) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002A2BB0:arg0 */
+struct Obj_002A2BB0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002A2BB0_a0[1 - 2 * (sizeof(Obj_002A2BB0_a0) != 0x14)];
+
+/* 0x14 bytes; used by 3 functions; e.g. arg:002A2C70:arg0, arg:002A2F30:arg0, arg:002A4F70:arg0 */
+struct Obj_002A2C70_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002A2C70_a0[1 - 2 * (sizeof(Obj_002A2C70_a0) != 0x14)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002A2E50:arg0 */
+struct Obj_002A2E50_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002A2E50_a0[1 - 2 * (sizeof(Obj_002A2E50_a0) != 0x14)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A3020:arg1, tbl:00454660:arg1 */
+struct Obj_002A3020_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A3020_a1[1 - 2 * (sizeof(Obj_002A3020_a1) != 0x30)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:002A3080:arg1, arg:002B0590:arg1, tbl:00454400:arg1 */
+struct Obj_002A3080_a1 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x1c];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A3080_a1[1 - 2 * (sizeof(Obj_002A3080_a1) != 0x30)];
+
+/* 0x20 bytes; used by 4 functions; e.g. arg:002A3190:arg0, arg:002A37E0:arg0, arg:002A3910:arg0 */
+struct Obj_002A3190_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A3190_a0[1 - 2 * (sizeof(Obj_002A3190_a0) != 0x20)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:002A3190:arg1, arg:002A37E0:arg1, tbl:00454560:arg1 */
+struct Obj_002A3190_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A3190_a1[1 - 2 * (sizeof(Obj_002A3190_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A3910:arg1, arg:002A39C0:arg1 */
+struct Obj_002A3910_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A3910_a1[1 - 2 * (sizeof(Obj_002A3910_a1) != 0x30)];
+
+/* 0x20 bytes; used by 9 functions; e.g. arg:002A3A40:arg0, arg:002A3E60:arg0, arg:002A3F10:arg0 */
+struct Obj_002A3A40_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A3A40_a0[1 - 2 * (sizeof(Obj_002A3A40_a0) != 0x20)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A3C30:arg1 */
+struct Obj_002A3C30_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A3C30_a1[1 - 2 * (sizeof(Obj_002A3C30_a1) != 0x30)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002A3CD0:arg0 */
+struct Obj_002A3CD0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x18];
+    f32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002A3CD0_a0[1 - 2 * (sizeof(Obj_002A3CD0_a0) != 0x3c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A3CD0:arg1 */
+struct Obj_002A3CD0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A3CD0_a1[1 - 2 * (sizeof(Obj_002A3CD0_a1) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002A3E10:arg0 */
+struct Obj_002A3E10_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002A3E10_a0[1 - 2 * (sizeof(Obj_002A3E10_a0) != 0x14)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A3E10:arg1 */
+struct Obj_002A3E10_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A3E10_a1[1 - 2 * (sizeof(Obj_002A3E10_a1) != 0x30)];
+
+/* 0x30 bytes; used by 15 functions; e.g. arg:002A3E60:arg1, arg:002A3EC0:arg1, arg:002A3F10:arg1 */
+struct Obj_002A3E60_a1 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x28];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A3E60_a1[1 - 2 * (sizeof(Obj_002A3E60_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4530:arg1 */
+struct Obj_002A4530_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4530_a1[1 - 2 * (sizeof(Obj_002A4530_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4580:arg1 */
+struct Obj_002A4580_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4580_a1[1 - 2 * (sizeof(Obj_002A4580_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4620:arg1 */
+struct Obj_002A4620_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4620_a1[1 - 2 * (sizeof(Obj_002A4620_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A46C0:arg1 */
+struct Obj_002A46C0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A46C0_a1[1 - 2 * (sizeof(Obj_002A46C0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4710:arg1 */
+struct Obj_002A4710_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4710_a1[1 - 2 * (sizeof(Obj_002A4710_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4760:arg1 */
+struct Obj_002A4760_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4760_a1[1 - 2 * (sizeof(Obj_002A4760_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A47B0:arg1 */
+struct Obj_002A47B0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A47B0_a1[1 - 2 * (sizeof(Obj_002A47B0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A47E0:arg1 */
+struct Obj_002A47E0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A47E0_a1[1 - 2 * (sizeof(Obj_002A47E0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4830:arg1 */
+struct Obj_002A4830_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4830_a1[1 - 2 * (sizeof(Obj_002A4830_a1) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002A4860:arg0 */
+struct Obj_002A4860_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002A4860_a0[1 - 2 * (sizeof(Obj_002A4860_a0) != 0x14)];
+
+/* 0x20 bytes; used by 3 functions; e.g. arg:002A48A0:arg0, arg:002A4A30:arg0, arg:002A4BD0:arg0 */
+struct Obj_002A48A0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A48A0_a0[1 - 2 * (sizeof(Obj_002A48A0_a0) != 0x20)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A48F0:arg1 */
+struct Obj_002A48F0_a1 {
+    f32 unk_0; /* 0x0 */
+    u8 pad_4[0x28];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A48F0_a1[1 - 2 * (sizeof(Obj_002A48F0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4940:arg1 */
+struct Obj_002A4940_a1 {
+    f32 unk_0; /* 0x0 */
+    u8 pad_4[0x28];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4940_a1[1 - 2 * (sizeof(Obj_002A4940_a1) != 0x30)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A4AD0:arg0 */
+struct Obj_002A4AD0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A4AD0_a0[1 - 2 * (sizeof(Obj_002A4AD0_a0) != 0x20)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4AD0:arg1 */
+struct Obj_002A4AD0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4AD0_a1[1 - 2 * (sizeof(Obj_002A4AD0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4BD0:arg1 */
+struct Obj_002A4BD0_a1 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x28];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4BD0_a1[1 - 2 * (sizeof(Obj_002A4BD0_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4E20:arg1 */
+struct Obj_002A4E20_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4E20_a1[1 - 2 * (sizeof(Obj_002A4E20_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4EC0:arg1 */
+struct Obj_002A4EC0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4EC0_a1[1 - 2 * (sizeof(Obj_002A4EC0_a1) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002A4F10:arg0 */
+struct Obj_002A4F10_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002A4F10_a0[1 - 2 * (sizeof(Obj_002A4F10_a0) != 0x14)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A4F70:arg1, tbl:00454638:arg1 */
+struct Obj_002A4F70_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A4F70_a1[1 - 2 * (sizeof(Obj_002A4F70_a1) != 0x30)];
+
+/* 0x14 bytes; used by 2 functions; e.g. arg:002A5030:arg0, arg:002A51E0:arg0, tbl:00454624:arg0 */
+struct Obj_002A5030_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002A5030_a0[1 - 2 * (sizeof(Obj_002A5030_a0) != 0x14)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:002A5030:arg1, arg:002A51E0:arg1 */
+struct Obj_002A5030_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A5030_a1[1 - 2 * (sizeof(Obj_002A5030_a1) != 0x30)];
+
+/* 0x14 bytes; used by 2 functions; e.g. arg:002A52B0:arg0, arg:002A53A0:arg0, tbl:00454674:arg0 */
+struct Obj_002A52B0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002A52B0_a0[1 - 2 * (sizeof(Obj_002A52B0_a0) != 0x14)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002A52B0:arg1, tbl:00454674:arg1 */
+struct Obj_002A52B0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002A52B0_a1[1 - 2 * (sizeof(Obj_002A52B0_a1) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002A5330:arg0 */
+struct Obj_002A5330_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002A5330_a0[1 - 2 * (sizeof(Obj_002A5330_a0) != 0x14)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A5420:arg0 */
+struct Obj_002A5420_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A5420_a0[1 - 2 * (sizeof(Obj_002A5420_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A5790:arg0 */
+struct Obj_002A5790_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A5790_a0[1 - 2 * (sizeof(Obj_002A5790_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A5D80:arg0 */
+struct Obj_002A5D80_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A5D80_a0[1 - 2 * (sizeof(Obj_002A5D80_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A5F50:arg0 */
+struct Obj_002A5F50_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A5F50_a0[1 - 2 * (sizeof(Obj_002A5F50_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A6210:arg0 */
+struct Obj_002A6210_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A6210_a0[1 - 2 * (sizeof(Obj_002A6210_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A6DB0:arg0 */
+struct Obj_002A6DB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A6DB0_a0[1 - 2 * (sizeof(Obj_002A6DB0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A6E40:arg0 */
+struct Obj_002A6E40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A6E40_a0[1 - 2 * (sizeof(Obj_002A6E40_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A7400:arg0 */
+struct Obj_002A7400_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A7400_a0[1 - 2 * (sizeof(Obj_002A7400_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A75C0:arg0 */
+struct Obj_002A75C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A75C0_a0[1 - 2 * (sizeof(Obj_002A75C0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A7820:arg0 */
+struct Obj_002A7820_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A7820_a0[1 - 2 * (sizeof(Obj_002A7820_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A7940:arg0 */
+struct Obj_002A7940_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A7940_a0[1 - 2 * (sizeof(Obj_002A7940_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A7B50:arg0 */
+struct Obj_002A7B50_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A7B50_a0[1 - 2 * (sizeof(Obj_002A7B50_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A7CB0:arg0 */
+struct Obj_002A7CB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A7CB0_a0[1 - 2 * (sizeof(Obj_002A7CB0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002A7F70:arg0 */
+struct Obj_002A7F70_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002A7F70_a0[1 - 2 * (sizeof(Obj_002A7F70_a0) != 0x20)];
+
+/* 0x11e8 bytes; used by 1 functions; e.g. arg:002A8CE0:arg1 */
+struct Obj_002A8CE0_a1 {
+    u8 pad_0[0x11d4];
+    s32 unk_11D4; /* 0x11d4 */
+    u8 pad_11D8[0x4];
+    s32 unk_11DC; /* 0x11dc */
+    s8 unk_11E0; /* 0x11e0 */
+    s8 unk_11E1; /* 0x11e1 */
+    s8 unk_11E2; /* 0x11e2 */
+    s8 unk_11E3; /* 0x11e3 */
+    s8 unk_11E4; /* 0x11e4 */
+    s8 unk_11E5; /* 0x11e5 */
+    s8 unk_11E6; /* 0x11e6 */
+    u8 pad_11E7[0x1];
+};
+typedef char dbz_size_check_Obj_002A8CE0_a1[1 - 2 * (sizeof(Obj_002A8CE0_a1) != 0x11e8)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:002AB690:arg0 */
+struct Obj_002AB690_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x24];
+    s8 unk_28; /* 0x28 */
+    u8 pad_29[0x3];
+};
+typedef char dbz_size_check_Obj_002AB690_a0[1 - 2 * (sizeof(Obj_002AB690_a0) != 0x2c)];
+
+/* 0x30 bytes; used by 16 functions; e.g. arg:002ABA10:arg1, arg:002ABA40:arg1, arg:002ABAF0:arg1 */
+struct Obj_002ABA10_a1 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x1c];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002ABA10_a1[1 - 2 * (sizeof(Obj_002ABA10_a1) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002ABA70:arg0 */
+struct Obj_002ABA70_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002ABA70_a0[1 - 2 * (sizeof(Obj_002ABA70_a0) != 0x14)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002ABA70:arg1 */
+struct Obj_002ABA70_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002ABA70_a1[1 - 2 * (sizeof(Obj_002ABA70_a1) != 0x30)];
+
+/* 0x14 bytes; used by 3 functions; e.g. arg:002ABAF0:arg0, arg:002ABC60:arg0, arg:002ABD10:arg0 */
+struct Obj_002ABAF0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002ABAF0_a0[1 - 2 * (sizeof(Obj_002ABAF0_a0) != 0x14)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002ABC00:arg0 */
+struct Obj_002ABC00_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002ABC00_a0[1 - 2 * (sizeof(Obj_002ABC00_a0) != 0x14)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002ABC00:arg1 */
+struct Obj_002ABC00_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002ABC00_a1[1 - 2 * (sizeof(Obj_002ABC00_a1) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002ABCB0:arg0 */
+struct Obj_002ABCB0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002ABCB0_a0[1 - 2 * (sizeof(Obj_002ABCB0_a0) != 0x14)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002ABCB0:arg1 */
+struct Obj_002ABCB0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002ABCB0_a1[1 - 2 * (sizeof(Obj_002ABCB0_a1) != 0x30)];
+
+/* 0x14 bytes; used by 3 functions; e.g. arg:002ABE50:arg0, arg:002ABF20:arg0, arg:002ABFC0:arg0 */
+struct Obj_002ABE50_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002ABE50_a0[1 - 2 * (sizeof(Obj_002ABE50_a0) != 0x14)];
+
+/* 0x30 bytes; used by 3 functions; e.g. arg:002ABE50:arg1, arg:002ABF20:arg1, arg:002ABFC0:arg1 */
+struct Obj_002ABE50_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002ABE50_a1[1 - 2 * (sizeof(Obj_002ABE50_a1) != 0x30)];
+
+/* 0x40 bytes; used by 3 functions; e.g. arg:002AC190:arg0, arg:002AC330:arg0, arg:002ACBF0:arg0 */
+struct Obj_002AC190_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x28];
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002AC190_a0[1 - 2 * (sizeof(Obj_002AC190_a0) != 0x40)];
+
+/* 0x3c bytes; used by 3 functions; e.g. arg:002AC190:arg1, arg:002AC330:arg1, arg:002ACBF0:arg1 */
+struct Obj_002AC190_a1 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x20];
+    Obj_002AC190_a1 * unk_2C; /* 0x2c */
+    u8 pad_30[0x8];
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002AC190_a1[1 - 2 * (sizeof(Obj_002AC190_a1) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002AC3D0:arg0 */
+struct Obj_002AC3D0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x16];
+    s8 unk_2A; /* 0x2a */
+    s8 unk_2B; /* 0x2b */
+    f32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002AC3D0_a0[1 - 2 * (sizeof(Obj_002AC3D0_a0) != 0x3c)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:002AC790:arg0, tbl:00454478:arg0 */
+struct Obj_002AC790_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x10];
+    s8 * unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_002AC790_a0[1 - 2 * (sizeof(Obj_002AC790_a0) != 0x18)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:002AC790:arg1, arg:002AC930:arg1, tbl:00454478:arg1 */
+struct Obj_002AC790_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AC790_a1[1 - 2 * (sizeof(Obj_002AC790_a1) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002AC9F0:arg0 */
+struct Obj_002AC9F0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002AC9F0_a0[1 - 2 * (sizeof(Obj_002AC9F0_a0) != 0x14)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002AC9F0:arg1 */
+struct Obj_002AC9F0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AC9F0_a1[1 - 2 * (sizeof(Obj_002AC9F0_a1) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002ACDB0:arg0 */
+struct Obj_002ACDB0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002ACDB0_a0[1 - 2 * (sizeof(Obj_002ACDB0_a0) != 0x14)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002ACDB0:arg1 */
+struct Obj_002ACDB0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002ACDB0_a1[1 - 2 * (sizeof(Obj_002ACDB0_a1) != 0x30)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002AD180:arg0 */
+struct Obj_002AD180_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002AD180_a0[1 - 2 * (sizeof(Obj_002AD180_a0) != 0x14)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002AD180:arg1 */
+struct Obj_002AD180_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+    u8 pad_30[0x8];
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002AD180_a1[1 - 2 * (sizeof(Obj_002AD180_a1) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002AD610:arg0 */
+struct Obj_002AD610_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x16];
+    s8 unk_2A; /* 0x2a */
+    s8 unk_2B; /* 0x2b */
+    f32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002AD610_a0[1 - 2 * (sizeof(Obj_002AD610_a0) != 0x3c)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:002ADB70:arg0 */
+struct Obj_002ADB70_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x24];
+    s8 unk_28; /* 0x28 */
+    u8 pad_29[0x3];
+};
+typedef char dbz_size_check_Obj_002ADB70_a0[1 - 2 * (sizeof(Obj_002ADB70_a0) != 0x2c)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:002ADB70:arg1 */
+struct Obj_002ADB70_a1 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_002ADB70_a1[1 - 2 * (sizeof(Obj_002ADB70_a1) != 0x8)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:002ADE10:arg0 */
+struct Obj_002ADE10_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x24];
+    s8 unk_28; /* 0x28 */
+    s8 unk_29; /* 0x29 */
+    u8 pad_2A[0x2];
+};
+typedef char dbz_size_check_Obj_002ADE10_a0[1 - 2 * (sizeof(Obj_002ADE10_a0) != 0x2c)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:002ADE10:arg1 */
+struct Obj_002ADE10_a1 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_002ADE10_a1[1 - 2 * (sizeof(Obj_002ADE10_a1) != 0x8)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:002AE380:arg0 */
+struct Obj_002AE380_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x24];
+    s8 unk_28; /* 0x28 */
+    s8 unk_29; /* 0x29 */
+    u8 pad_2A[0x2];
+};
+typedef char dbz_size_check_Obj_002AE380_a0[1 - 2 * (sizeof(Obj_002AE380_a0) != 0x2c)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:002AE380:arg1 */
+struct Obj_002AE380_a1 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_002AE380_a1[1 - 2 * (sizeof(Obj_002AE380_a1) != 0x8)];
+
+/* 0xa0 bytes; used by 10 functions; e.g. arg:002AE810:arg0, g:005BCD20, g:005BCD20[0xa0] */
+struct Obj_002AE810_a0 {
+    File * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    File_50 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    u8 pad_18[0x8];
+    CharacterLightTransformOwner * unk_20; /* 0x20 */
+    CharacterLightTransformOwner * unk_24; /* 0x24 */
+    u8 pad_28[0x78];
+};
+typedef char dbz_size_check_Obj_002AE810_a0[1 - 2 * (sizeof(Obj_002AE810_a0) != 0xa0)];
+
+/* 0x20 bytes; used by 3 functions; e.g. arg:002AE970:arg0, arg:002AF9E0:arg0, arg:002AFBC0:arg0 */
+struct Obj_002AE970_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    File * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002AE970_a0[1 - 2 * (sizeof(Obj_002AE970_a0) != 0x20)];
+
+/* 0x30 bytes; used by 3 functions; e.g. arg:002AE970:arg1, arg:002AF9E0:arg1, arg:002AFBC0:arg1 */
+struct Obj_002AE970_a1 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x1c];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AE970_a1[1 - 2 * (sizeof(Obj_002AE970_a1) != 0x30)];
+
+/* 0x30 bytes; used by 4 functions; e.g. arg:002AEA40:arg1, arg:002AEB60:arg1, arg:002AECA0:arg1 */
+struct Obj_002AEA40_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AEA40_a1[1 - 2 * (sizeof(Obj_002AEA40_a1) != 0x30)];
+
+/* 0x20a4 bytes; used by 12 functions; e.g. arg:002AEDC0:arg0, g:005ABA80, g:005ABA80[0x8380] */
+struct Obj_002AEDC0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x4];
+    s32 unk_14; /* 0x14 */
+    u8 pad_18[0x4];
+    s32 unk_1C; /* 0x1c */
+    s8 * unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    Resource_a1 * unk_28; /* 0x28 */
+    u8 pad_2C[0x4];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    Descriptor * unk_38; /* 0x38 */
+    Resource * unk_3C; /* 0x3c */
+    u8 pad_40[0x2044];
+    s32 unk_2084; /* 0x2084 */
+    u8 pad_2088[0x4];
+    s32 unk_208C; /* 0x208c */
+    f32 unk_2090; /* 0x2090 */
+    f32 unk_2094; /* 0x2094 */
+    s32 unk_2098; /* 0x2098 */
+    s32 unk_209C; /* 0x209c */
+    s8 unk_20A0; /* 0x20a0 */
+    s8 unk_20A1; /* 0x20a1 */
+    s8 unk_20A2; /* 0x20a2 */
+    s8 unk_20A3; /* 0x20a3 */
+};
+typedef char dbz_size_check_Obj_002AEDC0_a0[1 - 2 * (sizeof(Obj_002AEDC0_a0) != 0x20a4)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002AEFD0:arg0 */
+struct Obj_002AEFD0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    f32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002AEFD0_a0[1 - 2 * (sizeof(Obj_002AEFD0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 3 functions; e.g. arg:002AF040:arg0, arg:002AF170:arg0, arg:002AF330:arg0 */
+struct Obj_002AF040_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    f32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002AF040_a0[1 - 2 * (sizeof(Obj_002AF040_a0) != 0x34)];
+
+/* 0x30 bytes; used by 3 functions; e.g. arg:002AF040:arg1, arg:002AF170:arg1, arg:002AF330:arg1 */
+struct Obj_002AF040_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AF040_a1[1 - 2 * (sizeof(Obj_002AF040_a1) != 0x30)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002AF0A0:arg0 */
+struct Obj_002AF0A0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    f32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002AF0A0_a0[1 - 2 * (sizeof(Obj_002AF0A0_a0) != 0x34)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002AF0A0:arg1 */
+struct Obj_002AF0A0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AF0A0_a1[1 - 2 * (sizeof(Obj_002AF0A0_a1) != 0x30)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002AF220:arg0 */
+struct Obj_002AF220_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    f32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002AF220_a0[1 - 2 * (sizeof(Obj_002AF220_a0) != 0x34)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002AF220:arg1 */
+struct Obj_002AF220_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AF220_a1[1 - 2 * (sizeof(Obj_002AF220_a1) != 0x30)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002AF420:arg0 */
+struct Obj_002AF420_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    f32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002AF420_a0[1 - 2 * (sizeof(Obj_002AF420_a0) != 0x34)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002AF420:arg1 */
+struct Obj_002AF420_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AF420_a1[1 - 2 * (sizeof(Obj_002AF420_a1) != 0x30)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002AF8E0:arg0 */
+struct Obj_002AF8E0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002AF8E0_a0[1 - 2 * (sizeof(Obj_002AF8E0_a0) != 0x20)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002AF8E0:arg1 */
+struct Obj_002AF8E0_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AF8E0_a1[1 - 2 * (sizeof(Obj_002AF8E0_a1) != 0x30)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002AFB20:arg0 */
+struct Obj_002AFB20_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002AFB20_a0[1 - 2 * (sizeof(Obj_002AFB20_a0) != 0x20)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002AFB20:arg1 */
+struct Obj_002AFB20_a1 {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AFB20_a1[1 - 2 * (sizeof(Obj_002AFB20_a1) != 0x30)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002AFCA0:arg1 */
+struct Obj_002AFCA0_a1 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AFCA0_a1[1 - 2 * (sizeof(Obj_002AFCA0_a1) != 0x30)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002AFCE0:arg0 */
+struct Obj_002AFCE0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002AFCE0_a0[1 - 2 * (sizeof(Obj_002AFCE0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 6 functions; e.g. arg:002AFD80:arg0, arg:002AFFA0:arg0, arg:002B0130:arg0 */
+struct Obj_002AFD80_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+    File * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002AFD80_a0[1 - 2 * (sizeof(Obj_002AFD80_a0) != 0x20)];
+
+/* 0x30 bytes; used by 6 functions; e.g. arg:002AFD80:arg1, arg:002AFFA0:arg1, arg:002B0130:arg1 */
+struct Obj_002AFD80_a1 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x1c];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002AFD80_a1[1 - 2 * (sizeof(Obj_002AFD80_a1) != 0x30)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002AFE00:arg0 */
+struct Obj_002AFE00_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002AFE00_a0[1 - 2 * (sizeof(Obj_002AFE00_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002B0000:arg0 */
+struct Obj_002B0000_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002B0000_a0[1 - 2 * (sizeof(Obj_002B0000_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002B0190:arg0 */
+struct Obj_002B0190_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002B0190_a0[1 - 2 * (sizeof(Obj_002B0190_a0) != 0x20)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002B0190:arg1 */
+struct Obj_002B0190_a1 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x28];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002B0190_a1[1 - 2 * (sizeof(Obj_002B0190_a1) != 0x30)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002B0290:arg0 */
+struct Obj_002B0290_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002B0290_a0[1 - 2 * (sizeof(Obj_002B0290_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002B0390:arg0 */
+struct Obj_002B0390_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002B0390_a0[1 - 2 * (sizeof(Obj_002B0390_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002B04F0:arg0 */
+struct Obj_002B04F0_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002B04F0_a0[1 - 2 * (sizeof(Obj_002B04F0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002B0590:arg0, tbl:00454400:arg0 */
+struct Obj_002B0590_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+    File * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002B0590_a0[1 - 2 * (sizeof(Obj_002B0590_a0) != 0x20)];
+
+/* 0x1a4 bytes; used by 5 functions; e.g. arg:002B0CA0:arg0, arg:002B0E00:arg0, arg:002B1160:arg0 */
+struct Obj_002B0CA0_a0 {
+    u8 pad_0[0x8];
+    Obj_002B1E90_a1 * unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x8];
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    u8 pad_28[0x90];
+    s32 unk_B8; /* 0xb8 */
+    s32 unk_BC; /* 0xbc */
+    s32 unk_C0; /* 0xc0 */
+    s32 unk_C4; /* 0xc4 */
+    s32 unk_C8; /* 0xc8 */
+    s32 unk_CC; /* 0xcc */
+    s32 unk_D0; /* 0xd0 */
+    s32 unk_D4; /* 0xd4 */
+    u8 pad_D8[0x30];
+    s32 unk_108; /* 0x108 */
+    u8 pad_10C[0x4];
+    s32 unk_110; /* 0x110 */
+    s32 unk_114; /* 0x114 */
+    s32 unk_118; /* 0x118 */
+    u8 pad_11C[0x4c];
+    s32 unk_168; /* 0x168 */
+    u8 pad_16C[0x4];
+    s32 unk_170; /* 0x170 */
+    u8 pad_174[0x24];
+    s32 unk_198; /* 0x198 */
+    u8 pad_19C[0x4];
+    s32 unk_1A0; /* 0x1a0 */
+};
+typedef char dbz_size_check_Obj_002B0CA0_a0[1 - 2 * (sizeof(Obj_002B0CA0_a0) != 0x1a4)];
+
+/* 0xbc bytes; used by 1 functions; e.g. arg:002B1590:arg0 */
+struct Obj_002B1590_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x94];
+    s32 unk_B8; /* 0xb8 */
+};
+typedef char dbz_size_check_Obj_002B1590_a0[1 - 2 * (sizeof(Obj_002B1590_a0) != 0xbc)];
+
+/* 0xbc bytes; used by 1 functions; e.g. arg:002B16B0:arg0 */
+struct Obj_002B16B0_a0 {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x94];
+    s32 unk_B8; /* 0xb8 */
+};
+typedef char dbz_size_check_Obj_002B16B0_a0[1 - 2 * (sizeof(Obj_002B16B0_a0) != 0xbc)];
+
+/* 0x28 bytes; used by 3 functions; e.g. arg:002B1B10:arg0, arg:002B1C60:arg0, arg:002B1D70:arg0 */
+struct Obj_002B1B10_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x4];
+    s32 unk_24; /* 0x24 */
+};
+typedef char dbz_size_check_Obj_002B1B10_a0[1 - 2 * (sizeof(Obj_002B1B10_a0) != 0x28)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:002B1E90:arg1, arg:002B1FF0:arg0>0x8, arg:002B2400:arg0>0x8 */
+struct Obj_002B1E90_a1 {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_Obj_002B1E90_a1[1 - 2 * (sizeof(Obj_002B1E90_a1) != 0x1c)];
+
+/* 0x144 bytes; used by 1 functions; e.g. arg:002B2400:arg0 */
+struct Obj_002B2400_a0 {
+    u8 pad_0[0x8];
+    Obj_002B1E90_a1 * unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    u8 pad_18[0x8];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x94];
+    s32 unk_B8; /* 0xb8 */
+    u8 pad_BC[0x1c];
+    s32 unk_D8; /* 0xd8 */
+    u8 pad_DC[0x4];
+    s32 unk_E0; /* 0xe0 */
+    s32 unk_E4; /* 0xe4 */
+    u8 pad_E8[0x58];
+    s32 unk_140; /* 0x140 */
+};
+typedef char dbz_size_check_Obj_002B2400_a0[1 - 2 * (sizeof(Obj_002B2400_a0) != 0x144)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B2C20:arg0 */
+struct Obj_002B2C20_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B2C20_a0[1 - 2 * (sizeof(Obj_002B2C20_a0) != 0x34)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002B2D00:arg0 */
+struct Obj_002B2D00_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002B2D00_a0[1 - 2 * (sizeof(Obj_002B2D00_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002B2D50:arg0 */
+struct Obj_002B2D50_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002B2D50_a0[1 - 2 * (sizeof(Obj_002B2D50_a0) != 0x38)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B2DA0:arg0 */
+struct Obj_002B2DA0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B2DA0_a0[1 - 2 * (sizeof(Obj_002B2DA0_a0) != 0x34)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002B2E40:arg0 */
+struct Obj_002B2E40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002B2E40_a0[1 - 2 * (sizeof(Obj_002B2E40_a0) != 0x38)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B3BA0:arg0 */
+struct Obj_002B3BA0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B3BA0_a0[1 - 2 * (sizeof(Obj_002B3BA0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B3C40:arg0 */
+struct Obj_002B3C40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B3C40_a0[1 - 2 * (sizeof(Obj_002B3C40_a0) != 0x34)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002B3D90:arg0 */
+struct Obj_002B3D90_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002B3D90_a0[1 - 2 * (sizeof(Obj_002B3D90_a0) != 0x38)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B4680:arg0 */
+struct Obj_002B4680_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B4680_a0[1 - 2 * (sizeof(Obj_002B4680_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B47D0:arg0 */
+struct Obj_002B47D0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B47D0_a0[1 - 2 * (sizeof(Obj_002B47D0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B4950:arg0 */
+struct Obj_002B4950_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B4950_a0[1 - 2 * (sizeof(Obj_002B4950_a0) != 0x34)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002B4AF0:arg2, stack:0026E950:0x30 */
+struct Obj_002B4AF0_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002B4AF0_a2[1 - 2 * (sizeof(Obj_002B4AF0_a2) != 0x20)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:002B5620:arg0, arg:002B5B30:arg0>0x30, arg:002B5CB0:arg0>0x30 */
+struct Obj_002B5620_a0 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    RenderNode * unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002B5620_a0[1 - 2 * (sizeof(Obj_002B5620_a0) != 0x10)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:002B58A0:arg0 */
+struct Obj_002B58A0_a0 {
+    u8 pad_0[0x4];
+    f32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    RenderNode * unk_C; /* 0xc */
+    RenderNode * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_002B58A0_a0[1 - 2 * (sizeof(Obj_002B58A0_a0) != 0x18)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B5A40:arg0, proven:Obj_002B5A40_a0 */
+struct Obj_002B5A40_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B5A40_a0[1 - 2 * (sizeof(Obj_002B5A40_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B5B30:arg0 */
+struct Obj_002B5B30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002B5620_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B5B30_a0[1 - 2 * (sizeof(Obj_002B5B30_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B5CB0:arg0 */
+struct Obj_002B5CB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002B5620_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B5CB0_a0[1 - 2 * (sizeof(Obj_002B5CB0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B5D20:arg0 */
+struct Obj_002B5D20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B5D20_a0[1 - 2 * (sizeof(Obj_002B5D20_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B5DC0:arg0 */
+struct Obj_002B5DC0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B5DC0_a0[1 - 2 * (sizeof(Obj_002B5DC0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B61E0:arg0 */
+struct Obj_002B61E0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B61E0_a0[1 - 2 * (sizeof(Obj_002B61E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B6C30:arg0 */
+struct Obj_002B6C30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B6C30_a0[1 - 2 * (sizeof(Obj_002B6C30_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B6DC0:arg0 */
+struct Obj_002B6DC0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B6DC0_a0[1 - 2 * (sizeof(Obj_002B6DC0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B7140:arg0 */
+struct Obj_002B7140_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B7140_a0[1 - 2 * (sizeof(Obj_002B7140_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B7180:arg0 */
+struct Obj_002B7180_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B7180_a0[1 - 2 * (sizeof(Obj_002B7180_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B71C0:arg0, arg:0027DDC0:arg0>0x30>0x30 */
+struct Obj_002B71C0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B71C0_a0[1 - 2 * (sizeof(Obj_002B71C0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 3 functions; e.g. arg:002B71E0:arg0, arg:002B7200:arg0, arg:002B7230:arg0 */
+struct Obj_002B71E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B71E0_a0[1 - 2 * (sizeof(Obj_002B71E0_a0) != 0x34)];
+
+/* 0x64 bytes; used by 2 functions; e.g. arg:002B7340:arg0, arg:002B7690:arg0 */
+struct Obj_002B7340_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    RenderNode * unk_C; /* 0xc */
+    u8 pad_10[0x30];
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s8 * unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0xa];
+    u8 unk_5E; /* 0x5e */
+    u8 unk_5F; /* 0x5f */
+    u8 unk_60; /* 0x60 */
+    u8 unk_61; /* 0x61 */
+    u8 unk_62; /* 0x62 */
+    u8 pad_63[0x1];
+};
+typedef char dbz_size_check_Obj_002B7340_a0[1 - 2 * (sizeof(Obj_002B7340_a0) != 0x64)];
+
+/* 0x6c bytes; used by 2 functions; e.g. arg:002B7800:arg0, arg:002B8410:arg0>0x30 */
+struct Obj_002B7800_a0 {
+    u8 pad_0[0x48];
+    RenderNode * unk_48; /* 0x48 */
+    RenderNode * unk_4C; /* 0x4c */
+    u8 pad_50[0x4];
+    SceneEffectRender_30 * unk_54; /* 0x54 */
+    u8 pad_58[0x6];
+    u8 unk_5E; /* 0x5e */
+    s8 unk_5F; /* 0x5f */
+    u8 pad_60[0x1];
+    s8 unk_61; /* 0x61 */
+    u8 pad_62[0x6];
+    f32 unk_68; /* 0x68 */
+};
+typedef char dbz_size_check_Obj_002B7800_a0[1 - 2 * (sizeof(Obj_002B7800_a0) != 0x6c)];
+
+/* 0x6c bytes; used by 4 functions; e.g. arg:002B7930:arg0, arg:002B7C40:arg0, arg:002B8B50:arg0>0x30 */
+struct Obj_002B7930_a0 {
+    RenderNode * unk_0; /* 0x0 */
+    RenderNode * unk_4; /* 0x4 */
+    RenderNode * unk_8; /* 0x8 */
+    RenderNode * unk_C; /* 0xc */
+    u8 pad_10[0x30];
+    RenderNode * unk_40; /* 0x40 */
+    RenderNode * unk_44; /* 0x44 */
+    RenderNode * unk_48; /* 0x48 */
+    RenderNode * unk_4C; /* 0x4c */
+    RenderNode * unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    u8 pad_58[0x5];
+    s8 unk_5D; /* 0x5d */
+    s8 unk_5E; /* 0x5e */
+    u8 unk_5F; /* 0x5f */
+    u8 pad_60[0x1];
+    s8 unk_61; /* 0x61 */
+    u8 pad_62[0x2];
+    u8 unk_64; /* 0x64 */
+    u8 pad_65[0x3];
+    f32 unk_68; /* 0x68 */
+};
+typedef char dbz_size_check_Obj_002B7930_a0[1 - 2 * (sizeof(Obj_002B7930_a0) != 0x6c)];
+
+/* 0x6c bytes; used by 2 functions; e.g. arg:002B7A60:arg0, arg:002B8D20:arg0>0x30 */
+struct Obj_002B7A60_a0 {
+    RenderNode * unk_0; /* 0x0 */
+    RenderNode * unk_4; /* 0x4 */
+    RenderNode * unk_8; /* 0x8 */
+    RenderNode * unk_C; /* 0xc */
+    u8 pad_10[0x30];
+    RenderNode * unk_40; /* 0x40 */
+    RenderNode * unk_44; /* 0x44 */
+    RenderNode * unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    RenderNode * unk_50; /* 0x50 */
+    SceneEffectRender_30 * unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    u8 unk_5C; /* 0x5c */
+    u8 unk_5D; /* 0x5d */
+    u8 unk_5E; /* 0x5e */
+    u8 pad_5F[0x2];
+    s8 unk_61; /* 0x61 */
+    u8 pad_62[0x1];
+    s8 unk_63; /* 0x63 */
+    u8 pad_64[0x4];
+    s32 unk_68; /* 0x68 */
+};
+typedef char dbz_size_check_Obj_002B7A60_a0[1 - 2 * (sizeof(Obj_002B7A60_a0) != 0x6c)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:002B7DC0:arg0 */
+struct Obj_002B7DC0_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x38];
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_002B7DC0_a0[1 - 2 * (sizeof(Obj_002B7DC0_a0) != 0x54)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B7F00:arg0 */
+struct Obj_002B7F00_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B7F00_a0[1 - 2 * (sizeof(Obj_002B7F00_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B8070:arg0 */
+struct Obj_002B8070_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B8070_a0[1 - 2 * (sizeof(Obj_002B8070_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B8260:arg0 */
+struct Obj_002B8260_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B8260_a0[1 - 2 * (sizeof(Obj_002B8260_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B8410:arg0 */
+struct Obj_002B8410_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002B7800_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B8410_a0[1 - 2 * (sizeof(Obj_002B8410_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B84F0:arg0 */
+struct Obj_002B84F0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B84F0_a0[1 - 2 * (sizeof(Obj_002B84F0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B8540:arg0 */
+struct Obj_002B8540_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B8540_a0[1 - 2 * (sizeof(Obj_002B8540_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B85F0:arg0 */
+struct Obj_002B85F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B85F0_a0[1 - 2 * (sizeof(Obj_002B85F0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B89E0:arg0 */
+struct Obj_002B89E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B89E0_a0[1 - 2 * (sizeof(Obj_002B89E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B8B50:arg0 */
+struct Obj_002B8B50_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002B7930_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B8B50_a0[1 - 2 * (sizeof(Obj_002B8B50_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B8C20:arg0 */
+struct Obj_002B8C20_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B8C20_a0[1 - 2 * (sizeof(Obj_002B8C20_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B8C70:arg0 */
+struct Obj_002B8C70_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B8C70_a0[1 - 2 * (sizeof(Obj_002B8C70_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B8D20:arg0 */
+struct Obj_002B8D20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002B7A60_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B8D20_a0[1 - 2 * (sizeof(Obj_002B8D20_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B91F0:arg0 */
+struct Obj_002B91F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B91F0_a0[1 - 2 * (sizeof(Obj_002B91F0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B92E0:arg0 */
+struct Obj_002B92E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B92E0_a0[1 - 2 * (sizeof(Obj_002B92E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002B93D0:arg0 */
+struct Obj_002B93D0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002B7930_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002B93D0_a0[1 - 2 * (sizeof(Obj_002B93D0_a0) != 0x34)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BA2A0:arg0 */
+struct Obj_002BA2A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BA2A0_a0[1 - 2 * (sizeof(Obj_002BA2A0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BA610:arg0 */
+struct Obj_002BA610_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BA610_a0[1 - 2 * (sizeof(Obj_002BA610_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BB5F0:arg0 */
+struct Obj_002BB5F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BB5F0_a0[1 - 2 * (sizeof(Obj_002BB5F0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 2 functions; e.g. arg:002BB650:arg0, arg:002BD140:arg0 */
+struct Obj_002BB650_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BB650_a0[1 - 2 * (sizeof(Obj_002BB650_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BB890:arg0 */
+struct Obj_002BB890_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BB890_a0[1 - 2 * (sizeof(Obj_002BB890_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BBA30:arg0 */
+struct Obj_002BBA30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BBA30_a0[1 - 2 * (sizeof(Obj_002BBA30_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BBCB0:arg0 */
+struct Obj_002BBCB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BBCB0_a0[1 - 2 * (sizeof(Obj_002BBCB0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BC000:arg0 */
+struct Obj_002BC000_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BC000_a0[1 - 2 * (sizeof(Obj_002BC000_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BC090:arg0 */
+struct Obj_002BC090_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BC090_a0[1 - 2 * (sizeof(Obj_002BC090_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BC120:arg0 */
+struct Obj_002BC120_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BC120_a0[1 - 2 * (sizeof(Obj_002BC120_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BC250:arg0 */
+struct Obj_002BC250_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BC250_a0[1 - 2 * (sizeof(Obj_002BC250_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BC7E0:arg0 */
+struct Obj_002BC7E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BC7E0_a0[1 - 2 * (sizeof(Obj_002BC7E0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BC920:arg0 */
+struct Obj_002BC920_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BC920_a0[1 - 2 * (sizeof(Obj_002BC920_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BCA30:arg0 */
+struct Obj_002BCA30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BCA30_a0[1 - 2 * (sizeof(Obj_002BCA30_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BCAE0:arg0 */
+struct Obj_002BCAE0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BCAE0_a0[1 - 2 * (sizeof(Obj_002BCAE0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BCBE0:arg0 */
+struct Obj_002BCBE0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BCBE0_a0[1 - 2 * (sizeof(Obj_002BCBE0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BCCD0:arg0 */
+struct Obj_002BCCD0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BCCD0_a0[1 - 2 * (sizeof(Obj_002BCCD0_a0) != 0x20)];
+
+/* 0x34 bytes; used by 2 functions; e.g. arg:002BD400:arg0, arg:00307270:arg0, stack:00293250:0x50 */
+struct Obj_002BD400_a0 {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+    s8 unk_4; /* 0x4 */
+    s8 unk_5; /* 0x5 */
+    s8 unk_6; /* 0x6 */
+    s8 unk_7; /* 0x7 */
+    s8 unk_8; /* 0x8 */
+    s8 unk_9; /* 0x9 */
+    s8 unk_A; /* 0xa */
+    s8 unk_B; /* 0xb */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002BD400_a0[1 - 2 * (sizeof(Obj_002BD400_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002BD6B0:arg0, stack:00292A40:0x50, stack:00294A10:0x110 */
+struct Obj_002BD6B0_a0 {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+    s8 unk_4; /* 0x4 */
+    s8 unk_5; /* 0x5 */
+    s8 unk_6; /* 0x6 */
+    s8 unk_7; /* 0x7 */
+    s8 unk_8; /* 0x8 */
+    s8 unk_9; /* 0x9 */
+    s8 unk_A; /* 0xa */
+    s8 unk_B; /* 0xb */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002BD6B0_a0[1 - 2 * (sizeof(Obj_002BD6B0_a0) != 0x34)];
+
+/* 0xe30 bytes; used by 3 functions; e.g. arg:002BDD10:arg0, arg:002BF970:arg0, g:005AA550 */
+struct Obj_002BDD10_a0 {
+    File * unk_0; /* 0x0 */
+    u8 pad_4[0xb0];
+    s8 * unk_B4; /* 0xb4 */
+    s8 * unk_B8; /* 0xb8 */
+    u8 pad_BC[0x1c];
+    s32 unk_D8; /* 0xd8 */
+    u8 pad_DC[0xd54];
+};
+typedef char dbz_size_check_Obj_002BDD10_a0[1 - 2 * (sizeof(Obj_002BDD10_a0) != 0xe30)];
+
+/* 0x30 bytes; used by 3 functions; e.g. arg:002BDF50:arg1, arg:002BE710:arg0, arg:002BE830:arg0 */
+struct Obj_002BDF50_a1 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    u8 pad_18[0xc];
+    s32 unk_24; /* 0x24 */
+    u8 pad_28[0x2];
+    s16 unk_2A; /* 0x2a */
+    s16 unk_2C; /* 0x2c */
+    u8 pad_2E[0x2];
+};
+typedef char dbz_size_check_Obj_002BDF50_a1[1 - 2 * (sizeof(Obj_002BDF50_a1) != 0x30)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:002BE320:arg0, arg:002BFE60:arg0 */
+struct Obj_002BE320_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002BE320_a0[1 - 2 * (sizeof(Obj_002BE320_a0) != 0x10)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002BE530:arg0 */
+struct Obj_002BE530_a0 {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+    u8 pad_18[0x4];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002BE530_a0[1 - 2 * (sizeof(Obj_002BE530_a0) != 0x20)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002BEF00:arg0 */
+struct Obj_002BEF00_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002BEF00_a0[1 - 2 * (sizeof(Obj_002BEF00_a0) != 0x34)];
+
+/* 0x29c bytes; used by 1 functions; e.g. arg:002BF850:arg0 */
+struct Obj_002BF850_a0 {
+    u8 pad_0[0x25c];
+    s8 * unk_25C; /* 0x25c */
+    u8 pad_260[0x38];
+    s32 unk_298; /* 0x298 */
+};
+typedef char dbz_size_check_Obj_002BF850_a0[1 - 2 * (sizeof(Obj_002BF850_a0) != 0x29c)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002BFC00:arg0, stack:00293250:0x20, stack:00293950:0xb0 */
+struct Obj_002BFC00_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+};
+typedef char dbz_size_check_Obj_002BFC00_a0[1 - 2 * (sizeof(Obj_002BFC00_a0) != 0x30)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002BFFD0:arg0 */
+struct Obj_002BFFD0_a0 {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x8];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    u8 pad_1C[0x4];
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    f32 unk_28; /* 0x28 */
+    u8 pad_2C[0x4];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002BFFD0_a0[1 - 2 * (sizeof(Obj_002BFFD0_a0) != 0x40)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:002C0220:arg0 */
+struct Obj_002C0220_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x1a];
+    u16 unk_3A; /* 0x3a */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_002C0220_a0[1 - 2 * (sizeof(Obj_002C0220_a0) != 0x44)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:002C02C0:arg0 */
+struct Obj_002C02C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x1a];
+    u16 unk_3A; /* 0x3a */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+    f32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_002C02C0_a0[1 - 2 * (sizeof(Obj_002C02C0_a0) != 0x50)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002C03E0:arg0 */
+struct Obj_002C03E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s16 unk_38; /* 0x38 */
+    u8 pad_3A[0x2];
+};
+typedef char dbz_size_check_Obj_002C03E0_a0[1 - 2 * (sizeof(Obj_002C03E0_a0) != 0x3c)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002C04B0:arg0, arg:00265B40:arg0>0x34>0x4c */
+struct Obj_002C04B0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002C04B0_a0[1 - 2 * (sizeof(Obj_002C04B0_a0) != 0x38)];
+
+/* 0xb4 bytes; used by 1 functions; e.g. arg:002C0860:arg0, stack:002C0860:0xa0>0x0 */
+struct Obj_002C0860_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    s8 * unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    RenderNode * unk_20; /* 0x20 */
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x6e];
+    u8 unk_AA; /* 0xaa */
+    u8 pad_AB[0x1];
+    u8 unk_AC; /* 0xac */
+    u8 pad_AD[0x2];
+    u8 unk_AF; /* 0xaf */
+    u8 unk_B0; /* 0xb0 */
+    u8 pad_B1[0x1];
+    u8 unk_B2; /* 0xb2 */
+    u8 pad_B3[0x1];
+};
+typedef char dbz_size_check_Obj_002C0860_a0[1 - 2 * (sizeof(Obj_002C0860_a0) != 0xb4)];
+
+/* 0xc8 bytes; used by 2 functions; e.g. arg:002C0FC0:arg0, arg:002C2560:arg0>0x30 */
+struct Obj_002C0FC0_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    RenderNode * unk_C; /* 0xc */
+    RenderNode * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    u8 pad_18[0x14];
+    RenderNode * unk_2C; /* 0x2c */
+    u8 pad_30[0x70];
+    Tcb * unk_A0; /* 0xa0 */
+    u8 pad_A4[0x8];
+    u8 unk_AC; /* 0xac */
+    u8 pad_AD[0x2];
+    s8 unk_AF; /* 0xaf */
+    u8 pad_B0[0x1];
+    u8 unk_B1; /* 0xb1 */
+    u8 unk_B2; /* 0xb2 */
+    u8 pad_B3[0x11];
+    f32 unk_C4; /* 0xc4 */
+};
+typedef char dbz_size_check_Obj_002C0FC0_a0[1 - 2 * (sizeof(Obj_002C0FC0_a0) != 0xc8)];
+
+/* 0xc8 bytes; used by 2 functions; e.g. arg:002C1160:arg0, arg:002C29A0:arg0>0x30 */
+struct Obj_002C1160_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x18];
+    RenderNode * unk_24; /* 0x24 */
+    RenderNode * unk_28; /* 0x28 */
+    u8 pad_2C[0x8];
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    u8 pad_3C[0x60];
+    SceneEffectRender_30 * unk_9C; /* 0x9c */
+    u8 pad_A0[0xc];
+    u8 unk_AC; /* 0xac */
+    u8 pad_AD[0x2];
+    s8 unk_AF; /* 0xaf */
+    u8 pad_B0[0x14];
+    s32 unk_C4; /* 0xc4 */
+};
+typedef char dbz_size_check_Obj_002C1160_a0[1 - 2 * (sizeof(Obj_002C1160_a0) != 0xc8)];
+
+/* 0xc8 bytes; used by 2 functions; e.g. arg:002C1320:arg0, arg:002C1CF0:arg0>0x30 */
+struct Obj_002C1320_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    RenderNode * unk_C; /* 0xc */
+    RenderNode * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    RenderNode * unk_20; /* 0x20 */
+    RenderNode * unk_24; /* 0x24 */
+    RenderNode * unk_28; /* 0x28 */
+    RenderNode * unk_2C; /* 0x2c */
+    RenderNode * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    u8 pad_3C[0x64];
+    s32 unk_A0; /* 0xa0 */
+    u8 pad_A4[0x8];
+    u8 unk_AC; /* 0xac */
+    u8 pad_AD[0x2];
+    s8 unk_AF; /* 0xaf */
+    u8 pad_B0[0x14];
+    s32 unk_C4; /* 0xc4 */
+};
+typedef char dbz_size_check_Obj_002C1320_a0[1 - 2 * (sizeof(Obj_002C1320_a0) != 0xc8)];
+
+/* 0xc8 bytes; used by 2 functions; e.g. arg:002C15E0:arg0, arg:002C3120:arg0>0x30 */
+struct Obj_002C15E0_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x18];
+    RenderNode * unk_24; /* 0x24 */
+    RenderNode * unk_28; /* 0x28 */
+    u8 pad_2C[0x8];
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    u8 pad_3C[0x70];
+    u8 unk_AC; /* 0xac */
+    u8 pad_AD[0x2];
+    s8 unk_AF; /* 0xaf */
+    u8 pad_B0[0x14];
+    f32 unk_C4; /* 0xc4 */
+};
+typedef char dbz_size_check_Obj_002C15E0_a0[1 - 2 * (sizeof(Obj_002C15E0_a0) != 0xc8)];
+
+/* 0xc8 bytes; used by 2 functions; e.g. arg:002C1720:arg0, arg:002C28A0:arg0>0x30 */
+struct Obj_002C1720_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x18];
+    RenderNode * unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    u8 pad_2C[0x8];
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    u8 pad_3C[0x6f];
+    u8 unk_AB; /* 0xab */
+    u8 pad_AC[0x1];
+    u8 unk_AD; /* 0xad */
+    u8 pad_AE[0x1];
+    s8 unk_AF; /* 0xaf */
+    u8 pad_B0[0x14];
+    f32 unk_C4; /* 0xc4 */
+};
+typedef char dbz_size_check_Obj_002C1720_a0[1 - 2 * (sizeof(Obj_002C1720_a0) != 0xc8)];
+
+/* 0xc8 bytes; used by 2 functions; e.g. arg:002C1860:arg0, arg:002C3D20:arg0>0x30 */
+struct Obj_002C1860_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    RenderNode * unk_8; /* 0x8 */
+    RenderNode * unk_C; /* 0xc */
+    RenderNode * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    RenderNode * unk_20; /* 0x20 */
+    RenderNode * unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    RenderNode * unk_2C; /* 0x2c */
+    RenderNode * unk_30; /* 0x30 */
+    RenderNode * unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    u8 pad_3C[0x6f];
+    u8 unk_AB; /* 0xab */
+    u8 pad_AC[0x1];
+    u8 unk_AD; /* 0xad */
+    u8 pad_AE[0x16];
+    s32 unk_C4; /* 0xc4 */
+};
+typedef char dbz_size_check_Obj_002C1860_a0[1 - 2 * (sizeof(Obj_002C1860_a0) != 0xc8)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C1A00:arg0 */
+struct Obj_002C1A00_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C1A00_a0[1 - 2 * (sizeof(Obj_002C1A00_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C1AA0:arg0 */
+struct Obj_002C1AA0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C1AA0_a0[1 - 2 * (sizeof(Obj_002C1AA0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C1BC0:arg0 */
+struct Obj_002C1BC0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C1BC0_a0[1 - 2 * (sizeof(Obj_002C1BC0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C1CF0:arg0 */
+struct Obj_002C1CF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002C1320_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C1CF0_a0[1 - 2 * (sizeof(Obj_002C1CF0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C1E10:arg0 */
+struct Obj_002C1E10_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C1E10_a0[1 - 2 * (sizeof(Obj_002C1E10_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C1F90:arg0 */
+struct Obj_002C1F90_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C1F90_a0[1 - 2 * (sizeof(Obj_002C1F90_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C2470:arg0 */
+struct Obj_002C2470_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C2470_a0[1 - 2 * (sizeof(Obj_002C2470_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C2560:arg0 */
+struct Obj_002C2560_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002C0FC0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C2560_a0[1 - 2 * (sizeof(Obj_002C2560_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C27B0:arg0 */
+struct Obj_002C27B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C27B0_a0[1 - 2 * (sizeof(Obj_002C27B0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C28A0:arg0 */
+struct Obj_002C28A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002C1720_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C28A0_a0[1 - 2 * (sizeof(Obj_002C28A0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C29A0:arg0 */
+struct Obj_002C29A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002C1160_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C29A0_a0[1 - 2 * (sizeof(Obj_002C29A0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C2FF0:arg0 */
+struct Obj_002C2FF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C2FF0_a0[1 - 2 * (sizeof(Obj_002C2FF0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C3120:arg0 */
+struct Obj_002C3120_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002C15E0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C3120_a0[1 - 2 * (sizeof(Obj_002C3120_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C3220:arg0 */
+struct Obj_002C3220_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C3220_a0[1 - 2 * (sizeof(Obj_002C3220_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C32C0:arg0 */
+struct Obj_002C32C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C32C0_a0[1 - 2 * (sizeof(Obj_002C32C0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C3A10:arg0 */
+struct Obj_002C3A10_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C3A10_a0[1 - 2 * (sizeof(Obj_002C3A10_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C3B40:arg0 */
+struct Obj_002C3B40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C3B40_a0[1 - 2 * (sizeof(Obj_002C3B40_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C3D20:arg0 */
+struct Obj_002C3D20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002C1860_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C3D20_a0[1 - 2 * (sizeof(Obj_002C3D20_a0) != 0x34)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002C63C0:arg0 */
+struct Obj_002C63C0_a0 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    u8 pad_C[0x24];
+    f32 unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002C63C0_a0[1 - 2 * (sizeof(Obj_002C63C0_a0) != 0x38)];
+
+/* 0x50 bytes; used by 2 functions; e.g. arg:002C63C0:arg1, arg:002C6700:arg0 */
+struct Obj_002C63C0_a1 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x1c];
+    f32 unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    f32 unk_28; /* 0x28 */
+    f32 unk_2C; /* 0x2c */
+    s64 unk_30; /* 0x30 */
+    u8 pad_38[0x6];
+    s16 unk_3E; /* 0x3e */
+    u8 pad_40[0xc];
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_Obj_002C63C0_a1[1 - 2 * (sizeof(Obj_002C63C0_a1) != 0x50)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:002C63C0:arg2, stack:002C6700:0x80 */
+struct Obj_002C63C0_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002C63C0_a2[1 - 2 * (sizeof(Obj_002C63C0_a2) != 0x10)];
+
+/* 0x58 bytes; used by 2 functions; e.g. arg:002C6EF0:arg1, arg:002C7010:arg0 */
+struct Obj_002C6EF0_a1 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x8];
+    s8 * unk_14; /* 0x14 */
+    u8 pad_18[0x8];
+    f32 unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    f32 unk_28; /* 0x28 */
+    f32 unk_2C; /* 0x2c */
+    s64 unk_30; /* 0x30 */
+    u8 pad_38[0x6];
+    s16 unk_3E; /* 0x3e */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s64 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_002C6EF0_a1[1 - 2 * (sizeof(Obj_002C6EF0_a1) != 0x58)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:002C6EF0:arg2, stack:002C7010:0xe0 */
+struct Obj_002C6EF0_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002C6EF0_a2[1 - 2 * (sizeof(Obj_002C6EF0_a2) != 0x10)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002C7E00:arg0 */
+struct Obj_002C7E00_a0 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    u8 pad_C[0x24];
+    f32 unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002C7E00_a0[1 - 2 * (sizeof(Obj_002C7E00_a0) != 0x38)];
+
+/* 0x58 bytes; used by 2 functions; e.g. arg:002C7E00:arg1, arg:002C8360:arg0 */
+struct Obj_002C7E00_a1 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x8];
+    s8 * unk_14; /* 0x14 */
+    u8 pad_18[0x8];
+    f32 unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    f32 unk_28; /* 0x28 */
+    f32 unk_2C; /* 0x2c */
+    s64 unk_30; /* 0x30 */
+    u8 pad_38[0x6];
+    s16 unk_3E; /* 0x3e */
+    u8 pad_40[0x8];
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s64 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_Obj_002C7E00_a1[1 - 2 * (sizeof(Obj_002C7E00_a1) != 0x58)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:002C7E00:arg2, stack:002C8360:0xb0 */
+struct Obj_002C7E00_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002C7E00_a2[1 - 2 * (sizeof(Obj_002C7E00_a2) != 0x10)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002C8A80:arg0 */
+struct Obj_002C8A80_a0 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002C8A80_a0[1 - 2 * (sizeof(Obj_002C8A80_a0) != 0x3c)];
+
+/* 0x60 bytes; used by 2 functions; e.g. arg:002C8A80:arg1, arg:002C8D30:arg0 */
+struct Obj_002C8A80_a1 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x8];
+    s8 * unk_14; /* 0x14 */
+    u8 pad_18[0x8];
+    f32 unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    f32 unk_28; /* 0x28 */
+    f32 unk_2C; /* 0x2c */
+    s64 unk_30; /* 0x30 */
+    u8 pad_38[0x6];
+    s16 unk_3E; /* 0x3e */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s64 unk_50; /* 0x50 */
+    f32 unk_58; /* 0x58 */
+    u8 pad_5C[0x4];
+};
+typedef char dbz_size_check_Obj_002C8A80_a1[1 - 2 * (sizeof(Obj_002C8A80_a1) != 0x60)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:002C8A80:arg2, stack:002C8D30:0x150 */
+struct Obj_002C8A80_a2 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002C8A80_a2[1 - 2 * (sizeof(Obj_002C8A80_a2) != 0x10)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C9B20:arg0 */
+struct Obj_002C9B20_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C9B20_a0[1 - 2 * (sizeof(Obj_002C9B20_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002C9BC0:arg0 */
+struct Obj_002C9BC0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002C9BC0_a0[1 - 2 * (sizeof(Obj_002C9BC0_a0) != 0x34)];
+
+/* 0x404 bytes; used by 1 functions; e.g. arg:002CA7D0:arg0 */
+struct Obj_002CA7D0_a0 {
+    u8 pad_0[0x3fc];
+    s32 unk_3FC; /* 0x3fc */
+    s32 unk_400; /* 0x400 */
+};
+typedef char dbz_size_check_Obj_002CA7D0_a0[1 - 2 * (sizeof(Obj_002CA7D0_a0) != 0x404)];
+
+/* 0x7 bytes; used by 1 functions; e.g. arg:002CC120:arg0 */
+struct Obj_002CC120_a0 {
+    u8 pad_0[0x6];
+    s8 unk_6; /* 0x6 */
+};
+typedef char dbz_size_check_Obj_002CC120_a0[1 - 2 * (sizeof(Obj_002CC120_a0) != 0x7)];
+
+/* 0x154 bytes; used by 1 functions; e.g. arg:002CC760:arg0, tbl:00468268:arg0 */
+struct Obj_002CC760_a0 {
+    u8 pad_0[0x152];
+    s16 unk_152; /* 0x152 */
+};
+typedef char dbz_size_check_Obj_002CC760_a0[1 - 2 * (sizeof(Obj_002CC760_a0) != 0x154)];
+
+/* 0x14 bytes; used by 2 functions; e.g. arg:002CC840:arg0, arg:002CCB70:arg0, lvar:002CC840:0xac */
+struct Obj_002CC840_a0 {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    RenderNode * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002CC840_a0[1 - 2 * (sizeof(Obj_002CC840_a0) != 0x14)];
+
+/* 0xec4 bytes; used by 36 functions; e.g. arg:002CC840:arg1, arg:002CCB70:arg1, ret:0021C660 */
+struct Obj_002CC840_a1 {
+    s16 unk_0; /* 0x0 */
+    s16 unk_2; /* 0x2 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    u32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s16 unk_1C; /* 0x1c */
+    u8 pad_1E[0x1c];
+    s16 unk_3A; /* 0x3a */
+    s16 unk_3C; /* 0x3c */
+    s16 unk_3E; /* 0x3e */
+    s16 unk_40; /* 0x40 */
+    s16 unk_42; /* 0x42 */
+    u8 pad_44[0x84];
+    s32 unk_C8; /* 0xc8 */
+    s32 unk_CC; /* 0xcc */
+    s32 unk_D0; /* 0xd0 */
+    s32 unk_D4; /* 0xd4 */
+    f32 unk_D8; /* 0xd8 */
+    f32 unk_DC; /* 0xdc */
+    f32 unk_E0; /* 0xe0 */
+    f32 unk_E4; /* 0xe4 */
+    s32 unk_E8; /* 0xe8 */
+    f32 unk_EC; /* 0xec */
+    s32 unk_F0; /* 0xf0 */
+    f32 unk_F4; /* 0xf4 */
+    u8 pad_F8[0xc];
+    f32 unk_104; /* 0x104 */
+    f32 unk_108; /* 0x108 */
+    u8 pad_10C[0xb94];
+    s8 unk_CA0; /* 0xca0 */
+    u8 pad_CA1[0x1f];
+    s16 unk_CC0; /* 0xcc0 */
+    u8 pad_CC2[0x2];
+    s16 unk_CC4; /* 0xcc4 */
+    u8 pad_CC6[0xe];
+    s32 unk_CD4; /* 0xcd4 */
+    s32 unk_CD8; /* 0xcd8 */
+    s32 unk_CDC; /* 0xcdc */
+    s32 unk_CE0; /* 0xce0 */
+    s16 unk_CE4; /* 0xce4 */
+    u8 pad_CE6[0x1a6];
+    s8 * unk_E8C; /* 0xe8c */
+    u8 pad_E90[0x30];
+    Obj_0023F3F0_a2 * unk_EC0; /* 0xec0 */
+};
+typedef char dbz_size_check_Obj_002CC840_a1[1 - 2 * (sizeof(Obj_002CC840_a1) != 0xec4)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:002CCFD0:arg0 */
+struct Obj_002CCFD0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    u8 pad_34[0xc];
+    RenderNode * unk_40; /* 0x40 */
+    RenderNode * unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_002CCFD0_a0[1 - 2 * (sizeof(Obj_002CCFD0_a0) != 0x48)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002CD0C0:arg0 */
+struct Obj_002CD0C0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x8];
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002CD0C0_a0[1 - 2 * (sizeof(Obj_002CD0C0_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002CD1B0:arg0 */
+struct Obj_002CD1B0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002CD1B0_a0[1 - 2 * (sizeof(Obj_002CD1B0_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002CD2D0:arg0 */
+struct Obj_002CD2D0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002CD2D0_a0[1 - 2 * (sizeof(Obj_002CD2D0_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002CD480:arg0 */
+struct Obj_002CD480_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002CD480_a0[1 - 2 * (sizeof(Obj_002CD480_a0) != 0x40)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002CD9E0:arg0 */
+struct Obj_002CD9E0_a0 {
+    u8 pad_0[0x38];
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002CD9E0_a0[1 - 2 * (sizeof(Obj_002CD9E0_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002CDA30:arg0 */
+struct Obj_002CDA30_a0 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002CDA30_a0[1 - 2 * (sizeof(Obj_002CDA30_a0) != 0x3c)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002CDB80:arg0 */
+struct Obj_002CDB80_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002CDB80_a0[1 - 2 * (sizeof(Obj_002CDB80_a0) != 0x38)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002CDD00:arg0 */
+struct Obj_002CDD00_a0 {
+    u8 pad_0[0x38];
+    s8 * unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002CDD00_a0[1 - 2 * (sizeof(Obj_002CDD00_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002CDD50:arg0 */
+struct Obj_002CDD50_a0 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002CDD50_a0[1 - 2 * (sizeof(Obj_002CDD50_a0) != 0x3c)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002CE0A0:arg0 */
+struct Obj_002CE0A0_a0 {
+    u8 pad_0[0x10];
+    Obj_001F5AB0_a0 * unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002CE0A0_a0[1 - 2 * (sizeof(Obj_002CE0A0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002CE2A0:arg0 */
+struct Obj_002CE2A0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002CE2A0_a0[1 - 2 * (sizeof(Obj_002CE2A0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002CE3D0:arg0 */
+struct Obj_002CE3D0_a0 {
+    u8 pad_0[0x10];
+    Obj_001F5AB0_a0 * unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002CE3D0_a0[1 - 2 * (sizeof(Obj_002CE3D0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002CE500:arg0 */
+struct Obj_002CE500_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002CE500_a0[1 - 2 * (sizeof(Obj_002CE500_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002CE7E0:arg0 */
+struct Obj_002CE7E0_a0 {
+    u8 pad_0[0x10];
+    EffectTimelineTrack * unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002CE7E0_a0[1 - 2 * (sizeof(Obj_002CE7E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002CE980:arg0 */
+struct Obj_002CE980_a0 {
+    u8 pad_0[0x10];
+    Obj_001F5A70_a0 * unk_10; /* 0x10 */
+    u8 pad_14[0x1c];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002CE980_a0[1 - 2 * (sizeof(Obj_002CE980_a0) != 0x34)];
+
+/* 0x18 bytes; used by 2 functions; e.g. arg:002CF180:arg0, arg:002CF2B0:arg0, tbl:00456A3C:arg0 */
+struct Obj_002CF180_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_002CF180_a0[1 - 2 * (sizeof(Obj_002CF180_a0) != 0x18)];
+
+/* 0x18 bytes; used by 2 functions; e.g. arg:002CF3B0:arg0, arg:002CF500:arg0, tbl:00456A30:arg0 */
+struct Obj_002CF3B0_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_002CF3B0_a0[1 - 2 * (sizeof(Obj_002CF3B0_a0) != 0x18)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002CFA90:arg0 */
+struct Obj_002CFA90_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002CFA90_a0[1 - 2 * (sizeof(Obj_002CFA90_a0) != 0x34)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:002D2AD0:arg0, stack:002E0170:0x40, stack:002E0260:0x80 */
+struct Obj_002D2AD0_a0 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_002D2AD0_a0[1 - 2 * (sizeof(Obj_002D2AD0_a0) != 0x8)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:002D2AD0:arg1, stack:002E0170:0x30, stack:002E0260:0x70 */
+struct Obj_002D2AD0_a1 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_002D2AD0_a1[1 - 2 * (sizeof(Obj_002D2AD0_a1) != 0x8)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:002D4530:arg0, stack:002D4930:0x40, stack:002D4BC0:0x40 */
+struct Obj_002D4530_a0 {
+    f32 unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002D4530_a0[1 - 2 * (sizeof(Obj_002D4530_a0) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:002D4530:arg1, stack:002D4930:0x60, stack:002D4BC0:0x60 */
+struct Obj_002D4530_a1 {
+    u8 pad_0[0xc];
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_002D4530_a1[1 - 2 * (sizeof(Obj_002D4530_a1) != 0x10)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002DEFF0:arg0 */
+struct Obj_002DEFF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002DEFF0_a0[1 - 2 * (sizeof(Obj_002DEFF0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002DFE20:arg0 */
+struct Obj_002DFE20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002DFE20_a0[1 - 2 * (sizeof(Obj_002DFE20_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002DFEC0:arg0 */
+struct Obj_002DFEC0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002DFEC0_a0[1 - 2 * (sizeof(Obj_002DFEC0_a0) != 0x20)];
+
+/* 0x2bae0 bytes; used by 1 functions; e.g. arg:002E1BD0:arg0 */
+struct Obj_002E1BD0_a0 {
+    u8 pad_0[0x2ba86];
+    s8 unk_2BA86; /* 0x2ba86 */
+    s8 unk_2BA87; /* 0x2ba87 */
+    u8 pad_2BA88[0x8];
+    s8 unk_2BA90; /* 0x2ba90 */
+    s8 unk_2BA91; /* 0x2ba91 */
+    u8 pad_2BA92[0xa];
+    s16 unk_2BA9C; /* 0x2ba9c */
+    s16 unk_2BA9E; /* 0x2ba9e */
+    s16 unk_2BAA0; /* 0x2baa0 */
+    s8 unk_2BAA2; /* 0x2baa2 */
+    s8 unk_2BAA3; /* 0x2baa3 */
+    u8 pad_2BAA4[0x8];
+    s8 unk_2BAAC; /* 0x2baac */
+    s8 unk_2BAAD; /* 0x2baad */
+    u8 pad_2BAAE[0xc];
+    s16 unk_2BABA; /* 0x2baba */
+    s16 unk_2BABC; /* 0x2babc */
+    u8 pad_2BABE[0x2];
+    s32 unk_2BAC0; /* 0x2bac0 */
+    s32 unk_2BAC4; /* 0x2bac4 */
+    s16 unk_2BAC8; /* 0x2bac8 */
+    u8 pad_2BACA[0x2];
+    s32 unk_2BACC; /* 0x2bacc */
+    s32 unk_2BAD0; /* 0x2bad0 */
+    s32 unk_2BAD4; /* 0x2bad4 */
+    s32 unk_2BAD8; /* 0x2bad8 */
+    s8 unk_2BADC; /* 0x2badc */
+    u8 pad_2BADD[0x3];
+};
+typedef char dbz_size_check_Obj_002E1BD0_a0[1 - 2 * (sizeof(Obj_002E1BD0_a0) != 0x2bae0)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002E1F90:arg0 */
+struct Obj_002E1F90_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002E1F90_a0[1 - 2 * (sizeof(Obj_002E1F90_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002E2040:arg0 */
+struct Obj_002E2040_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002E2040_a0[1 - 2 * (sizeof(Obj_002E2040_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002E2290:arg0 */
+struct Obj_002E2290_a0 {
+    s8 unk_0; /* 0x0 */
+    u8 pad_1[0x1];
+    s8 unk_2; /* 0x2 */
+    u8 pad_3[0x1];
+    s8 unk_4; /* 0x4 */
+    s8 unk_5; /* 0x5 */
+    u8 pad_6[0xa];
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0x8];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002E2290_a0[1 - 2 * (sizeof(Obj_002E2290_a0) != 0x20)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E2630:arg0 */
+struct Obj_002E2630_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E2630_a0[1 - 2 * (sizeof(Obj_002E2630_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E2690:arg0 */
+struct Obj_002E2690_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E2690_a0[1 - 2 * (sizeof(Obj_002E2690_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E2700:arg0 */
+struct Obj_002E2700_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E2700_a0[1 - 2 * (sizeof(Obj_002E2700_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E2850:arg0 */
+struct Obj_002E2850_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E2850_a0[1 - 2 * (sizeof(Obj_002E2850_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E2E50:arg0 */
+struct Obj_002E2E50_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E2E50_a0[1 - 2 * (sizeof(Obj_002E2E50_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E2F30:arg0 */
+struct Obj_002E2F30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E2F30_a0[1 - 2 * (sizeof(Obj_002E2F30_a0) != 0x34)];
+
+/* 0x60 bytes; used by 2 functions; e.g. arg:002E35A0:arg0, arg:002E36B0:arg0, g:0046F480 */
+struct Obj_002E35A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0x8];
+    s32 unk_54; /* 0x54 */
+    CharacterLightTransformOwner * unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_002E35A0_a0[1 - 2 * (sizeof(Obj_002E35A0_a0) != 0x60)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002E37C0:arg0 */
+struct Obj_002E37C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s32 unk_3C; /* 0x3c */
+    u8 pad_40[0x8];
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0x4];
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s8 * unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_002E37C0_a0[1 - 2 * (sizeof(Obj_002E37C0_a0) != 0x60)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002E3980:arg0 */
+struct Obj_002E3980_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x28];
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0x8];
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_002E3980_a0[1 - 2 * (sizeof(Obj_002E3980_a0) != 0x60)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:002E3A50:arg0 */
+struct Obj_002E3A50_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    u32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x4];
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Obj_002E3A50_a0[1 - 2 * (sizeof(Obj_002E3A50_a0) != 0x60)];
+
+/* 0x118 bytes; used by 5 functions; e.g. arg:002E44A0:arg0, arg:002E46A0:arg0, arg:002E4AC0:arg0 */
+struct Obj_002E44A0_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x8];
+    s8 * unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s8 * unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    u8 pad_28[0xa6];
+    u8 unk_CE; /* 0xce */
+    u8 pad_CF[0x24];
+    u8 unk_F3; /* 0xf3 */
+    u8 unk_F4; /* 0xf4 */
+    u8 unk_F5; /* 0xf5 */
+    u8 pad_F6[0x2];
+    s32 unk_F8; /* 0xf8 */
+    u8 pad_FC[0x18];
+    s8 * unk_114; /* 0x114 */
+};
+typedef char dbz_size_check_Obj_002E44A0_a0[1 - 2 * (sizeof(Obj_002E44A0_a0) != 0x118)];
+
+/* 0x114 bytes; used by 2 functions; e.g. arg:002E5040:arg0, arg:002E5980:arg0>0x30 */
+struct Obj_002E5040_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    SceneEffectRender_30 * unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    RenderNode * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    u8 pad_20[0x4];
+    RenderNode * unk_24; /* 0x24 */
+    u8 pad_28[0xa5];
+    u8 unk_CD; /* 0xcd */
+    u8 pad_CE[0x26];
+    s8 unk_F4; /* 0xf4 */
+    u8 pad_F5[0x17];
+    f32 unk_10C; /* 0x10c */
+    s32 unk_110; /* 0x110 */
+};
+typedef char dbz_size_check_Obj_002E5040_a0[1 - 2 * (sizeof(Obj_002E5040_a0) != 0x114)];
+
+/* 0x110 bytes; used by 3 functions; e.g. arg:002E5170:arg0, arg:002E5260:arg0, arg:002E6590:arg0>0x30 */
+struct Obj_002E5170_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x8];
+    RenderNode * unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    RenderNode * unk_20; /* 0x20 */
+    RenderNode * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    u8 pad_30[0xa0];
+    u16 unk_D0; /* 0xd0 */
+    u8 pad_D2[0x1e];
+    s16 unk_F0; /* 0xf0 */
+    u8 unk_F2; /* 0xf2 */
+    u8 unk_F3; /* 0xf3 */
+    u8 pad_F4[0x4];
+    s32 unk_F8; /* 0xf8 */
+    u8 pad_FC[0x10];
+    s32 unk_10C; /* 0x10c */
+};
+typedef char dbz_size_check_Obj_002E5170_a0[1 - 2 * (sizeof(Obj_002E5170_a0) != 0x110)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E54A0:arg0 */
+struct Obj_002E54A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    s16 unk_34; /* 0x34 */
+    s16 unk_36; /* 0x36 */
+};
+typedef char dbz_size_check_Obj_002E54A0_a0[1 - 2 * (sizeof(Obj_002E54A0_a0) != 0x38)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E5600:arg0 */
+struct Obj_002E5600_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E5600_a0[1 - 2 * (sizeof(Obj_002E5600_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E5690:arg0 */
+struct Obj_002E5690_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E5690_a0[1 - 2 * (sizeof(Obj_002E5690_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E57A0:arg0 */
+struct Obj_002E57A0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E57A0_a0[1 - 2 * (sizeof(Obj_002E57A0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E5840:arg0 */
+struct Obj_002E5840_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E5840_a0[1 - 2 * (sizeof(Obj_002E5840_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E5980:arg0 */
+struct Obj_002E5980_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002E5040_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E5980_a0[1 - 2 * (sizeof(Obj_002E5980_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E5B10:arg0 */
+struct Obj_002E5B10_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E5B10_a0[1 - 2 * (sizeof(Obj_002E5B10_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E5C20:arg0 */
+struct Obj_002E5C20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E5C20_a0[1 - 2 * (sizeof(Obj_002E5C20_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E6280:arg0 */
+struct Obj_002E6280_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E6280_a0[1 - 2 * (sizeof(Obj_002E6280_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E6420:arg0 */
+struct Obj_002E6420_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E6420_a0[1 - 2 * (sizeof(Obj_002E6420_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E6590:arg0 */
+struct Obj_002E6590_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002E5170_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E6590_a0[1 - 2 * (sizeof(Obj_002E6590_a0) != 0x34)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002E7400:arg0 */
+struct Obj_002E7400_a0 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002E7400_a0[1 - 2 * (sizeof(Obj_002E7400_a0) != 0x14)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002E75F0:arg0 */
+struct Obj_002E75F0_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002E75F0_a0[1 - 2 * (sizeof(Obj_002E75F0_a0) != 0x20)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7630:arg0 */
+struct Obj_002E7630_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7630_a0[1 - 2 * (sizeof(Obj_002E7630_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E76C0:arg0 */
+struct Obj_002E76C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E76C0_a0[1 - 2 * (sizeof(Obj_002E76C0_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7770:arg0 */
+struct Obj_002E7770_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7770_a0[1 - 2 * (sizeof(Obj_002E7770_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7850:arg0 */
+struct Obj_002E7850_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7850_a0[1 - 2 * (sizeof(Obj_002E7850_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E78E0:arg0 */
+struct Obj_002E78E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E78E0_a0[1 - 2 * (sizeof(Obj_002E78E0_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7960:arg0 */
+struct Obj_002E7960_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7960_a0[1 - 2 * (sizeof(Obj_002E7960_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7A00:arg0 */
+struct Obj_002E7A00_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7A00_a0[1 - 2 * (sizeof(Obj_002E7A00_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7A90:arg0 */
+struct Obj_002E7A90_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7A90_a0[1 - 2 * (sizeof(Obj_002E7A90_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7B40:arg0 */
+struct Obj_002E7B40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7B40_a0[1 - 2 * (sizeof(Obj_002E7B40_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7C20:arg0 */
+struct Obj_002E7C20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7C20_a0[1 - 2 * (sizeof(Obj_002E7C20_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7CB0:arg0 */
+struct Obj_002E7CB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7CB0_a0[1 - 2 * (sizeof(Obj_002E7CB0_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7D60:arg0 */
+struct Obj_002E7D60_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7D60_a0[1 - 2 * (sizeof(Obj_002E7D60_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7E40:arg0 */
+struct Obj_002E7E40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7E40_a0[1 - 2 * (sizeof(Obj_002E7E40_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7ED0:arg0 */
+struct Obj_002E7ED0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7ED0_a0[1 - 2 * (sizeof(Obj_002E7ED0_a0) != 0x38)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002E7F80:arg0 */
+struct Obj_002E7F80_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002E7F80_a0[1 - 2 * (sizeof(Obj_002E7F80_a0) != 0x38)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002E8060:arg0 */
+struct Obj_002E8060_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002E8060_a0[1 - 2 * (sizeof(Obj_002E8060_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002E80F0:arg0 */
+struct Obj_002E80F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002E80F0_a0[1 - 2 * (sizeof(Obj_002E80F0_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002E8190:arg0 */
+struct Obj_002E8190_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    f32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_002E8190_a0[1 - 2 * (sizeof(Obj_002E8190_a0) != 0x40)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:002E8270:arg0 */
+struct Obj_002E8270_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x4];
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_Obj_002E8270_a0[1 - 2 * (sizeof(Obj_002E8270_a0) != 0x44)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E8340:arg0 */
+struct Obj_002E8340_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E8340_a0[1 - 2 * (sizeof(Obj_002E8340_a0) != 0x34)];
+
+/* 0xb80 bytes; used by 4 functions; e.g. arg:002E8540:arg0, arg:002E87C0:arg0, g:005C4150 */
+struct Obj_002E8540_a0 {
+    u8 pad_0[0xb60];
+    s8 unk_B60; /* 0xb60 */
+    s8 unk_B61; /* 0xb61 */
+    u8 pad_B62[0x2];
+    s8 unk_B64; /* 0xb64 */
+    s8 unk_B65; /* 0xb65 */
+    s8 unk_B66; /* 0xb66 */
+    s8 unk_B67; /* 0xb67 */
+    s8 unk_B68; /* 0xb68 */
+    s8 unk_B69; /* 0xb69 */
+    s8 unk_B6A; /* 0xb6a */
+    s8 unk_B6B; /* 0xb6b */
+    s32 unk_B6C; /* 0xb6c */
+    s16 unk_B70; /* 0xb70 */
+    s16 unk_B72; /* 0xb72 */
+    s16 unk_B74; /* 0xb74 */
+    s16 unk_B76; /* 0xb76 */
+    s16 unk_B78; /* 0xb78 */
+    s16 unk_B7A; /* 0xb7a */
+    s16 unk_B7C; /* 0xb7c */
+    s16 unk_B7E; /* 0xb7e */
+};
+typedef char dbz_size_check_Obj_002E8540_a0[1 - 2 * (sizeof(Obj_002E8540_a0) != 0xb80)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:002E8830:arg0 */
+struct Obj_002E8830_a0 {
+    s16 unk_0; /* 0x0 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+    u8 pad_4[0xc];
+    s64 unk_10; /* 0x10 */
+    s64 unk_18; /* 0x18 */
+    s64 unk_20; /* 0x20 */
+    s64 unk_28; /* 0x28 */
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s64 unk_38; /* 0x38 */
+    u16 unk_40; /* 0x40 */
+    s16 unk_42; /* 0x42 */
+    u8 pad_44[0x4];
+};
+typedef char dbz_size_check_Obj_002E8830_a0[1 - 2 * (sizeof(Obj_002E8830_a0) != 0x48)];
+
+/* 0xa8 bytes; used by 1 functions; e.g. arg:002E8830:arg3 */
+struct Obj_002E8830_a3 {
+    u8 pad_0[0x30];
+    s64 unk_30; /* 0x30 */
+    s64 unk_38; /* 0x38 */
+    s64 unk_40; /* 0x40 */
+    s64 unk_48; /* 0x48 */
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x3c];
+    s64 unk_90; /* 0x90 */
+    u8 pad_98[0xc];
+    u16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x2];
+};
+typedef char dbz_size_check_Obj_002E8830_a3[1 - 2 * (sizeof(Obj_002E8830_a3) != 0xa8)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:002E8980:arg0 */
+struct Obj_002E8980_a0 {
+    s16 unk_0; /* 0x0 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+    u8 pad_4[0xc];
+    s64 unk_10; /* 0x10 */
+    s64 unk_18; /* 0x18 */
+    s64 unk_20; /* 0x20 */
+    s64 unk_28; /* 0x28 */
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s64 unk_38; /* 0x38 */
+    s16 unk_40; /* 0x40 */
+    s16 unk_42; /* 0x42 */
+    u8 pad_44[0x4];
+};
+typedef char dbz_size_check_Obj_002E8980_a0[1 - 2 * (sizeof(Obj_002E8980_a0) != 0x48)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:002E8B40:arg0 */
+struct Obj_002E8B40_a0 {
+    s16 unk_0; /* 0x0 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+    u8 pad_4[0xc];
+    s64 unk_10; /* 0x10 */
+    s64 unk_18; /* 0x18 */
+    s64 unk_20; /* 0x20 */
+    s64 unk_28; /* 0x28 */
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s64 unk_38; /* 0x38 */
+    s16 unk_40; /* 0x40 */
+    s16 unk_42; /* 0x42 */
+    u8 pad_44[0x4];
+};
+typedef char dbz_size_check_Obj_002E8B40_a0[1 - 2 * (sizeof(Obj_002E8B40_a0) != 0x48)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:002E8C80:arg0 */
+struct Obj_002E8C80_a0 {
+    s16 unk_0; /* 0x0 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+    u8 pad_4[0xc];
+    s64 unk_10; /* 0x10 */
+    s64 unk_18; /* 0x18 */
+    s64 unk_20; /* 0x20 */
+    s64 unk_28; /* 0x28 */
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s64 unk_38; /* 0x38 */
+    u16 unk_40; /* 0x40 */
+    s16 unk_42; /* 0x42 */
+    u8 pad_44[0x4];
+};
+typedef char dbz_size_check_Obj_002E8C80_a0[1 - 2 * (sizeof(Obj_002E8C80_a0) != 0x48)];
+
+/* 0xa8 bytes; used by 1 functions; e.g. arg:002E8C80:arg3 */
+struct Obj_002E8C80_a3 {
+    u8 pad_0[0x30];
+    s64 unk_30; /* 0x30 */
+    s64 unk_38; /* 0x38 */
+    s64 unk_40; /* 0x40 */
+    s64 unk_48; /* 0x48 */
+    s32 unk_50; /* 0x50 */
+    u8 pad_54[0x3c];
+    s64 unk_90; /* 0x90 */
+    u8 pad_98[0xc];
+    u16 unk_A4; /* 0xa4 */
+    u8 pad_A6[0x2];
+};
+typedef char dbz_size_check_Obj_002E8C80_a3[1 - 2 * (sizeof(Obj_002E8C80_a3) != 0xa8)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:002E8DB0:arg0 */
+struct Obj_002E8DB0_a0 {
+    s16 unk_0; /* 0x0 */
+    u8 pad_2[0xe];
+    s64 unk_10; /* 0x10 */
+    s64 unk_18; /* 0x18 */
+    s64 unk_20; /* 0x20 */
+    s64 unk_28; /* 0x28 */
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0xe];
+    s16 unk_42; /* 0x42 */
+    u8 pad_44[0x4];
+};
+typedef char dbz_size_check_Obj_002E8DB0_a0[1 - 2 * (sizeof(Obj_002E8DB0_a0) != 0x48)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002E95C0:arg0 */
+struct Obj_002E95C0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002E95C0_a0[1 - 2 * (sizeof(Obj_002E95C0_a0) != 0x34)];
+
+/* 0x68 bytes; used by 4 functions; e.g. arg:002EB890:arg0, arg:002EBAC0:arg0, arg:002EBBD0:arg0 */
+struct Obj_002EB890_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    Obj_0027DAF0_a0 * unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s32 unk_10; /* 0x10 */
+    RenderNode * unk_14; /* 0x14 */
+    RenderNode * unk_18; /* 0x18 */
+    RenderNode * unk_1C; /* 0x1c */
+    RenderNode * unk_20; /* 0x20 */
+    RenderNode * unk_24; /* 0x24 */
+    u8 pad_28[0x1c];
+    f32 unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+    f32 unk_4C; /* 0x4c */
+    u8 pad_50[0x4];
+    f32 unk_54; /* 0x54 */
+    s8 unk_58; /* 0x58 */
+    s8 unk_59; /* 0x59 */
+    s8 unk_5A; /* 0x5a */
+    s8 unk_5B; /* 0x5b */
+    s8 unk_5C; /* 0x5c */
+    s8 unk_5D; /* 0x5d */
+    s8 unk_5E; /* 0x5e */
+    s8 unk_5F; /* 0x5f */
+    u32 unk_60; /* 0x60 */
+    u32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_002EB890_a0[1 - 2 * (sizeof(Obj_002EB890_a0) != 0x68)];
+
+/* 0x28 bytes; used by 1 functions; e.g. arg:002EBEA0:arg0 */
+struct Obj_002EBEA0_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+};
+typedef char dbz_size_check_Obj_002EBEA0_a0[1 - 2 * (sizeof(Obj_002EBEA0_a0) != 0x28)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002EC270:arg0 */
+struct Obj_002EC270_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002EB890_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002EC270_a0[1 - 2 * (sizeof(Obj_002EC270_a0) != 0x34)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002EC3B0:arg0 */
+struct Obj_002EC3B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_002EC3B0_a0[1 - 2 * (sizeof(Obj_002EC3B0_a0) != 0x38)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002EC850:arg0 */
+struct Obj_002EC850_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002EC850_a0[1 - 2 * (sizeof(Obj_002EC850_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002EC960:arg0 */
+struct Obj_002EC960_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002EC960_a0[1 - 2 * (sizeof(Obj_002EC960_a0) != 0x20)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002ECBA0:arg0 */
+struct Obj_002ECBA0_a0 {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002ECBA0_a0[1 - 2 * (sizeof(Obj_002ECBA0_a0) != 0x14)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002ECBD0:arg0 */
+struct Obj_002ECBD0_a0 {
+    u8 pad_0[0x10];
+    Obj_001F5A70_a0 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002ECBD0_a0[1 - 2 * (sizeof(Obj_002ECBD0_a0) != 0x14)];
+
+/* 0x244 bytes; used by 2 functions; e.g. arg:002ECE20:arg0, arg:002EDC50:arg0 */
+struct Obj_002ECE20_a0 {
+    u8 pad_0[0xe];
+    s16 unk_E; /* 0xe */
+    u8 pad_10[0x6];
+    s16 unk_16; /* 0x16 */
+    u8 pad_18[0x14];
+    s16 unk_2C; /* 0x2c */
+    u8 pad_2E[0x4a];
+    s32 unk_78; /* 0x78 */
+    u8 pad_7C[0x1c0];
+    s8 * unk_23C; /* 0x23c */
+    s32 unk_240; /* 0x240 */
+};
+typedef char dbz_size_check_Obj_002ECE20_a0[1 - 2 * (sizeof(Obj_002ECE20_a0) != 0x244)];
+
+/* 0x240 bytes; used by 1 functions; e.g. arg:002ECFD0:arg0, lvar:002ECFD0:0xc0, stack:002ECFD0:0xc0>0x0 */
+struct Obj_002ECFD0_a0 {
+    u8 pad_0[0x4];
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s16 unk_8; /* 0x8 */
+    u8 pad_A[0x6];
+    s16 unk_10; /* 0x10 */
+    s16 unk_12; /* 0x12 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    s16 unk_18; /* 0x18 */
+    u8 pad_1A[0x5a];
+    s8 * unk_74; /* 0x74 */
+    s8 * unk_78; /* 0x78 */
+    s8 unk_7C; /* 0x7c */
+    u8 pad_7D[0x3];
+    s8 * unk_80; /* 0x80 */
+    s32 unk_84; /* 0x84 */
+    s32 unk_88; /* 0x88 */
+    s32 unk_8C; /* 0x8c */
+    s8 * unk_90; /* 0x90 */
+    u8 pad_94[0x1a8];
+    s8 * unk_23C; /* 0x23c */
+};
+typedef char dbz_size_check_Obj_002ECFD0_a0[1 - 2 * (sizeof(Obj_002ECFD0_a0) != 0x240)];
+
+/* 0x248 bytes; used by 8 functions; e.g. arg:002EDE90:arg0, arg:002EE4D0:arg0, arg:002EEB80:arg0 */
+struct Obj_002EDE90_a0 {
+    s16 unk_0; /* 0x0 */
+    s16 unk_2; /* 0x2 */
+    s16 unk_4; /* 0x4 */
+    u8 pad_6[0x2];
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    s16 unk_C; /* 0xc */
+    s16 unk_E; /* 0xe */
+    s16 unk_10; /* 0x10 */
+    s16 unk_12; /* 0x12 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    s16 unk_18; /* 0x18 */
+    u8 pad_1A[0x2];
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s16 unk_2C; /* 0x2c */
+    s8 unk_2E; /* 0x2e */
+    s8 unk_2F; /* 0x2f */
+    s8 unk_30; /* 0x30 */
+    s8 unk_31; /* 0x31 */
+    s8 unk_32; /* 0x32 */
+    s8 unk_33; /* 0x33 */
+    s8 unk_34; /* 0x34 */
+    s8 unk_35; /* 0x35 */
+    u16 unk_36; /* 0x36 */
+    u16 unk_38; /* 0x38 */
+    u16 unk_3A; /* 0x3a */
+    u16 unk_3C; /* 0x3c */
+    u16 unk_3E; /* 0x3e */
+    u16 unk_40; /* 0x40 */
+    u16 unk_42; /* 0x42 */
+    s16 unk_44; /* 0x44 */
+    s16 unk_46; /* 0x46 */
+    s16 unk_48; /* 0x48 */
+    s16 unk_4A; /* 0x4a */
+    s16 unk_4C; /* 0x4c */
+    s16 unk_4E; /* 0x4e */
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+    Tcb * unk_54; /* 0x54 */
+    Tcb * unk_58; /* 0x58 */
+    RenderNode * unk_5C; /* 0x5c */
+    RenderNode * unk_60; /* 0x60 */
+    RenderNode * unk_64; /* 0x64 */
+    RenderNode * unk_68; /* 0x68 */
+    RenderNode * unk_6C; /* 0x6c */
+    RenderNode * unk_70; /* 0x70 */
+    RenderNode * unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+    u8 pad_7C[0x1c0];
+    s8 * unk_23C; /* 0x23c */
+    s32 unk_240; /* 0x240 */
+    s8 * unk_244; /* 0x244 */
+};
+typedef char dbz_size_check_Obj_002EDE90_a0[1 - 2 * (sizeof(Obj_002EDE90_a0) != 0x248)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:002EE100:arg0 */
+struct Obj_002EE100_a0 {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0xc];
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_002EE100_a0[1 - 2 * (sizeof(Obj_002EE100_a0) != 0x18)];
+
+/* 0x244 bytes; used by 1 functions; e.g. arg:002EE1C0:arg0 */
+struct Obj_002EE1C0_a0 {
+    u8 pad_0[0x8];
+    s16 unk_8; /* 0x8 */
+    u8 pad_A[0x52];
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s32 unk_68; /* 0x68 */
+    s32 unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    u8 pad_74[0x1cc];
+    s32 unk_240; /* 0x240 */
+};
+typedef char dbz_size_check_Obj_002EE1C0_a0[1 - 2 * (sizeof(Obj_002EE1C0_a0) != 0x244)];
+
+/* 0x244 bytes; used by 4 functions; e.g. arg:002EE360:arg0, arg:002F03A0:arg0>0x30, arg:002F03B0:arg0>0x30 */
+struct Obj_002EE360_a0 {
+    s16 unk_0; /* 0x0 */
+    s16 unk_2; /* 0x2 */
+    s16 unk_4; /* 0x4 */
+    u8 pad_6[0x16];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x3c];
+    RenderNode * unk_5C; /* 0x5c */
+    RenderNode * unk_60; /* 0x60 */
+    RenderNode * unk_64; /* 0x64 */
+    RenderNode * unk_68; /* 0x68 */
+    RenderNode * unk_6C; /* 0x6c */
+    RenderNode * unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    u8 pad_78[0x1c4];
+    s8 * unk_23C; /* 0x23c */
+    s32 unk_240; /* 0x240 */
+};
+typedef char dbz_size_check_Obj_002EE360_a0[1 - 2 * (sizeof(Obj_002EE360_a0) != 0x244)];
+
+/* 0x7c bytes; used by 1 functions; e.g. arg:002EE5C0:arg0 */
+struct Obj_002EE5C0_a0 {
+    u8 pad_0[0x5c];
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s32 unk_68; /* 0x68 */
+    s32 unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+};
+typedef char dbz_size_check_Obj_002EE5C0_a0[1 - 2 * (sizeof(Obj_002EE5C0_a0) != 0x7c)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:002EE7A0:arg0 */
+struct Obj_002EE7A0_a0 {
+    u8 pad_0[0xe];
+    s16 unk_E; /* 0xe */
+    u8 pad_10[0x4];
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+};
+typedef char dbz_size_check_Obj_002EE7A0_a0[1 - 2 * (sizeof(Obj_002EE7A0_a0) != 0x18)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:002EE9F0:arg0 */
+struct Obj_002EE9F0_a0 {
+    u8 pad_0[0x14];
+    s16 unk_14; /* 0x14 */
+    u8 pad_16[0xa];
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s16 unk_2C; /* 0x2c */
+    s8 unk_2E; /* 0x2e */
+    s8 unk_2F; /* 0x2f */
+    s8 unk_30; /* 0x30 */
+    s8 unk_31; /* 0x31 */
+    s8 unk_32; /* 0x32 */
+    s8 unk_33; /* 0x33 */
+    s8 unk_34; /* 0x34 */
+    s8 unk_35; /* 0x35 */
+    s16 unk_36; /* 0x36 */
+    s16 unk_38; /* 0x38 */
+    s16 unk_3A; /* 0x3a */
+    s16 unk_3C; /* 0x3c */
+    s16 unk_3E; /* 0x3e */
+    s16 unk_40; /* 0x40 */
+    s16 unk_42; /* 0x42 */
+    s16 unk_44; /* 0x44 */
+    s16 unk_46; /* 0x46 */
+    s16 unk_48; /* 0x48 */
+    s16 unk_4A; /* 0x4a */
+    s16 unk_4C; /* 0x4c */
+    s16 unk_4E; /* 0x4e */
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+};
+typedef char dbz_size_check_Obj_002EE9F0_a0[1 - 2 * (sizeof(Obj_002EE9F0_a0) != 0x54)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002EF390:arg0 */
+struct Obj_002EF390_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002EF390_a0[1 - 2 * (sizeof(Obj_002EF390_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002EF400:arg0 */
+struct Obj_002EF400_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002EF400_a0[1 - 2 * (sizeof(Obj_002EF400_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002EF440:arg0 */
+struct Obj_002EF440_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002EF440_a0[1 - 2 * (sizeof(Obj_002EF440_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002EF4C0:arg0 */
+struct Obj_002EF4C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002EF4C0_a0[1 - 2 * (sizeof(Obj_002EF4C0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002EF540:arg0 */
+struct Obj_002EF540_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002EF540_a0[1 - 2 * (sizeof(Obj_002EF540_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002EF680:arg0 */
+struct Obj_002EF680_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002EF680_a0[1 - 2 * (sizeof(Obj_002EF680_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002EF7C0:arg0 */
+struct Obj_002EF7C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002EDE90_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002EF7C0_a0[1 - 2 * (sizeof(Obj_002EF7C0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F00E0:arg0 */
+struct Obj_002F00E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F00E0_a0[1 - 2 * (sizeof(Obj_002F00E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F0160:arg0 */
+struct Obj_002F0160_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002EDE90_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F0160_a0[1 - 2 * (sizeof(Obj_002F0160_a0) != 0x34)];
+
+/* 0x34 bytes; used by 4 functions; e.g. arg:002F03A0:arg0, arg:002F03B0:arg0, arg:002F03C0:arg0 */
+struct Obj_002F03A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002EE360_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F03A0_a0[1 - 2 * (sizeof(Obj_002F03A0_a0) != 0x34)];
+
+/* 0x18 bytes; used by 1 functions; e.g. ret:002F03C0 */
+struct Obj_002F03C0_ret {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    s16 unk_C; /* 0xc */
+    s8 unk_E; /* 0xe */
+    s8 unk_F; /* 0xf */
+    s8 unk_10; /* 0x10 */
+    s8 unk_11; /* 0x11 */
+    s8 unk_12; /* 0x12 */
+    s8 unk_13; /* 0x13 */
+    s8 unk_14; /* 0x14 */
+    s8 unk_15; /* 0x15 */
+    u8 pad_16[0x2];
+};
+typedef char dbz_size_check_Obj_002F03C0_ret[1 - 2 * (sizeof(Obj_002F03C0_ret) != 0x18)];
+
+/* 0x174 bytes; used by 4 functions; e.g. arg:002F0960:arg0, arg:002F0BC0:arg0, arg:002F0D70:arg0>0x30 */
+struct Obj_002F0960_a0 {
+    RenderNode * unk_0; /* 0x0 */
+    u8 pad_4[0x90];
+    s8 * unk_94; /* 0x94 */
+    s32 unk_98; /* 0x98 */
+    s8 * unk_9C; /* 0x9c */
+    u8 pad_A0[0x14];
+    s8 unk_B4; /* 0xb4 */
+    s8 unk_B5; /* 0xb5 */
+    s8 unk_B6; /* 0xb6 */
+    s8 unk_B7; /* 0xb7 */
+    s8 unk_B8; /* 0xb8 */
+    s8 unk_B9; /* 0xb9 */
+    s8 unk_BA; /* 0xba */
+    s8 unk_BB; /* 0xbb */
+    s8 unk_BC; /* 0xbc */
+    s8 unk_BD; /* 0xbd */
+    s16 unk_BE; /* 0xbe */
+    s16 unk_C0; /* 0xc0 */
+    s16 unk_C2; /* 0xc2 */
+    s16 unk_C4; /* 0xc4 */
+    s16 unk_C6; /* 0xc6 */
+    s16 unk_C8; /* 0xc8 */
+    s16 unk_CA; /* 0xca */
+    s16 unk_CC; /* 0xcc */
+    s16 unk_CE; /* 0xce */
+    s16 unk_D0; /* 0xd0 */
+    s16 unk_D2; /* 0xd2 */
+    s16 unk_D4; /* 0xd4 */
+    s16 unk_D6; /* 0xd6 */
+    s16 unk_D8; /* 0xd8 */
+    s16 unk_DA; /* 0xda */
+    s8 unk_DC; /* 0xdc */
+    s8 unk_DD; /* 0xdd */
+    s8 unk_DE; /* 0xde */
+    s8 unk_DF; /* 0xdf */
+    s8 unk_E0; /* 0xe0 */
+    s8 unk_E1; /* 0xe1 */
+    s8 unk_E2; /* 0xe2 */
+    s8 unk_E3; /* 0xe3 */
+    s8 unk_E4; /* 0xe4 */
+    s8 unk_E5; /* 0xe5 */
+    s8 unk_E6; /* 0xe6 */
+    s8 unk_E7; /* 0xe7 */
+    s32 unk_E8; /* 0xe8 */
+    s32 unk_EC; /* 0xec */
+    s32 unk_F0; /* 0xf0 */
+    s32 unk_F4; /* 0xf4 */
+    s32 unk_F8; /* 0xf8 */
+    s32 unk_FC; /* 0xfc */
+    s32 unk_100; /* 0x100 */
+    s32 unk_104; /* 0x104 */
+    s32 unk_108; /* 0x108 */
+    s32 unk_10C; /* 0x10c */
+    Tcb * unk_110; /* 0x110 */
+    u8 pad_114[0x4];
+    s32 unk_118; /* 0x118 */
+    f32 unk_11C; /* 0x11c */
+    f32 unk_120; /* 0x120 */
+    u16 unk_124; /* 0x124 */
+    u16 unk_126; /* 0x126 */
+    u8 pad_128[0x48];
+    u8 unk_170; /* 0x170 */
+    u8 pad_171[0x1];
+    s8 unk_172; /* 0x172 */
+    u8 unk_173; /* 0x173 */
+};
+typedef char dbz_size_check_Obj_002F0960_a0[1 - 2 * (sizeof(Obj_002F0960_a0) != 0x174)];
+
+/* 0x174 bytes; used by 2 functions; e.g. arg:002F0B00:arg0, arg:002F2350:arg0>0x30 */
+struct Obj_002F0B00_a0 {
+    RenderNode * unk_0; /* 0x0 */
+    u8 pad_4[0x90];
+    Render * unk_94; /* 0x94 */
+    u8 pad_98[0x80];
+    s32 unk_118; /* 0x118 */
+    u8 pad_11C[0x8];
+    s16 unk_124; /* 0x124 */
+    u8 pad_126[0x4a];
+    s8 unk_170; /* 0x170 */
+    u8 pad_171[0x3];
+};
+typedef char dbz_size_check_Obj_002F0B00_a0[1 - 2 * (sizeof(Obj_002F0B00_a0) != 0x174)];
+
+/* 0x34 bytes; used by 2 functions; e.g. arg:002F0D70:arg0, arg:002F1770:arg0 */
+struct Obj_002F0D70_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002F0960_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F0D70_a0[1 - 2 * (sizeof(Obj_002F0D70_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F0FD0:arg0 */
+struct Obj_002F0FD0_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F0FD0_a0[1 - 2 * (sizeof(Obj_002F0FD0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F10F0:arg0 */
+struct Obj_002F10F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F10F0_a0[1 - 2 * (sizeof(Obj_002F10F0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F1300:arg0 */
+struct Obj_002F1300_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F1300_a0[1 - 2 * (sizeof(Obj_002F1300_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F1500:arg0 */
+struct Obj_002F1500_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F1500_a0[1 - 2 * (sizeof(Obj_002F1500_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F1650:arg0 */
+struct Obj_002F1650_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F1650_a0[1 - 2 * (sizeof(Obj_002F1650_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F21B0:arg0 */
+struct Obj_002F21B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F21B0_a0[1 - 2 * (sizeof(Obj_002F21B0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F2350:arg0 */
+struct Obj_002F2350_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002F0B00_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F2350_a0[1 - 2 * (sizeof(Obj_002F2350_a0) != 0x34)];
+
+/* 0x34 bytes; used by 2 functions; e.g. arg:002F24A0:arg0, arg:002F24D0:arg0, arg:002EF680:arg0>0x30>0x54 */
+struct Obj_002F24A0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F24A0_a0[1 - 2 * (sizeof(Obj_002F24A0_a0) != 0x34)];
+
+/* 0x64 bytes; used by 3 functions; e.g. arg:002F2AF0:arg0, arg:002F2D50:arg0, arg:002F3210:arg0>0x30 */
+struct Obj_002F2AF0_a0 {
+    RenderNode * unk_0; /* 0x0 */
+    u8 pad_4[0x20];
+    s8 * unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s8 * unk_2C; /* 0x2c */
+    u8 pad_30[0xc];
+    Tcb * unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+    u16 unk_4C; /* 0x4c */
+    u16 unk_4E; /* 0x4e */
+    u8 pad_50[0x10];
+    u8 unk_60; /* 0x60 */
+    s8 unk_61; /* 0x61 */
+    u8 unk_62; /* 0x62 */
+    u8 pad_63[0x1];
+};
+typedef char dbz_size_check_Obj_002F2AF0_a0[1 - 2 * (sizeof(Obj_002F2AF0_a0) != 0x64)];
+
+/* 0x64 bytes; used by 2 functions; e.g. arg:002F2C90:arg0, arg:002F3E00:arg0>0x30 */
+struct Obj_002F2C90_a0 {
+    RenderNode * unk_0; /* 0x0 */
+    u8 pad_4[0x20];
+    Render * unk_24; /* 0x24 */
+    u8 pad_28[0x18];
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0x8];
+    s16 unk_4C; /* 0x4c */
+    u8 pad_4E[0x12];
+    s8 unk_60; /* 0x60 */
+    u8 pad_61[0x3];
+};
+typedef char dbz_size_check_Obj_002F2C90_a0[1 - 2 * (sizeof(Obj_002F2C90_a0) != 0x64)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F2F00:arg0 */
+struct Obj_002F2F00_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F2F00_a0[1 - 2 * (sizeof(Obj_002F2F00_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F3020:arg0 */
+struct Obj_002F3020_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F3020_a0[1 - 2 * (sizeof(Obj_002F3020_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F3210:arg0 */
+struct Obj_002F3210_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002F2AF0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F3210_a0[1 - 2 * (sizeof(Obj_002F3210_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F3C60:arg0 */
+struct Obj_002F3C60_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F3C60_a0[1 - 2 * (sizeof(Obj_002F3C60_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F3E00:arg0 */
+struct Obj_002F3E00_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002F2C90_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F3E00_a0[1 - 2 * (sizeof(Obj_002F3E00_a0) != 0x34)];
+
+/* 0x34 bytes; used by 2 functions; e.g. arg:002F3F50:arg0, arg:002F3F80:arg0, arg:002F10F0:arg0>0x30>0x114 */
+struct Obj_002F3F50_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F3F50_a0[1 - 2 * (sizeof(Obj_002F3F50_a0) != 0x34)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:002F4330:arg0 */
+struct Obj_002F4330_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s16 unk_C; /* 0xc */
+    s16 unk_E; /* 0xe */
+};
+typedef char dbz_size_check_Obj_002F4330_a0[1 - 2 * (sizeof(Obj_002F4330_a0) != 0x10)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F4460:arg0 */
+struct Obj_002F4460_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F4460_a0[1 - 2 * (sizeof(Obj_002F4460_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F44E0:arg0 */
+struct Obj_002F44E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F44E0_a0[1 - 2 * (sizeof(Obj_002F44E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F4780:arg0 */
+struct Obj_002F4780_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F4780_a0[1 - 2 * (sizeof(Obj_002F4780_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F4880:arg0 */
+struct Obj_002F4880_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F4880_a0[1 - 2 * (sizeof(Obj_002F4880_a0) != 0x34)];
+
+/* 0x34 bytes; used by 3 functions; e.g. arg:002F4A70:arg0, arg:002F4A80:arg0, arg:002F4A90:arg0 */
+struct Obj_002F4A70_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F4A70_a0[1 - 2 * (sizeof(Obj_002F4A70_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F4E40:arg0 */
+struct Obj_002F4E40_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F4E40_a0[1 - 2 * (sizeof(Obj_002F4E40_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F4F70:arg0 */
+struct Obj_002F4F70_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F4F70_a0[1 - 2 * (sizeof(Obj_002F4F70_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F5120:arg0 */
+struct Obj_002F5120_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F5120_a0[1 - 2 * (sizeof(Obj_002F5120_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F5260:arg0 */
+struct Obj_002F5260_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F5260_a0[1 - 2 * (sizeof(Obj_002F5260_a0) != 0x34)];
+
+/* 0x68 bytes; used by 2 functions; e.g. arg:002F57E0:arg0, arg:002F69E0:arg1, arg:002F6E00:arg0 */
+struct Obj_002F57E0_a0 {
+    s16 unk_0; /* 0x0 */
+    s16 unk_2; /* 0x2 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    s16 unk_C; /* 0xc */
+    s16 unk_E; /* 0xe */
+    s16 unk_10; /* 0x10 */
+    s16 unk_12; /* 0x12 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    s16 unk_18; /* 0x18 */
+    s16 unk_1A; /* 0x1a */
+    s16 unk_1C; /* 0x1c */
+    s16 unk_1E; /* 0x1e */
+    s16 unk_20; /* 0x20 */
+    s16 unk_22; /* 0x22 */
+    s16 unk_24; /* 0x24 */
+    s16 unk_26; /* 0x26 */
+    s16 unk_28; /* 0x28 */
+    s16 unk_2A; /* 0x2a */
+    s16 unk_2C; /* 0x2c */
+    s16 unk_2E; /* 0x2e */
+    s16 unk_30; /* 0x30 */
+    s16 unk_32; /* 0x32 */
+    s16 unk_34; /* 0x34 */
+    s16 unk_36; /* 0x36 */
+    s16 unk_38; /* 0x38 */
+    s16 unk_3A; /* 0x3a */
+    s16 unk_3C; /* 0x3c */
+    s16 unk_3E; /* 0x3e */
+    s16 unk_40; /* 0x40 */
+    s16 unk_42; /* 0x42 */
+    s16 unk_44; /* 0x44 */
+    s16 unk_46; /* 0x46 */
+    s16 unk_48; /* 0x48 */
+    s16 unk_4A; /* 0x4a */
+    s16 unk_4C; /* 0x4c */
+    s16 unk_4E; /* 0x4e */
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+    s16 unk_54; /* 0x54 */
+    s16 unk_56; /* 0x56 */
+    s16 unk_58; /* 0x58 */
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    s16 unk_5E; /* 0x5e */
+    s16 unk_60; /* 0x60 */
+    s16 unk_62; /* 0x62 */
+    s16 unk_64; /* 0x64 */
+    s16 unk_66; /* 0x66 */
+};
+typedef char dbz_size_check_Obj_002F57E0_a0[1 - 2 * (sizeof(Obj_002F57E0_a0) != 0x68)];
+
+/* 0x1b bytes; used by 1 functions; e.g. arg:002F57E0:arg1 */
+struct Obj_002F57E0_a1 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+    u8 unk_4; /* 0x4 */
+    u8 unk_5; /* 0x5 */
+    u8 unk_6; /* 0x6 */
+    u8 unk_7; /* 0x7 */
+    u8 unk_8; /* 0x8 */
+    u8 unk_9; /* 0x9 */
+    u8 unk_A; /* 0xa */
+    u8 unk_B; /* 0xb */
+    u8 unk_C; /* 0xc */
+    u8 unk_D; /* 0xd */
+    u8 unk_E; /* 0xe */
+    u8 unk_F; /* 0xf */
+    u8 unk_10; /* 0x10 */
+    u8 unk_11; /* 0x11 */
+    u8 unk_12; /* 0x12 */
+    u8 unk_13; /* 0x13 */
+    u8 unk_14; /* 0x14 */
+    u8 unk_15; /* 0x15 */
+    u8 unk_16; /* 0x16 */
+    u8 unk_17; /* 0x17 */
+    u8 unk_18; /* 0x18 */
+    u8 unk_19; /* 0x19 */
+    u8 unk_1A; /* 0x1a */
+};
+typedef char dbz_size_check_Obj_002F57E0_a1[1 - 2 * (sizeof(Obj_002F57E0_a1) != 0x1b)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:002F66E0:arg0 */
+struct Obj_002F66E0_a0 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_Obj_002F66E0_a0[1 - 2 * (sizeof(Obj_002F66E0_a0) != 0x4)];
+
+/* 0x1b bytes; used by 1 functions; e.g. arg:002F69E0:arg0 */
+struct Obj_002F69E0_a0 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+    u8 unk_4; /* 0x4 */
+    u8 unk_5; /* 0x5 */
+    u8 unk_6; /* 0x6 */
+    u8 unk_7; /* 0x7 */
+    u8 unk_8; /* 0x8 */
+    u8 unk_9; /* 0x9 */
+    u8 unk_A; /* 0xa */
+    u8 unk_B; /* 0xb */
+    u8 unk_C; /* 0xc */
+    u8 unk_D; /* 0xd */
+    u8 unk_E; /* 0xe */
+    u8 unk_F; /* 0xf */
+    u8 unk_10; /* 0x10 */
+    u8 unk_11; /* 0x11 */
+    u8 unk_12; /* 0x12 */
+    u8 unk_13; /* 0x13 */
+    u8 unk_14; /* 0x14 */
+    u8 unk_15; /* 0x15 */
+    u8 unk_16; /* 0x16 */
+    u8 unk_17; /* 0x17 */
+    u8 unk_18; /* 0x18 */
+    u8 unk_19; /* 0x19 */
+    u8 unk_1A; /* 0x1a */
+};
+typedef char dbz_size_check_Obj_002F69E0_a0[1 - 2 * (sizeof(Obj_002F69E0_a0) != 0x1b)];
+
+/* 0x68 bytes; used by 3 functions; e.g. arg:002F6E40:arg0, arg:002F75A0:arg0, arg:002F8340:arg0 */
+struct Obj_002F6E40_a0 {
+    s16 unk_0; /* 0x0 */
+    s16 unk_2; /* 0x2 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    s16 unk_C; /* 0xc */
+    s16 unk_E; /* 0xe */
+    s16 unk_10; /* 0x10 */
+    s16 unk_12; /* 0x12 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    s16 unk_18; /* 0x18 */
+    s16 unk_1A; /* 0x1a */
+    s16 unk_1C; /* 0x1c */
+    s16 unk_1E; /* 0x1e */
+    s16 unk_20; /* 0x20 */
+    s16 unk_22; /* 0x22 */
+    s16 unk_24; /* 0x24 */
+    s16 unk_26; /* 0x26 */
+    s16 unk_28; /* 0x28 */
+    s16 unk_2A; /* 0x2a */
+    s16 unk_2C; /* 0x2c */
+    s16 unk_2E; /* 0x2e */
+    s16 unk_30; /* 0x30 */
+    s16 unk_32; /* 0x32 */
+    s16 unk_34; /* 0x34 */
+    s16 unk_36; /* 0x36 */
+    s16 unk_38; /* 0x38 */
+    s16 unk_3A; /* 0x3a */
+    s16 unk_3C; /* 0x3c */
+    s16 unk_3E; /* 0x3e */
+    s16 unk_40; /* 0x40 */
+    s16 unk_42; /* 0x42 */
+    s16 unk_44; /* 0x44 */
+    s16 unk_46; /* 0x46 */
+    s16 unk_48; /* 0x48 */
+    s16 unk_4A; /* 0x4a */
+    s16 unk_4C; /* 0x4c */
+    s16 unk_4E; /* 0x4e */
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+    s16 unk_54; /* 0x54 */
+    s16 unk_56; /* 0x56 */
+    s16 unk_58; /* 0x58 */
+    s16 unk_5A; /* 0x5a */
+    s16 unk_5C; /* 0x5c */
+    s16 unk_5E; /* 0x5e */
+    s16 unk_60; /* 0x60 */
+    s16 unk_62; /* 0x62 */
+    s16 unk_64; /* 0x64 */
+    s16 unk_66; /* 0x66 */
+};
+typedef char dbz_size_check_Obj_002F6E40_a0[1 - 2 * (sizeof(Obj_002F6E40_a0) != 0x68)];
+
+/* 0x1b bytes; used by 1 functions; e.g. arg:002F6E40:arg1 */
+struct Obj_002F6E40_a1 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+    u8 unk_4; /* 0x4 */
+    u8 unk_5; /* 0x5 */
+    u8 unk_6; /* 0x6 */
+    u8 unk_7; /* 0x7 */
+    u8 unk_8; /* 0x8 */
+    u8 unk_9; /* 0x9 */
+    u8 unk_A; /* 0xa */
+    u8 unk_B; /* 0xb */
+    u8 unk_C; /* 0xc */
+    u8 unk_D; /* 0xd */
+    u8 unk_E; /* 0xe */
+    u8 unk_F; /* 0xf */
+    u8 unk_10; /* 0x10 */
+    u8 unk_11; /* 0x11 */
+    u8 unk_12; /* 0x12 */
+    u8 unk_13; /* 0x13 */
+    u8 unk_14; /* 0x14 */
+    u8 unk_15; /* 0x15 */
+    u8 unk_16; /* 0x16 */
+    u8 unk_17; /* 0x17 */
+    u8 unk_18; /* 0x18 */
+    u8 unk_19; /* 0x19 */
+    u8 unk_1A; /* 0x1a */
+};
+typedef char dbz_size_check_Obj_002F6E40_a1[1 - 2 * (sizeof(Obj_002F6E40_a1) != 0x1b)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:002F72A0:arg0 */
+struct Obj_002F72A0_a0 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_Obj_002F72A0_a0[1 - 2 * (sizeof(Obj_002F72A0_a0) != 0x4)];
+
+/* 0x1b bytes; used by 1 functions; e.g. arg:002F75A0:arg2 */
+struct Obj_002F75A0_a2 {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+    s8 unk_4; /* 0x4 */
+    u8 unk_5; /* 0x5 */
+    s8 unk_6; /* 0x6 */
+    s8 unk_7; /* 0x7 */
+    s8 unk_8; /* 0x8 */
+    s8 unk_9; /* 0x9 */
+    s8 unk_A; /* 0xa */
+    s8 unk_B; /* 0xb */
+    s8 unk_C; /* 0xc */
+    s8 unk_D; /* 0xd */
+    s8 unk_E; /* 0xe */
+    u8 unk_F; /* 0xf */
+    s8 unk_10; /* 0x10 */
+    u8 unk_11; /* 0x11 */
+    s8 unk_12; /* 0x12 */
+    u8 unk_13; /* 0x13 */
+    s8 unk_14; /* 0x14 */
+    s8 unk_15; /* 0x15 */
+    u8 unk_16; /* 0x16 */
+    s8 unk_17; /* 0x17 */
+    u8 unk_18; /* 0x18 */
+    s8 unk_19; /* 0x19 */
+    u8 unk_1A; /* 0x1a */
+};
+typedef char dbz_size_check_Obj_002F75A0_a2[1 - 2 * (sizeof(Obj_002F75A0_a2) != 0x1b)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:002F8860:arg0 */
+struct Obj_002F8860_a0 {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_Obj_002F8860_a0[1 - 2 * (sizeof(Obj_002F8860_a0) != 0x1c)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:002F8A40:arg0, arg:002F9060:arg0>0x30 */
+struct Obj_002F8A40_a0 {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x1];
+    s8 unk_9; /* 0x9 */
+    s8 unk_A; /* 0xa */
+    u8 pad_B[0x1];
+    s8 unk_C; /* 0xc */
+    u8 pad_D[0x1];
+    u16 unk_E; /* 0xe */
+    u8 pad_10[0x8];
+    f32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    f32 unk_28; /* 0x28 */
+    f32 unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_Obj_002F8A40_a0[1 - 2 * (sizeof(Obj_002F8A40_a0) != 0x30)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:002F8C60:arg0 */
+struct Obj_002F8C60_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x1];
+    s8 unk_9; /* 0x9 */
+    u8 pad_A[0x2];
+    s8 unk_C; /* 0xc */
+    u8 pad_D[0x1];
+    u16 unk_E; /* 0xe */
+};
+typedef char dbz_size_check_Obj_002F8C60_a0[1 - 2 * (sizeof(Obj_002F8C60_a0) != 0x10)];
+
+/* 0x484 bytes; used by 1 functions; e.g. arg:002F8EB0:arg0 */
+struct Obj_002F8EB0_a0 {
+    u8 pad_0[0xc];
+    s8 unk_C; /* 0xc */
+    u8 pad_D[0x471];
+    s16 unk_47E; /* 0x47e */
+    s32 unk_480; /* 0x480 */
+};
+typedef char dbz_size_check_Obj_002F8EB0_a0[1 - 2 * (sizeof(Obj_002F8EB0_a0) != 0x484)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F9060:arg0 */
+struct Obj_002F9060_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_002F8A40_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F9060_a0[1 - 2 * (sizeof(Obj_002F9060_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F92C0:arg0, arg:00281D20:arg0>0x30>0x10>0x28 */
+struct Obj_002F92C0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F92C0_a0[1 - 2 * (sizeof(Obj_002F92C0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F92E0:arg0 */
+struct Obj_002F92E0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F92E0_a0[1 - 2 * (sizeof(Obj_002F92E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F9510:arg0, arg:0027B860:arg0>0x30>0x28, arg:0027BDF0:arg0>0x30>0x28 */
+struct Obj_002F9510_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F9510_a0[1 - 2 * (sizeof(Obj_002F9510_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002F9540:arg0 */
+struct Obj_002F9540_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_002F9540_a0[1 - 2 * (sizeof(Obj_002F9540_a0) != 0x34)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:002F9710:arg1 */
+struct Obj_002F9710_a1 {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_Obj_002F9710_a1[1 - 2 * (sizeof(Obj_002F9710_a1) != 0x1c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002F9870:arg0 */
+struct Obj_002F9870_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002F9870_a0[1 - 2 * (sizeof(Obj_002F9870_a0) != 0x3c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002FBA80:arg0 */
+struct Obj_002FBA80_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002FBA80_a0[1 - 2 * (sizeof(Obj_002FBA80_a0) != 0x20)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002FBAE0:arg0 */
+struct Obj_002FBAE0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x18];
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002FBAE0_a0[1 - 2 * (sizeof(Obj_002FBAE0_a0) != 0x3c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002FBD90:arg0 */
+struct Obj_002FBD90_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002FBD90_a0[1 - 2 * (sizeof(Obj_002FBD90_a0) != 0x20)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002FBE20:arg0 */
+struct Obj_002FBE20_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x18];
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_002FBE20_a0[1 - 2 * (sizeof(Obj_002FBE20_a0) != 0x3c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002FBF40:arg0 */
+struct Obj_002FBF40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002FBF40_a0[1 - 2 * (sizeof(Obj_002FBF40_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002FBFD0:arg0 */
+struct Obj_002FBFD0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002FBFD0_a0[1 - 2 * (sizeof(Obj_002FBFD0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002FC510:arg0 */
+struct Obj_002FC510_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002FC510_a0[1 - 2 * (sizeof(Obj_002FC510_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002FC660:arg0 */
+struct Obj_002FC660_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_002FC660_a0[1 - 2 * (sizeof(Obj_002FC660_a0) != 0x20)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002FE7A0:arg0 */
+struct Obj_002FE7A0_a0 {
+    s32 unk_0; /* 0x0 */
+    s8 unk_4; /* 0x4 */
+    u8 pad_5[0x3];
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    f32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_002FE7A0_a0[1 - 2 * (sizeof(Obj_002FE7A0_a0) != 0x14)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00300400:arg0 */
+struct Obj_00300400_a0 {
+    u8 pad_0[0x48];
+    s8 * unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00300400_a0[1 - 2 * (sizeof(Obj_00300400_a0) != 0x4c)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00300550:arg0 */
+struct Obj_00300550_a0 {
+    u8 pad_0[0x38];
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    f32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s8 * unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00300550_a0[1 - 2 * (sizeof(Obj_00300550_a0) != 0x4c)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00300610:arg0 */
+struct Obj_00300610_a0 {
+    u8 pad_0[0x3c];
+    f32 unk_3C; /* 0x3c */
+    f32 unk_40; /* 0x40 */
+    u8 pad_44[0x4];
+    s8 * unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00300610_a0[1 - 2 * (sizeof(Obj_00300610_a0) != 0x4c)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00300670:arg0 */
+struct Obj_00300670_a0 {
+    u8 pad_0[0x48];
+    s8 * unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00300670_a0[1 - 2 * (sizeof(Obj_00300670_a0) != 0x4c)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00300760:arg0 */
+struct Obj_00300760_a0 {
+    u8 pad_0[0x48];
+    s8 * unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00300760_a0[1 - 2 * (sizeof(Obj_00300760_a0) != 0x4c)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00300800:arg0 */
+struct Obj_00300800_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00300800_a0[1 - 2 * (sizeof(Obj_00300800_a0) != 0x34)];
+
+/* 0x4c bytes; used by 1 functions; e.g. arg:00300B60:arg0 */
+struct Obj_00300B60_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    f32 unk_48; /* 0x48 */
+};
+typedef char dbz_size_check_Obj_00300B60_a0[1 - 2 * (sizeof(Obj_00300B60_a0) != 0x4c)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00300CA0:arg0 */
+struct Obj_00300CA0_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00300CA0_a0[1 - 2 * (sizeof(Obj_00300CA0_a0) != 0x38)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00301700:arg0 */
+struct Obj_00301700_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00301700_a0[1 - 2 * (sizeof(Obj_00301700_a0) != 0x34)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00301820:arg0 */
+struct Obj_00301820_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00301820_a0[1 - 2 * (sizeof(Obj_00301820_a0) != 0x20)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:003019A0:arg0 */
+struct Obj_003019A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_003019A0_a0[1 - 2 * (sizeof(Obj_003019A0_a0) != 0x34)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:00302450:arg0 */
+struct Obj_00302450_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    u32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_00302450_a0[1 - 2 * (sizeof(Obj_00302450_a0) != 0x3c)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00303A30:arg0 */
+struct Obj_00303A30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    u32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00303A30_a0[1 - 2 * (sizeof(Obj_00303A30_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00304970:arg0 */
+struct Obj_00304970_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00304970_a0[1 - 2 * (sizeof(Obj_00304970_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00304CF0:arg0 */
+struct Obj_00304CF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00304CF0_a0[1 - 2 * (sizeof(Obj_00304CF0_a0) != 0x34)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:00305130:arg0, stack:00305590:0x20, stack:00305680:0xa0 */
+struct Obj_00305130_a0 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Obj_00305130_a0[1 - 2 * (sizeof(Obj_00305130_a0) != 0xc)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00305130:arg1, stack:00305590:0x10, stack:00305680:0x90 */
+struct Obj_00305130_a1 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_00305130_a1[1 - 2 * (sizeof(Obj_00305130_a1) != 0x10)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:00305130:arg2 */
+struct Obj_00305130_a2 {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_00305130_a2[1 - 2 * (sizeof(Obj_00305130_a2) != 0x18)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:003053D0:arg0, stack:003062B0:0x30 */
+struct Obj_003053D0_a0 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Obj_003053D0_a0[1 - 2 * (sizeof(Obj_003053D0_a0) != 0xc)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:003053D0:arg1 */
+struct Obj_003053D0_a1 {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_Obj_003053D0_a1[1 - 2 * (sizeof(Obj_003053D0_a1) != 0x18)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00306500:arg0 */
+struct Obj_00306500_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00306500_a0[1 - 2 * (sizeof(Obj_00306500_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00306620:arg0 */
+struct Obj_00306620_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00306620_a0[1 - 2 * (sizeof(Obj_00306620_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:003066F0:arg0 */
+struct Obj_003066F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_003066F0_a0[1 - 2 * (sizeof(Obj_003066F0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:003067A0:arg0 */
+struct Obj_003067A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_003067A0_a0[1 - 2 * (sizeof(Obj_003067A0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:003068E0:arg0 */
+struct Obj_003068E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_003068E0_a0[1 - 2 * (sizeof(Obj_003068E0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00306BF0:arg0 */
+struct Obj_00306BF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00306BF0_a0[1 - 2 * (sizeof(Obj_00306BF0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00306D60:arg0 */
+struct Obj_00306D60_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00306D60_a0[1 - 2 * (sizeof(Obj_00306D60_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00306F70:arg0 */
+struct Obj_00306F70_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00306F70_a0[1 - 2 * (sizeof(Obj_00306F70_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00307380:arg0 */
+struct Obj_00307380_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_00307380_a0[1 - 2 * (sizeof(Obj_00307380_a0) != 0x20)];
+
+/* 0x70 bytes; used by 2 functions; e.g. arg:003075B0:arg0, arg:003077E0:arg0 */
+struct Obj_003075B0_a0 {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x15];
+    u8 unk_1D; /* 0x1d */
+    u8 pad_1E[0xa];
+    u32 unk_28; /* 0x28 */
+    u32 unk_2C; /* 0x2c */
+    u8 pad_30[0x4];
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    u8 pad_40[0x18];
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s32 unk_68; /* 0x68 */
+    s32 unk_6C; /* 0x6c */
+};
+typedef char dbz_size_check_Obj_003075B0_a0[1 - 2 * (sizeof(Obj_003075B0_a0) != 0x70)];
+
+/* 0x70 bytes; used by 3 functions; e.g. arg:00307AF0:arg0, arg:00308070:arg0>0x30, arg:00308450:arg0>0x30 */
+struct Obj_00307AF0_a0 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x8];
+    Tcb * unk_10; /* 0x10 */
+    u8 pad_14[0x20];
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    f32 unk_40; /* 0x40 */
+    u8 pad_44[0x18];
+    RenderNode * unk_5C; /* 0x5c */
+    RenderNode * unk_60; /* 0x60 */
+    RenderNode * unk_64; /* 0x64 */
+    RenderNode * unk_68; /* 0x68 */
+    RenderNode * unk_6C; /* 0x6c */
+};
+typedef char dbz_size_check_Obj_00307AF0_a0[1 - 2 * (sizeof(Obj_00307AF0_a0) != 0x70)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00307D50:arg0 */
+struct Obj_00307D50_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00307D50_a0[1 - 2 * (sizeof(Obj_00307D50_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00307E40:arg0 */
+struct Obj_00307E40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00307E40_a0[1 - 2 * (sizeof(Obj_00307E40_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00307F10:arg0 */
+struct Obj_00307F10_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00307F10_a0[1 - 2 * (sizeof(Obj_00307F10_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00308070:arg0 */
+struct Obj_00308070_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_00307AF0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00308070_a0[1 - 2 * (sizeof(Obj_00308070_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00308130:arg0 */
+struct Obj_00308130_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00308130_a0[1 - 2 * (sizeof(Obj_00308130_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:003083E0:arg0 */
+struct Obj_003083E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_003083E0_a0[1 - 2 * (sizeof(Obj_003083E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00308450:arg0 */
+struct Obj_00308450_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_00307AF0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00308450_a0[1 - 2 * (sizeof(Obj_00308450_a0) != 0x34)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00308500:arg0 */
+struct Obj_00308500_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00308500_a0[1 - 2 * (sizeof(Obj_00308500_a0) != 0x38)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:00308AF0:arg0 */
+struct Obj_00308AF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Tcb * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    u8 pad_38[0x5];
+    u8 unk_3D; /* 0x3d */
+    u8 pad_3E[0x1];
+    u8 unk_3F; /* 0x3f */
+    u8 unk_40; /* 0x40 */
+    u8 pad_41[0x3];
+};
+typedef char dbz_size_check_Obj_00308AF0_a0[1 - 2 * (sizeof(Obj_00308AF0_a0) != 0x44)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00308BD0:arg0 */
+struct Obj_00308BD0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+    s8 * unk_38; /* 0x38 */
+    u8 pad_3C[0x1];
+    u8 unk_3D; /* 0x3d */
+    u8 pad_3E[0x2];
+};
+typedef char dbz_size_check_Obj_00308BD0_a0[1 - 2 * (sizeof(Obj_00308BD0_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00308C40:arg0 */
+struct Obj_00308C40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    Obj_0030D140_a0 * unk_34; /* 0x34 */
+    s8 * unk_38; /* 0x38 */
+    u8 pad_3C[0x1];
+    u8 unk_3D; /* 0x3d */
+    s8 unk_3E; /* 0x3e */
+    u8 pad_3F[0x1];
+};
+typedef char dbz_size_check_Obj_00308C40_a0[1 - 2 * (sizeof(Obj_00308C40_a0) != 0x40)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00308D50:arg0 */
+struct Obj_00308D50_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00308D50_a0[1 - 2 * (sizeof(Obj_00308D50_a0) != 0x38)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:00308DA0:arg0 */
+struct Obj_00308DA0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    Tcb * unk_34; /* 0x34 */
+    u8 pad_38[0x5];
+    u8 unk_3D; /* 0x3d */
+    u8 pad_3E[0x3];
+    u8 unk_41; /* 0x41 */
+    u8 unk_42; /* 0x42 */
+    u8 pad_43[0x1];
+};
+typedef char dbz_size_check_Obj_00308DA0_a0[1 - 2 * (sizeof(Obj_00308DA0_a0) != 0x44)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00308E40:arg0 */
+struct Obj_00308E40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s8 * unk_38; /* 0x38 */
+    u8 pad_3C[0x1];
+    u8 unk_3D; /* 0x3d */
+    u8 pad_3E[0x2];
+};
+typedef char dbz_size_check_Obj_00308E40_a0[1 - 2 * (sizeof(Obj_00308E40_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00308EB0:arg0 */
+struct Obj_00308EB0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s8 * unk_38; /* 0x38 */
+    u8 pad_3C[0x1];
+    u8 unk_3D; /* 0x3d */
+    s8 unk_3E; /* 0x3e */
+    u8 pad_3F[0x1];
+};
+typedef char dbz_size_check_Obj_00308EB0_a0[1 - 2 * (sizeof(Obj_00308EB0_a0) != 0x40)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00309000:arg0 */
+struct Obj_00309000_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00309000_a0[1 - 2 * (sizeof(Obj_00309000_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00309050:arg0 */
+struct Obj_00309050_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00309050_a0[1 - 2 * (sizeof(Obj_00309050_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:003090F0:arg0 */
+struct Obj_003090F0_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_003090F0_a0[1 - 2 * (sizeof(Obj_003090F0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00309250:arg0 */
+struct Obj_00309250_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00309250_a0[1 - 2 * (sizeof(Obj_00309250_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:003095A0:arg0 */
+struct Obj_003095A0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_003095A0_a0[1 - 2 * (sizeof(Obj_003095A0_a0) != 0x34)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:00309680:arg0 */
+struct Obj_00309680_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_00309680_a0[1 - 2 * (sizeof(Obj_00309680_a0) != 0x38)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00309E40:arg0 */
+struct Obj_00309E40_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00309E40_a0[1 - 2 * (sizeof(Obj_00309E40_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00309FA0:arg0 */
+struct Obj_00309FA0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00309FA0_a0[1 - 2 * (sizeof(Obj_00309FA0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030A120:arg0 */
+struct Obj_0030A120_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030A120_a0[1 - 2 * (sizeof(Obj_0030A120_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030A3C0:arg0 */
+struct Obj_0030A3C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030A3C0_a0[1 - 2 * (sizeof(Obj_0030A3C0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030A540:arg0 */
+struct Obj_0030A540_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030A540_a0[1 - 2 * (sizeof(Obj_0030A540_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030A5E0:arg0 */
+struct Obj_0030A5E0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030A5E0_a0[1 - 2 * (sizeof(Obj_0030A5E0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030A950:arg0 */
+struct Obj_0030A950_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030A950_a0[1 - 2 * (sizeof(Obj_0030A950_a0) != 0x34)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:0030AA40:arg0 */
+struct Obj_0030AA40_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_0030AA40_a0[1 - 2 * (sizeof(Obj_0030AA40_a0) != 0x38)];
+
+/* 0x7c bytes; used by 1 functions; e.g. arg:0030B2E0:arg0, lvar:0030B2E0:0xd0, stack:0030B2E0:0xd0>0x0 */
+struct Obj_0030B2E0_a0 {
+    u8 pad_0[0x4];
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    u8 pad_8[0x3];
+    s8 unk_B; /* 0xb */
+    u8 pad_C[0x6];
+    s16 unk_12; /* 0x12 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    f32 unk_18; /* 0x18 */
+    u8 pad_1C[0x48];
+    s8 * unk_64; /* 0x64 */
+    s8 unk_68; /* 0x68 */
+    u8 pad_69[0x3];
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    s32 unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+};
+typedef char dbz_size_check_Obj_0030B2E0_a0[1 - 2 * (sizeof(Obj_0030B2E0_a0) != 0x7c)];
+
+/* 0x68 bytes; used by 7 functions; e.g. arg:0030BD30:arg0, arg:0030C280:arg0, arg:0030C400:arg0 */
+struct Obj_0030BD30_a0 {
+    s16 unk_0; /* 0x0 */
+    s16 unk_2; /* 0x2 */
+    s16 unk_4; /* 0x4 */
+    u8 pad_6[0x4];
+    s8 unk_A; /* 0xa */
+    s8 unk_B; /* 0xb */
+    s8 unk_C; /* 0xc */
+    s8 unk_D; /* 0xd */
+    s8 unk_E; /* 0xe */
+    u8 pad_F[0x1];
+    s16 unk_10; /* 0x10 */
+    s16 unk_12; /* 0x12 */
+    s16 unk_14; /* 0x14 */
+    s16 unk_16; /* 0x16 */
+    u8 pad_18[0x4];
+    f32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s16 unk_2C; /* 0x2c */
+    s8 unk_2E; /* 0x2e */
+    s8 unk_2F; /* 0x2f */
+    s8 unk_30; /* 0x30 */
+    s8 unk_31; /* 0x31 */
+    s8 unk_32; /* 0x32 */
+    s8 unk_33; /* 0x33 */
+    s8 unk_34; /* 0x34 */
+    s8 unk_35; /* 0x35 */
+    s16 unk_36; /* 0x36 */
+    s16 unk_38; /* 0x38 */
+    s16 unk_3A; /* 0x3a */
+    s16 unk_3C; /* 0x3c */
+    s16 unk_3E; /* 0x3e */
+    s16 unk_40; /* 0x40 */
+    s16 unk_42; /* 0x42 */
+    s16 unk_44; /* 0x44 */
+    s16 unk_46; /* 0x46 */
+    s16 unk_48; /* 0x48 */
+    s16 unk_4A; /* 0x4a */
+    s16 unk_4C; /* 0x4c */
+    s16 unk_4E; /* 0x4e */
+    s16 unk_50; /* 0x50 */
+    s16 unk_52; /* 0x52 */
+    u8 pad_54[0x8];
+    RenderNode * unk_5C; /* 0x5c */
+    RenderNode * unk_60; /* 0x60 */
+    RenderNode * unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_0030BD30_a0[1 - 2 * (sizeof(Obj_0030BD30_a0) != 0x68)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:0030BF10:arg0 */
+struct Obj_0030BF10_a0 {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_0030BF10_a0[1 - 2 * (sizeof(Obj_0030BF10_a0) != 0x8)];
+
+/* 0x64 bytes; used by 1 functions; e.g. arg:0030BFC0:arg0 */
+struct Obj_0030BFC0_a0 {
+    u8 pad_0[0x5c];
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+};
+typedef char dbz_size_check_Obj_0030BFC0_a0[1 - 2 * (sizeof(Obj_0030BFC0_a0) != 0x64)];
+
+/* 0x68 bytes; used by 1 functions; e.g. arg:0030C0E0:arg0 */
+struct Obj_0030C0E0_a0 {
+    u8 pad_0[0x5c];
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+};
+typedef char dbz_size_check_Obj_0030C0E0_a0[1 - 2 * (sizeof(Obj_0030C0E0_a0) != 0x68)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030C870:arg0 */
+struct Obj_0030C870_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030C870_a0[1 - 2 * (sizeof(Obj_0030C870_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030C8F0:arg0 */
+struct Obj_0030C8F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030C8F0_a0[1 - 2 * (sizeof(Obj_0030C8F0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030C9C0:arg0 */
+struct Obj_0030C9C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_0030BD30_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030C9C0_a0[1 - 2 * (sizeof(Obj_0030C9C0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030CD80:arg0 */
+struct Obj_0030CD80_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_0030BD30_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030CD80_a0[1 - 2 * (sizeof(Obj_0030CD80_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030CF60:arg0 */
+struct Obj_0030CF60_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_0030BD30_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030CF60_a0[1 - 2 * (sizeof(Obj_0030CF60_a0) != 0x34)];
+
+/* 0x34 bytes; used by 3 functions; e.g. arg:0030D140:arg0, arg:0030D290:arg0, arg:0030D300:arg0 */
+struct Obj_0030D140_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030D140_a0[1 - 2 * (sizeof(Obj_0030D140_a0) != 0x34)];
+
+/* 0x20 bytes; used by 2 functions; e.g. arg:0030D630:arg0, arg:0030E690:arg0>0x30 */
+struct Obj_0030D630_a0 {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x10];
+    f32 unk_18; /* 0x18 */
+    u8 unk_1C; /* 0x1c */
+    u8 pad_1D[0x3];
+};
+typedef char dbz_size_check_Obj_0030D630_a0[1 - 2 * (sizeof(Obj_0030D630_a0) != 0x20)];
+
+/* 0x20 bytes; used by 2 functions; e.g. arg:0030D7D0:arg0, arg:0030E890:arg0>0x30 */
+struct Obj_0030D7D0_a0 {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0xc];
+    f32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    u8 unk_1C; /* 0x1c */
+    u8 pad_1D[0x1];
+    u8 unk_1E; /* 0x1e */
+    u8 pad_1F[0x1];
+};
+typedef char dbz_size_check_Obj_0030D7D0_a0[1 - 2 * (sizeof(Obj_0030D7D0_a0) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0030D970:arg0 */
+struct Obj_0030D970_a0 {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x2];
+    s16 unk_A; /* 0xa */
+    s16 unk_C; /* 0xc */
+    u8 pad_E[0xa];
+    f32 unk_18; /* 0x18 */
+    f32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Obj_0030D970_a0[1 - 2 * (sizeof(Obj_0030D970_a0) != 0x20)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:0030DB10:arg0 */
+struct Obj_0030DB10_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x18];
+    s16 unk_38; /* 0x38 */
+    u8 pad_3A[0x2];
+    s16 unk_3C; /* 0x3c */
+    u8 pad_3E[0x2];
+    f32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_Obj_0030DB10_a0[1 - 2 * (sizeof(Obj_0030DB10_a0) != 0x48)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:0030DC70:arg0 */
+struct Obj_0030DC70_a0 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x8];
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_Obj_0030DC70_a0[1 - 2 * (sizeof(Obj_0030DC70_a0) != 0x10)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0030E170:arg0 */
+struct Obj_0030E170_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0030E170_a0[1 - 2 * (sizeof(Obj_0030E170_a0) != 0x3c)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0030E220:arg0 */
+struct Obj_0030E220_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    f32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_Obj_0030E220_a0[1 - 2 * (sizeof(Obj_0030E220_a0) != 0x3c)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0030E290:arg0 */
+struct Obj_0030E290_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    u8 pad_34[0x4];
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0030E290_a0[1 - 2 * (sizeof(Obj_0030E290_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0030E330:arg0 */
+struct Obj_0030E330_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x14];
+    s32 unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0030E330_a0[1 - 2 * (sizeof(Obj_0030E330_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0030E3F0:arg0 */
+struct Obj_0030E3F0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0030E3F0_a0[1 - 2 * (sizeof(Obj_0030E3F0_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0030E4D0:arg0 */
+struct Obj_0030E4D0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0030E4D0_a0[1 - 2 * (sizeof(Obj_0030E4D0_a0) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0030E5B0:arg0 */
+struct Obj_0030E5B0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    RenderNode * unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Obj_0030E5B0_a0[1 - 2 * (sizeof(Obj_0030E5B0_a0) != 0x40)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030E630:arg0 */
+struct Obj_0030E630_a0 {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030E630_a0[1 - 2 * (sizeof(Obj_0030E630_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030E690:arg0 */
+struct Obj_0030E690_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_0030D630_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030E690_a0[1 - 2 * (sizeof(Obj_0030E690_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030E890:arg0 */
+struct Obj_0030E890_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_0030D7D0_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030E890_a0[1 - 2 * (sizeof(Obj_0030E890_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030EAE0:arg0 */
+struct Obj_0030EAE0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030EAE0_a0[1 - 2 * (sizeof(Obj_0030EAE0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030EDA0:arg0 */
+struct Obj_0030EDA0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030EDA0_a0[1 - 2 * (sizeof(Obj_0030EDA0_a0) != 0x34)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:0030EFF0:arg0 */
+struct Obj_0030EFF0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    CharacterLightTransformOwner * unk_30; /* 0x30 */
+    s16 unk_34; /* 0x34 */
+    u8 pad_36[0x2];
+};
+typedef char dbz_size_check_Obj_0030EFF0_a0[1 - 2 * (sizeof(Obj_0030EFF0_a0) != 0x38)];
+
+/* 0x14 bytes; used by 2 functions; e.g. arg:0030F270:arg0, arg:0030F8D0:arg0>0x30 */
+struct Obj_0030F270_a0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    s16 unk_C; /* 0xc */
+    u8 pad_E[0x2];
+    f32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Obj_0030F270_a0[1 - 2 * (sizeof(Obj_0030F270_a0) != 0x14)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030F350:arg0 */
+struct Obj_0030F350_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030F350_a0[1 - 2 * (sizeof(Obj_0030F350_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030F420:arg0 */
+struct Obj_0030F420_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030F420_a0[1 - 2 * (sizeof(Obj_0030F420_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030F560:arg0 */
+struct Obj_0030F560_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030F560_a0[1 - 2 * (sizeof(Obj_0030F560_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030F650:arg0 */
+struct Obj_0030F650_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030F650_a0[1 - 2 * (sizeof(Obj_0030F650_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030F790:arg0 */
+struct Obj_0030F790_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030F790_a0[1 - 2 * (sizeof(Obj_0030F790_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030F8D0:arg0 */
+struct Obj_0030F8D0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    Obj_0030F270_a0 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030F8D0_a0[1 - 2 * (sizeof(Obj_0030F8D0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030F9C0:arg0 */
+struct Obj_0030F9C0_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030F9C0_a0[1 - 2 * (sizeof(Obj_0030F9C0_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030FB00:arg0 */
+struct Obj_0030FB00_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030FB00_a0[1 - 2 * (sizeof(Obj_0030FB00_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0030FF30:arg0 */
+struct Obj_0030FF30_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_0030FF30_a0[1 - 2 * (sizeof(Obj_0030FF30_a0) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00310080:arg0 */
+struct Obj_00310080_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_Obj_00310080_a0[1 - 2 * (sizeof(Obj_00310080_a0) != 0x34)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00310450:arg0 */
+struct Obj_00310450_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+    s8 * unk_38; /* 0x38 */
+    s16 unk_3C; /* 0x3c */
+    u8 pad_3E[0x2];
+};
+typedef char dbz_size_check_Obj_00310450_a0[1 - 2 * (sizeof(Obj_00310450_a0) != 0x40)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:00310640:arg0 */
+struct Obj_00310640_a0 {
+    u8 pad_0[0x30];
+    s16 unk_30; /* 0x30 */
+    s16 unk_32; /* 0x32 */
+};
+typedef char dbz_size_check_Obj_00310640_a0[1 - 2 * (sizeof(Obj_00310640_a0) != 0x34)];
+
+/* 0x38 bytes; used by 2 functions; e.g. g:004508F0, ret:00240EF0, g:004508F0[0x38] */
+struct Obj_g004508F0 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    f32 unk_1C; /* 0x1c */
+    f32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    f32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_Obj_g004508F0[1 - 2 * (sizeof(Obj_g004508F0) != 0x38)];
+
+/* 0x5 bytes; used by 1 functions; e.g. g:00450B60, ret:00240F10, g:00450B60[0x28][0x5] */
+struct Obj_g00450B60 {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+    s8 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Obj_g00450B60[1 - 2 * (sizeof(Obj_g00450B60) != 0x5)];
+
+/* 0xe8 bytes; used by 6 functions; e.g. g:005687D0, ret:0020A720, g:005687D0[0xf0] */
+struct Obj_g005687D0 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x44];
+    s32 unk_60; /* 0x60 */
+    s32 unk_64; /* 0x64 */
+    s32 unk_68; /* 0x68 */
+    s32 unk_6C; /* 0x6c */
+    u8 pad_70[0x30];
+    s32 unk_A0; /* 0xa0 */
+    s32 unk_A4; /* 0xa4 */
+    s32 unk_A8; /* 0xa8 */
+    s32 unk_AC; /* 0xac */
+    u8 pad_B0[0x30];
+    f32 unk_E0; /* 0xe0 */
+    f32 unk_E4; /* 0xe4 */
+};
+typedef char dbz_size_check_Obj_g005687D0[1 - 2 * (sizeof(Obj_g005687D0) != 0xe8)];
+
+/* 0x2140 bytes; used by 40 functions; e.g. g:00568C90, ret:0020F6D0, g:00568C90[0x2140] */
+struct Obj_g00568C90 {
+    u8 pad_0[0x10];
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    u8 pad_40[0x48];
+    Resource_a1 * unk_88; /* 0x88 */
+    Resource_a1 * unk_8C; /* 0x8c */
+    Resource_a1 * unk_90; /* 0x90 */
+    Descriptor * unk_94; /* 0x94 */
+    Resource_a1 * unk_98; /* 0x98 */
+    Resource * unk_9C; /* 0x9c */
+    u8 pad_A0[0x4];
+    s8 * unk_A4; /* 0xa4 */
+    u8 pad_A8[0x203c];
+    s32 unk_20E4; /* 0x20e4 */
+    Resource * unk_20E8; /* 0x20e8 */
+    s32 unk_20EC; /* 0x20ec */
+    f32 unk_20F0; /* 0x20f0 */
+    f32 unk_20F4; /* 0x20f4 */
+    f32 unk_20F8; /* 0x20f8 */
+    f32 unk_20FC; /* 0x20fc */
+    s32 unk_2100; /* 0x2100 */
+    f32 unk_2104; /* 0x2104 */
+    f32 unk_2108; /* 0x2108 */
+    f32 unk_210C; /* 0x210c */
+    f32 unk_2110; /* 0x2110 */
+    s32 unk_2114; /* 0x2114 */
+    s32 unk_2118; /* 0x2118 */
+    s32 unk_211C; /* 0x211c */
+    u8 pad_2120[0x8];
+    s32 unk_2128; /* 0x2128 */
+    s32 unk_212C; /* 0x212c */
+    s32 unk_2130; /* 0x2130 */
+    s32 unk_2134; /* 0x2134 */
+    f32 unk_2138; /* 0x2138 */
+    s32 unk_213C; /* 0x213c */
+};
+typedef char dbz_size_check_Obj_g00568C90[1 - 2 * (sizeof(Obj_g00568C90) != 0x2140)];
+
+/* 0xc0 bytes; used by 7 functions; e.g. g:0058A090, ret:0020D9F0, g:0058A090[0xc0] */
+struct Obj_g0058A090 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    u8 pad_50[0x40];
+    s32 unk_90; /* 0x90 */
+    s32 unk_94; /* 0x94 */
+    s32 unk_98; /* 0x98 */
+    u8 pad_9C[0x4];
+    s32 unk_A0; /* 0xa0 */
+    s32 unk_A4; /* 0xa4 */
+    s32 unk_A8; /* 0xa8 */
+    f32 unk_AC; /* 0xac */
+    f32 unk_B0; /* 0xb0 */
+    s32 unk_B4; /* 0xb4 */
+    f32 unk_B8; /* 0xb8 */
+    s32 unk_BC; /* 0xbc */
+};
+typedef char dbz_size_check_Obj_g0058A090[1 - 2 * (sizeof(Obj_g0058A090) != 0xc0)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:00208A40:arg0, arg:00208BD0:arg0, stack:00206C90:0x80 */
+struct OrderedResourceDescriptor {
+    Resource * unk_0; /* 0x0 */
+    ResourceDescriptorRecord * unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    ResourceDescriptorRecord_20 * unk_C; /* 0xc */
+};
+typedef char dbz_size_check_OrderedResourceDescriptor[1 - 2 * (sizeof(OrderedResourceDescriptor) != 0x10)];
+
+/* 0x98 bytes; used by 11 functions; e.g. arg:002096D0:arg0, g:00456680, g:005684C0 */
+struct OrderedResourceRecord {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x1c];
+    s8 * unk_24; /* 0x24 */
+    u8 pad_28[0x8];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x18];
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+    f32 unk_60; /* 0x60 */
+    u8 pad_64[0x4];
+    s8 * unk_68; /* 0x68 */
+    s8 * unk_6C; /* 0x6c */
+    s32 unk_70; /* 0x70 */
+    s8 * unk_74; /* 0x74 */
+    u8 pad_78[0x1c];
+    s8 * unk_94; /* 0x94 */
+};
+typedef char dbz_size_check_OrderedResourceRecord[1 - 2 * (sizeof(OrderedResourceRecord) != 0x98)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00209540:arg0 */
+struct OrderedResourceRecord_a0 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_OrderedResourceRecord_a0[1 - 2 * (sizeof(OrderedResourceRecord_a0) != 0x10)];
+
+/* 0x2011 bytes; used by 1 functions; e.g. arg:001D9220:arg0 */
+struct PassesCharacterRender {
+    u8 pad_0[0x1fcb];
+    s8 unk_1FCB; /* 0x1fcb */
+    u8 pad_1FCC[0x44];
+    s8 unk_2010; /* 0x2010 */
+};
+typedef char dbz_size_check_PassesCharacterRender[1 - 2 * (sizeof(PassesCharacterRender) != 0x2011)];
+
+/* 0xac bytes; used by 1 functions; e.g. arg:001F89D0:arg1, arg:001F89D0:arg2>0x4, arg:001F8AA0:arg0>0x20[0x1]>0x0 */
+struct PlanetCollectionRecord {
+    u8 pad_0[0x90];
+    s32 unk_90; /* 0x90 */
+    u8 pad_94[0x14];
+    s8 * unk_A8; /* 0xa8 */
+};
+typedef char dbz_size_check_PlanetCollectionRecord[1 - 2 * (sizeof(PlanetCollectionRecord) != 0xac)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:001F89D0:arg2 */
+struct PlanetCollectionRecord_a2 {
+    s32 unk_0; /* 0x0 */
+    PlanetCollectionRecord * unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    CharacterLightTransformOwner * unk_C; /* 0xc */
+};
+typedef char dbz_size_check_PlanetCollectionRecord_a2[1 - 2 * (sizeof(PlanetCollectionRecord_a2) != 0x10)];
+
+/* 0x24 bytes; used by 1 functions; e.g. arg:001F8AA0:arg0 */
+struct PlanetCollectionRecords {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x18];
+    s8 * unk_20; /* 0x20 */
+};
+typedef char dbz_size_check_PlanetCollectionRecords[1 - 2 * (sizeof(PlanetCollectionRecords) != 0x24)];
+
+/* 0x38 bytes; used by 35 functions; e.g. arg:001F8C30:arg0, arg:001F9270:arg0, g:0051CCE0 */
+struct PlanetContextResource {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x10];
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    RelocateResourceHeader * unk_1C; /* 0x1c */
+    Resource_a1 * unk_20; /* 0x20 */
+    Resource_a1 * unk_24; /* 0x24 */
+    Resource_a1 * unk_28; /* 0x28 */
+    Resource_a1 * unk_2C; /* 0x2c */
+    Resource_a1 * unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_PlanetContextResource[1 - 2 * (sizeof(PlanetContextResource) != 0x38)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:001F8420:arg0, arg:001F89D0:arg1>0xa8[0x1]>0x0 */
+struct PlanetElementRecord {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_PlanetElementRecord[1 - 2 * (sizeof(PlanetElementRecord) != 0x14)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:001CF6D0:arg0 */
+struct PollCharacterRender {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x14];
+    s8 unk_28; /* 0x28 */
+    s8 unk_29; /* 0x29 */
+    u8 pad_2A[0x2];
+};
+typedef char dbz_size_check_PollCharacterRender[1 - 2 * (sizeof(PollCharacterRender) != 0x2c)];
+
+/* 0x414 bytes; used by 1 functions; e.g. arg:001C26A0:arg0 */
+struct PositiveDescriptorPattern {
+    u8 pad_0[0x58];
+    s32 unk_58; /* 0x58 */
+    u8 pad_5C[0x3b4];
+    s32 unk_410; /* 0x410 */
+};
+typedef char dbz_size_check_PositiveDescriptorPattern[1 - 2 * (sizeof(PositiveDescriptorPattern) != 0x414)];
+
+/* 0xb0 bytes; used by 36 functions; e.g. arg:00247AB0:arg0, g:00511770, ret:001F5FD0 */
+struct PriorityOrderedRecord {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0xc];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    u32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    u8 pad_2C[0x4];
+    SampleEffectTrack * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    Resource * unk_38; /* 0x38 */
+    Descriptor * unk_3C; /* 0x3c */
+    Resource * unk_40; /* 0x40 */
+    Resource * unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s8 * unk_50; /* 0x50 */
+    Resource_a1 * unk_54; /* 0x54 */
+    Resource_a1 * unk_58; /* 0x58 */
+    u8 pad_5C[0x4];
+    Resource_a1 * unk_60; /* 0x60 */
+    u8 pad_64[0x4];
+    s32 unk_68; /* 0x68 */
+    u8 pad_6C[0x14];
+    f32 unk_80; /* 0x80 */
+    u8 pad_84[0x2c];
+};
+typedef char dbz_size_check_PriorityOrderedRecord[1 - 2 * (sizeof(PriorityOrderedRecord) != 0xb0)];
+
+/* 0x40 bytes; used by 3 functions; e.g. arg:001415F0:arg0, arg:00142080:arg2, arg:001423F0:arg2 */
+struct Quaternion {
+    f32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x30];
+};
+typedef char dbz_size_check_Quaternion[1 - 2 * (sizeof(Quaternion) != 0x40)];
+
+/* 0x40 bytes; used by 2 functions; e.g. arg:00142280:arg2, stack:001BC4D0:0x60, stack:001FC220:0xa0 */
+struct QuaternionSandwichOptional {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x4];
+    f32 unk_14; /* 0x14 */
+    u8 pad_18[0x28];
+};
+typedef char dbz_size_check_QuaternionSandwichOptional[1 - 2 * (sizeof(QuaternionSandwichOptional) != 0x40)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:00142280:arg0, stack:0013CC40:0x40, stack:001FC220:0x80 */
+struct QuaternionSandwichOptional_a0 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_QuaternionSandwichOptional_a0[1 - 2 * (sizeof(QuaternionSandwichOptional_a0) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00142280:arg1 */
+struct QuaternionSandwichOptional_a1 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_QuaternionSandwichOptional_a1[1 - 2 * (sizeof(QuaternionSandwichOptional_a1) != 0x10)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00142280:arg3 */
+struct QuaternionSandwichOptional_a3 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_QuaternionSandwichOptional_a3[1 - 2 * (sizeof(QuaternionSandwichOptional_a3) != 0x10)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:00142100:arg0 */
+struct QuaternionTransformVu {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_QuaternionTransformVu[1 - 2 * (sizeof(QuaternionTransformVu) != 0xc)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CE110:arg1, arg:001CE220:arg1, tbl:00449CCC:arg1 */
+struct QueryCharacterAction {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_QueryCharacterAction[1 - 2 * (sizeof(QueryCharacterAction) != 0x30)];
+
+/* 0x1ff9 bytes; used by 1 functions; e.g. arg:001E8B90:arg0 */
+struct QueryCharacterAnimation {
+    u8 pad_0[0x1ff8];
+    s8 unk_1FF8; /* 0x1ff8 */
+};
+typedef char dbz_size_check_QueryCharacterAnimation[1 - 2 * (sizeof(QueryCharacterAnimation) != 0x1ff9)];
+
+/* 0x1ff9 bytes; used by 1 functions; e.g. arg:001E8C90:arg0 */
+struct QueryCharacterAnimation2 {
+    u8 pad_0[0x1ff8];
+    s8 unk_1FF8; /* 0x1ff8 */
+};
+typedef char dbz_size_check_QueryCharacterAnimation2[1 - 2 * (sizeof(QueryCharacterAnimation2) != 0x1ff9)];
+
+/* 0x1ff9 bytes; used by 1 functions; e.g. arg:001E8D10:arg0 */
+struct QueryCharacterAnimation3 {
+    u8 pad_0[0x1ff8];
+    s8 unk_1FF8; /* 0x1ff8 */
+};
+typedef char dbz_size_check_QueryCharacterAnimation3[1 - 2 * (sizeof(QueryCharacterAnimation3) != 0x1ff9)];
+
+/* 0x2014 bytes; used by 1 functions; e.g. arg:001E8F20:arg0 */
+struct QueryCharacterAnimation4 {
+    u8 pad_0[0x1ff8];
+    s8 unk_1FF8; /* 0x1ff8 */
+    u8 pad_1FF9[0x1a];
+    s8 unk_2013; /* 0x2013 */
+};
+typedef char dbz_size_check_QueryCharacterAnimation4[1 - 2 * (sizeof(QueryCharacterAnimation4) != 0x2014)];
+
+/* 0x1ff9 bytes; used by 1 functions; e.g. arg:001E8C10:arg0 */
+struct QueryCharacterAnimation_a0 {
+    u8 pad_0[0x1ff8];
+    s8 unk_1FF8; /* 0x1ff8 */
+};
+typedef char dbz_size_check_QueryCharacterAnimation_a0[1 - 2 * (sizeof(QueryCharacterAnimation_a0) != 0x1ff9)];
+
+/* 0x44 bytes; used by 2 functions; e.g. arg:001CDC30:arg1, arg:001CDD20:arg1, tbl:00449D08:arg1 */
+struct QueryCharacterCollision {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+    u8 pad_30[0x10];
+    f32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_QueryCharacterCollision[1 - 2 * (sizeof(QueryCharacterCollision) != 0x44)];
+
+/* 0x1ff9 bytes; used by 1 functions; e.g. arg:001E8FC0:arg0 */
+struct QueryCharacterRelative {
+    u8 pad_0[0x1ff8];
+    s8 unk_1FF8; /* 0x1ff8 */
+};
+typedef char dbz_size_check_QueryCharacterRelative[1 - 2 * (sizeof(QueryCharacterRelative) != 0x1ff9)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CF760:arg1, arg:001CF8B0:arg1, tbl:00449C00:arg1 */
+struct QueryCharacterRender {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x28];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_QueryCharacterRender[1 - 2 * (sizeof(QueryCharacterRender) != 0x30)];
+
+/* 0x1ae0 bytes; used by 2 functions; e.g. arg:001E8740:arg0, arg:001D4FD0:arg0>0x0 */
+struct QueryCharacterScript {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x43e];
+    f32 unk_17E4; /* 0x17e4 */
+    f32 unk_17E8; /* 0x17e8 */
+    u8 pad_17EC[0x2e2];
+    s16 unk_1ACE; /* 0x1ace */
+    s16 unk_1AD0; /* 0x1ad0 */
+    s16 unk_1AD2; /* 0x1ad2 */
+    s16 unk_1AD4; /* 0x1ad4 */
+    s16 unk_1AD6; /* 0x1ad6 */
+    f32 unk_1AD8; /* 0x1ad8 */
+    f32 unk_1ADC; /* 0x1adc */
+};
+typedef char dbz_size_check_QueryCharacterScript[1 - 2 * (sizeof(QueryCharacterScript) != 0x1ae0)];
+
+/* 0x1ad2 bytes; used by 2 functions; e.g. arg:001E89F0:arg0, arg:001D5250:arg0>0x0 */
+struct QueryCharacterScript2 {
+    u8 pad_0[0x13a4];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x728];
+    s16 unk_1ACE; /* 0x1ace */
+    s16 unk_1AD0; /* 0x1ad0 */
+};
+typedef char dbz_size_check_QueryCharacterScript2[1 - 2 * (sizeof(QueryCharacterScript2) != 0x1ad2)];
+
+/* 0x1ad4 bytes; used by 2 functions; e.g. arg:001E8A30:arg0, arg:001D52B0:arg0>0x0 */
+struct QueryCharacterScript3 {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x728];
+    s16 unk_1ACE; /* 0x1ace */
+    s16 unk_1AD0; /* 0x1ad0 */
+    s16 unk_1AD2; /* 0x1ad2 */
+};
+typedef char dbz_size_check_QueryCharacterScript3[1 - 2 * (sizeof(QueryCharacterScript3) != 0x1ad4)];
+
+/* 0x1ad6 bytes; used by 2 functions; e.g. arg:001E8AF0:arg0, arg:001D5330:arg0>0x0 */
+struct QueryCharacterScript4 {
+    u8 pad_0[0x13a4];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x728];
+    s16 unk_1ACE; /* 0x1ace */
+    s16 unk_1AD0; /* 0x1ad0 */
+    s16 unk_1AD2; /* 0x1ad2 */
+    s16 unk_1AD4; /* 0x1ad4 */
+};
+typedef char dbz_size_check_QueryCharacterScript4[1 - 2 * (sizeof(QueryCharacterScript4) != 0x1ad6)];
+
+/* 0x1ad2 bytes; used by 2 functions; e.g. arg:001E89B0:arg0, arg:001D51F0:arg0>0x0 */
+struct QueryCharacterScript_a0 {
+    u8 pad_0[0x13a4];
+    s16 unk_13A4; /* 0x13a4 */
+    u8 pad_13A6[0x728];
+    s16 unk_1ACE; /* 0x1ace */
+    s16 unk_1AD0; /* 0x1ad0 */
+};
+typedef char dbz_size_check_QueryCharacterScript_a0[1 - 2 * (sizeof(QueryCharacterScript_a0) != 0x1ad2)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00200270:arg0, stack:001C90D0:0x60, stack:001D90D0:0x50 */
+struct QueryCollisionHeight {
+    CharacterPostExecution * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s16 unk_8; /* 0x8 */
+    u8 pad_A[0x2];
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_QueryCollisionHeight[1 - 2 * (sizeof(QueryCollisionHeight) != 0x10)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001FED00:arg0, stack:001B46C0:0x60, stack:001C0130:0x90 */
+struct QueryCollisionSegment {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_QueryCollisionSegment[1 - 2 * (sizeof(QueryCollisionSegment) != 0x30)];
+
+/* 0x1c bytes; used by 3 functions; e.g. arg:0022BC30:arg0, proven:QueryRenderAnimation, arg:0022BF80:arg0>0x0 */
+struct QueryRenderAnimation {
+    u8 pad_0[0x10];
+    QueryRenderAnimation * unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s8 * unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_QueryRenderAnimation[1 - 2 * (sizeof(QueryRenderAnimation) != 0x1c)];
+
+/* 0x2018 bytes; used by 1 functions; e.g. arg:001D98A0:arg0 */
+struct RaiseCharacterStatus {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x4];
+    s8 * unk_1358; /* 0x1358 */
+    u8 pad_135C[0xcb9];
+    s8 unk_2015; /* 0x2015 */
+    u8 pad_2016[0x2];
+};
+typedef char dbz_size_check_RaiseCharacterStatus[1 - 2 * (sizeof(RaiseCharacterStatus) != 0x2018)];
+
+/* 0x2bae0 bytes; used by 40 functions; e.g. arg:001EF930:arg0, arg:001EFDB0:arg1, arg:0026DAF0:arg0 */
+struct Rebuild {
+    s8 unk_0; /* 0x0 */
+    u8 pad_1[0x7];
+    s64 unk_8; /* 0x8 */
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0xf];
+    s8 unk_23; /* 0x23 */
+    u8 pad_24[0x5c];
+    s64 unk_80; /* 0x80 */
+    s64 unk_88; /* 0x88 */
+    s64 unk_90; /* 0x90 */
+    s64 unk_98; /* 0x98 */
+    s32 unk_A0; /* 0xa0 */
+    s8 unk_A4; /* 0xa4 */
+    s8 unk_A5; /* 0xa5 */
+    s8 unk_A6; /* 0xa6 */
+    s8 unk_A7; /* 0xa7 */
+    u8 pad_A8[0x1];
+    s8 unk_A9; /* 0xa9 */
+    s8 unk_AA; /* 0xaa */
+    s8 unk_AB; /* 0xab */
+    s32 unk_AC; /* 0xac */
+    s32 unk_B0; /* 0xb0 */
+    u8 pad_B4[0x4];
+    s64 unk_B8; /* 0xb8 */
+    u8 pad_C0[0x2aee0];
+    s64 unk_2AFA0; /* 0x2afa0 */
+    s32 unk_2AFA8; /* 0x2afa8 */
+    s32 unk_2AFAC; /* 0x2afac */
+    s8 unk_2AFB0; /* 0x2afb0 */
+    u8 pad_2AFB1[0x28f];
+    s16 unk_2B240; /* 0x2b240 */
+    u8 pad_2B242[0x85a];
+    s16 unk_2BA9C; /* 0x2ba9c */
+    s16 unk_2BA9E; /* 0x2ba9e */
+    s16 unk_2BAA0; /* 0x2baa0 */
+    s8 unk_2BAA2; /* 0x2baa2 */
+    s8 unk_2BAA3; /* 0x2baa3 */
+    u8 pad_2BAA4[0x8];
+    s8 unk_2BAAC; /* 0x2baac */
+    s8 unk_2BAAD; /* 0x2baad */
+    u8 pad_2BAAE[0xc];
+    s16 unk_2BABA; /* 0x2baba */
+    s16 unk_2BABC; /* 0x2babc */
+    u8 pad_2BABE[0x2];
+    s32 unk_2BAC0; /* 0x2bac0 */
+    s32 unk_2BAC4; /* 0x2bac4 */
+    s16 unk_2BAC8; /* 0x2bac8 */
+    u8 pad_2BACA[0x2];
+    s32 unk_2BACC; /* 0x2bacc */
+    f32 unk_2BAD0; /* 0x2bad0 */
+    f32 unk_2BAD4; /* 0x2bad4 */
+    f32 unk_2BAD8; /* 0x2bad8 */
+    s8 unk_2BADC; /* 0x2badc */
+    s8 unk_2BADD; /* 0x2badd */
+    s8 unk_2BADE; /* 0x2bade */
+    u8 pad_2BADF[0x1];
+};
+typedef char dbz_size_check_Rebuild[1 - 2 * (sizeof(Rebuild) != 0x2bae0)];
+
+/* 0x211 bytes; used by 1 functions; e.g. arg:0026DC80:arg1 */
+struct RebuildInputState {
+    u8 pad_0[0x200];
+    u8 unk_200; /* 0x200 */
+    u8 unk_201; /* 0x201 */
+    u8 unk_202; /* 0x202 */
+    u8 unk_203; /* 0x203 */
+    u8 unk_204; /* 0x204 */
+    u8 pad_205[0xb];
+    s8 unk_210; /* 0x210 */
+};
+typedef char dbz_size_check_RebuildInputState[1 - 2 * (sizeof(RebuildInputState) != 0x211)];
+
+/* 0x48 bytes; used by 3 functions; e.g. arg:00133FA0:arg0, g:0047CA40, proven:Rec */
+struct Rec {
+    f32 pad0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x1c];
+    f32 f2c; /* 0x2c */
+    u8 pad_30[0x10];
+    f32 f40; /* 0x40 */
+    f32 f44; /* 0x44 */
+};
+typedef char dbz_size_check_Rec[1 - 2 * (sizeof(Rec) != 0x48)];
+
+/* 0x5c bytes; used by 2 functions; e.g. arg:002C5FC0:arg0, arg:002C9C40:arg0 */
+struct ReconcileAtrEffect {
+    u8 pad_0[0x20];
+    s8 * unk_20; /* 0x20 */
+    u8 pad_24[0x10];
+    s8 * unk_34; /* 0x34 */
+    u8 pad_38[0x8];
+    f32 unk_40; /* 0x40 */
+    u8 pad_44[0x4];
+    s32 unk_48; /* 0x48 */
+    u8 pad_4C[0xc];
+    s16 unk_58; /* 0x58 */
+    s16 unk_5A; /* 0x5a */
+};
+typedef char dbz_size_check_ReconcileAtrEffect[1 - 2 * (sizeof(ReconcileAtrEffect) != 0x5c)];
+
+/* 0x20 bytes; used by 28 functions; e.g. arg:001F3FE0:arg0, arg:001F5B50:arg0, arg:001F5B70:arg0 */
+struct Record {
+    s8 * unk_0; /* 0x0 */
+    Record_4 * unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+    u8 pad_14[0xc];
+};
+typedef char dbz_size_check_Record[1 - 2 * (sizeof(Record) != 0x20)];
+
+/* 0xcae bytes; used by 1 functions; e.g. arg:002CBFF0:arg1 */
+struct RecordCharacterAnimation {
+    u8 pad_0[0xcac];
+    s16 unk_CAC; /* 0xcac */
+};
+typedef char dbz_size_check_RecordCharacterAnimation[1 - 2 * (sizeof(RecordCharacterAnimation) != 0xcae)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:00209530:arg0 */
+struct RecordMinus {
+    u8 pad_0[0x38];
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_RecordMinus[1 - 2 * (sizeof(RecordMinus) != 0x3c)];
+
+/* 0x8 bytes; used by 11 functions; e.g. arg:001F5B10:arg0, ret:001F5EF0>0x4, arg:001F3FE0:arg0>0x4 */
+struct Record_4 {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_Record_4[1 - 2 * (sizeof(Record_4) != 0x8)];
+
+/* 0x1ef8 bytes; used by 1 functions; e.g. arg:001C8600:arg0 */
+struct RefreshCharacterRender {
+    u8 pad_0[0x1ed8];
+    s32 unk_1ED8; /* 0x1ed8 */
+    Resource_a1 * unk_1EDC; /* 0x1edc */
+    u8 pad_1EE0[0x4];
+    Resource_a1 * unk_1EE4; /* 0x1ee4 */
+    Resource_a1 * unk_1EE8; /* 0x1ee8 */
+    s8 * unk_1EEC; /* 0x1eec */
+    s32 unk_1EF0; /* 0x1ef0 */
+    s8 * unk_1EF4; /* 0x1ef4 */
+};
+typedef char dbz_size_check_RefreshCharacterRender[1 - 2 * (sizeof(RefreshCharacterRender) != 0x1ef8)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:001FA6A0:arg0, lvar:001FA810:0xa0>0x0>0xbc, lvar:001FA810:0xa0>0x0>0xc4 */
+struct RelocateMddResource {
+    u8 pad_0[0x2c];
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s8 * unk_48; /* 0x48 */
+    s8 * unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_RelocateMddResource[1 - 2 * (sizeof(RelocateMddResource) != 0x50)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:0022E630:arg0 */
+struct RelocateResourceBlob {
+    s8 unk_0; /* 0x0 */
+    u8 pad_1[0x3];
+    s32 unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_RelocateResourceBlob[1 - 2 * (sizeof(RelocateResourceBlob) != 0x14)];
+
+/* 0x34 bytes; used by 4 functions; e.g. arg:001FA460:arg0, arg:001FA600:arg0, arg:001FA810:arg0 */
+struct RelocateResourceBlock {
+    s8 unk_0; /* 0x0 */
+    u8 pad_1[0x3];
+    s32 unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x8];
+    s8 * unk_1C; /* 0x1c */
+    s8 * unk_20; /* 0x20 */
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    s8 * unk_2C; /* 0x2c */
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_RelocateResourceBlock[1 - 2 * (sizeof(RelocateResourceBlock) != 0x34)];
+
+/* 0x28 bytes; used by 1 functions; e.g. arg:0022E0B0:arg0 */
+struct RelocateResourceGraph {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+    s8 * unk_20; /* 0x20 */
+    s8 * unk_24; /* 0x24 */
+};
+typedef char dbz_size_check_RelocateResourceGraph[1 - 2 * (sizeof(RelocateResourceGraph) != 0x28)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001A5160:arg0, arg:001F9270:arg0>0x1c */
+struct RelocateResourceHeader {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_RelocateResourceHeader[1 - 2 * (sizeof(RelocateResourceHeader) != 0x20)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:00227240:arg1, arg:0022E0B0:arg0>0x14[0x1]>0x0 */
+struct RelocateResourceTree {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_RelocateResourceTree[1 - 2 * (sizeof(RelocateResourceTree) != 0x14)];
+
+/* 0x60 bytes; used by 44 functions; e.g. arg:0022C6B0:arg0, arg:0026D320:arg0, arg:00282CB0:arg0 */
+struct Render {
+    s16 unk_0; /* 0x0 */
+    u8 pad_2[0x2];
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s16 unk_18; /* 0x18 */
+    s16 unk_1A; /* 0x1a */
+    u8 unk_1C; /* 0x1c */
+    u8 unk_1D; /* 0x1d */
+    u8 unk_1E; /* 0x1e */
+    u8 unk_1F; /* 0x1f */
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    s32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Render[1 - 2 * (sizeof(Render) != 0x60)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:002271D0:arg0 */
+struct RenderActiveList {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_RenderActiveList[1 - 2 * (sizeof(RenderActiveList) != 0x1c)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:0022D0B0:arg0, proven:RenderActiveListEntry */
+struct RenderActiveListEntry {
+    u32 sort_key_00; /* 0x0 */
+    u32 argument_04; /* 0x4 */
+    u32 argument_08; /* 0x8 */
+    u32 flags_0c; /* 0xc */
+    u32 previous_10_address; /* 0x10 */
+    u32 next_14_address; /* 0x14 */
+    u32 render_node_18_address; /* 0x18 */
+};
+typedef char dbz_size_check_RenderActiveListEntry[1 - 2 * (sizeof(RenderActiveListEntry) != 0x1c)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:0022ACF0:arg0 */
+struct RenderAnimationNode {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    ComposeRenderRecord * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_RenderAnimationNode[1 - 2 * (sizeof(RenderAnimationNode) != 0x34)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:0022C060:arg0 */
+struct RenderAnimationNode_a0 {
+    QueryRenderAnimation * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_RenderAnimationNode_a0[1 - 2 * (sizeof(RenderAnimationNode_a0) != 0x14)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:00227880:arg0 */
+struct RenderColorRecord {
+    u8 pad_0[0x10];
+    u8 unk_10; /* 0x10 */
+    u8 unk_11; /* 0x11 */
+    u8 unk_12; /* 0x12 */
+    u8 unk_13; /* 0x13 */
+};
+typedef char dbz_size_check_RenderColorRecord[1 - 2 * (sizeof(RenderColorRecord) != 0x14)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:00133620:arg2 */
+struct RenderContext {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_RenderContext[1 - 2 * (sizeof(RenderContext) != 0x10)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:00227B20:arg2 */
+struct RenderEffect {
+    u8 pad_0[0x10];
+    u8 unk_10; /* 0x10 */
+    u8 unk_11; /* 0x11 */
+    u8 unk_12; /* 0x12 */
+    u8 unk_13; /* 0x13 */
+};
+typedef char dbz_size_check_RenderEffect[1 - 2 * (sizeof(RenderEffect) != 0x14)];
+
+/* 0x10 bytes; used by 2 functions; e.g. arg:0029D4D0:arg0, stack:001C5870:0x80 */
+struct RenderFloatQuad {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_RenderFloatQuad[1 - 2 * (sizeof(RenderFloatQuad) != 0x10)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:002CED60:arg0 */
+struct RenderGlobalScene {
+    u8 pad_0[0x10];
+    s8 * unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_RenderGlobalScene[1 - 2 * (sizeof(RenderGlobalScene) != 0x14)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00293950:arg0 */
+struct RenderHyperControl {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_RenderHyperControl[1 - 2 * (sizeof(RenderHyperControl) != 0x20)];
+
+/* 0x34 bytes; used by 18 functions; e.g. arg:0021BEA0:arg0, arg:0022C560:arg0, arg:00259CC0:arg0 */
+struct RenderNode {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    u8 pad_14[0x14];
+    s8 * unk_28; /* 0x28 */
+    s8 * unk_2C; /* 0x2c */
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_RenderNode[1 - 2 * (sizeof(RenderNode) != 0x34)];
+
+/* 0x10 bytes; used by 3 functions; e.g. g:004542C0, ret:0029D4A0 */
+struct RenderParameterBlock {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_RenderParameterBlock[1 - 2 * (sizeof(RenderParameterBlock) != 0x10)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:00227A30:arg0 */
+struct RenderPositionVector {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_RenderPositionVector[1 - 2 * (sizeof(RenderPositionVector) != 0xc)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0022C9A0:arg0, arg:0022D0B0:arg0>0x18 */
+struct RenderRecordNode {
+    s8 * context_00; /* 0x0 */
+    u32 flags_04; /* 0x4 */
+    s32 update_mask_08; /* 0x8 */
+    u32 update_modes_0c; /* 0xc */
+    f32 value_10; /* 0x10 */
+    s32 cached_track_index_14; /* 0x14 */
+    s32 cached_track_index_18; /* 0x18 */
+    s32 cached_track_index_1c; /* 0x1c */
+    s32 cached_track_index_20; /* 0x20 */
+    s32 cached_track_index_24; /* 0x24 */
+    s8 * link_28; /* 0x28 */
+    s8 * link_2c; /* 0x2c */
+    s8 * record_30; /* 0x30 */
+    u8 pad_34[0xc];
+};
+typedef char dbz_size_check_RenderRecordNode[1 - 2 * (sizeof(RenderRecordNode) != 0x40)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:0022C1D0:arg0, g:0046FDFC>0x0>0xedc>0x14>0x0 */
+struct RenderRecordsSource {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_RenderRecordsSource[1 - 2 * (sizeof(RenderRecordsSource) != 0x14)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:00146680:arg1 */
+struct RenderResourceContext {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s8 * unk_8; /* 0x8 */
+    s16 unk_C; /* 0xc */
+    u8 pad_E[0x6];
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x4];
+    s16 unk_20; /* 0x20 */
+    u8 pad_22[0x1];
+    s8 unk_23; /* 0x23 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_RenderResourceContext[1 - 2 * (sizeof(RenderResourceContext) != 0x2c)];
+
+/* 0x2c bytes; used by 3 functions; e.g. arg:00146C20:arg1, ret:001461D0, ret:00146260 */
+struct RenderResourceRecord {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s8 * unk_8; /* 0x8 */
+    u8 pad_C[0x8];
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x3];
+    s8 unk_23; /* 0x23 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_RenderResourceRecord[1 - 2 * (sizeof(RenderResourceRecord) != 0x2c)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:00146260:arg1, arg:00146260:arg0>0x24[0x40]>0x0 */
+struct RenderResourceRecord_a1 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s16 unk_10; /* 0x10 */
+    s16 unk_12; /* 0x12 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x4];
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_RenderResourceRecord_a1[1 - 2 * (sizeof(RenderResourceRecord_a1) != 0x2c)];
+
+/* 0x100 bytes; used by 4 functions; e.g. arg:001FB3B0:arg0, arg:001FB500:arg0, arg:001FB760:arg0 */
+struct RenderSceneResource {
+    u8 pad_0[0xe0];
+    s32 unk_E0; /* 0xe0 */
+    s32 unk_E4; /* 0xe4 */
+    s32 unk_E8; /* 0xe8 */
+    f32 unk_EC; /* 0xec */
+    TransformMatrixContext_a2 * unk_F0; /* 0xf0 */
+    s32 unk_F4; /* 0xf4 */
+    s32 unk_F8; /* 0xf8 */
+    u8 pad_FC[0x4];
+};
+typedef char dbz_size_check_RenderSceneResource[1 - 2 * (sizeof(RenderSceneResource) != 0x100)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:002D27E0:arg2, stack:002E0260:0x50, stack:002E06A0:0x40 */
+struct RenderSceneTransition {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_RenderSceneTransition[1 - 2 * (sizeof(RenderSceneTransition) != 0x8)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:002D27E0:arg3, stack:002E0260:0x40, stack:002E06A0:0x30 */
+struct RenderSceneTransition_a3 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_RenderSceneTransition_a3[1 - 2 * (sizeof(RenderSceneTransition_a3) != 0x8)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:00228240:arg0, stack:00265020:0xe0, stack:00265420:0x40 */
+struct RenderStateRecord {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    u8 pad_8[0x18];
+    u8 unk_20; /* 0x20 */
+    u8 unk_21; /* 0x21 */
+    u8 unk_22; /* 0x22 */
+    u8 unk_23; /* 0x23 */
+    u8 pad_24[0xc];
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    f32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_RenderStateRecord[1 - 2 * (sizeof(RenderStateRecord) != 0x44)];
+
+/* 0x6 bytes; used by 1 functions; e.g. arg:002270B0:arg0, arg:002270B0:arg0[0x4] */
+struct RenderTrackKey {
+    s16 unk_0; /* 0x0 */
+    u8 pad_2[0x2];
+    s16 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_RenderTrackKey[1 - 2 * (sizeof(RenderTrackKey) != 0x6)];
+
+/* 0x20 bytes; used by 4 functions; e.g. arg:00226070:arg2, arg:002273B0:arg0, arg:00228B00:arg1 */
+struct RenderTrackRecord {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    u8 unk_10; /* 0x10 */
+    u8 unk_11; /* 0x11 */
+    u8 unk_12; /* 0x12 */
+    u8 unk_13; /* 0x13 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_RenderTrackRecord[1 - 2 * (sizeof(RenderTrackRecord) != 0x20)];
+
+/* 0x20 bytes; used by 3 functions; e.g. arg:00226070:arg1, arg:00227B20:arg1, arg:0022A0A0:arg1 */
+struct Render_a1 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s128 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_Render_a1[1 - 2 * (sizeof(Render_a1) != 0x20)];
+
+/* 0x20 bytes; used by 3 functions; e.g. arg:00226070:arg3, arg:00227B20:arg3, arg:0022A880:arg1 */
+struct Render_a3 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Render_a3[1 - 2 * (sizeof(Render_a3) != 0x20)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:0014D2C0:arg1, tbl:00400AAC:arg1 */
+struct ReplaceScriptThread {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x18];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x8];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_ReplaceScriptThread[1 - 2 * (sizeof(ReplaceScriptThread) != 0x30)];
+
+/* 0x4b0 bytes; used by 34 functions; e.g. arg:0013C070:arg0, arg:001D2750:arg1, arg:001D3FF0:arg1 */
+struct Resource {
+    s8 * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0x20];
+    Resource_30 * unk_30; /* 0x30 */
+    Resource_30 * unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x3cc];
+    s8 * unk_408; /* 0x408 */
+    s32 unk_40C; /* 0x40c */
+    s32 unk_410; /* 0x410 */
+    u8 pad_414[0x4];
+    s32 unk_418; /* 0x418 */
+    Resource * unk_41C; /* 0x41c */
+    u8 pad_420[0x4];
+    s32 unk_424; /* 0x424 */
+    s32 unk_428; /* 0x428 */
+    s8 * unk_42C; /* 0x42c */
+    u8 pad_430[0x7c];
+    s32 unk_4AC; /* 0x4ac */
+};
+typedef char dbz_size_check_Resource[1 - 2 * (sizeof(Resource) != 0x4b0)];
+
+/* 0x50 bytes; used by 10 functions; e.g. arg:00208430:arg0, ret:00208950, ret:00208A40 */
+struct ResourceDescriptorRecord {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    u8 pad_18[0x4];
+    ResourceDescriptorRecord * unk_1C; /* 0x1c */
+    ResourceDescriptorRecord_20 * unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    s32 unk_28; /* 0x28 */
+    u8 pad_2C[0x8];
+    ResourceDescriptorRecord * unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s8 * unk_3C; /* 0x3c */
+    u8 pad_40[0x8];
+    ResourceDescriptorRecord_20 * unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_ResourceDescriptorRecord[1 - 2 * (sizeof(ResourceDescriptorRecord) != 0x50)];
+
+/* 0x80 bytes; used by 50 functions; e.g. g:00568B90, g:00568C10, ret:00209F80 */
+struct ResourceDescriptorRecord_20 {
+    ResourceDescriptorRecord_20 * unk_0; /* 0x0 */
+    ResourceDescriptorRecord_20 * unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    s8 * unk_C; /* 0xc */
+    Resource * unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+    s16 unk_1C; /* 0x1c */
+    s16 unk_1E; /* 0x1e */
+    AtrEffect12 * unk_20; /* 0x20 */
+    s16 unk_24; /* 0x24 */
+    s16 unk_26; /* 0x26 */
+    s8 * unk_28; /* 0x28 */
+    ResourceDescriptorRecord_20_2C * unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+    s8 * unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    Resource_a1 * unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    s32 unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    f32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    s16 unk_58; /* 0x58 */
+    u8 pad_5A[0x2];
+    s32 unk_5C; /* 0x5c */
+    s32 unk_60; /* 0x60 */
+    s8 * unk_64; /* 0x64 */
+    s16 unk_68; /* 0x68 */
+    s16 unk_6A; /* 0x6a */
+    s16 unk_6C; /* 0x6c */
+    u8 pad_6E[0x4];
+    s16 unk_72; /* 0x72 */
+    u8 pad_74[0xa];
+    s16 unk_7E; /* 0x7e */
+};
+typedef char dbz_size_check_ResourceDescriptorRecord_20[1 - 2 * (sizeof(ResourceDescriptorRecord_20) != 0x80)];
+
+/* 0xf0 bytes; used by 3 functions; e.g. arg:002525A0:arg1, ret:00215320>0x2c, arg:002C9EF0:arg0>0x28 */
+struct ResourceDescriptorRecord_20_2C {
+    u8 pad_0[0x10];
+    s16 unk_10; /* 0x10 */
+    s16 unk_12; /* 0x12 */
+    u8 pad_14[0x2];
+    s16 unk_16; /* 0x16 */
+    u8 pad_18[0xc];
+    AtrEffect12 * unk_24; /* 0x24 */
+    u8 pad_28[0xa0];
+    s32 unk_C8; /* 0xc8 */
+    u8 pad_CC[0xc];
+    s32 unk_D8; /* 0xd8 */
+    s16 unk_DC; /* 0xdc */
+    s16 unk_DE; /* 0xde */
+    u8 pad_E0[0x10];
+};
+typedef char dbz_size_check_ResourceDescriptorRecord_20_2C[1 - 2 * (sizeof(ResourceDescriptorRecord_20_2C) != 0xf0)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:0013DF20:arg0, stack:001C9AF0:0xd0, stack:001CA180:0x80 */
+struct ResourceDescriptorStorage {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_ResourceDescriptorStorage[1 - 2 * (sizeof(ResourceDescriptorStorage) != 0x14)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:001A50F0:arg0 */
+struct ResourceHeader {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_ResourceHeader[1 - 2 * (sizeof(ResourceHeader) != 0x18)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:0013E2A0:arg0 */
+struct ResourceTransformMatrix {
+    s8 * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_ResourceTransformMatrix[1 - 2 * (sizeof(ResourceTransformMatrix) != 0x8)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:0013E170:arg0 */
+struct ResourceTransformObject {
+    s8 * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_ResourceTransformObject[1 - 2 * (sizeof(ResourceTransformObject) != 0x8)];
+
+/* 0x1c bytes; used by 4 functions; e.g. arg:00145CC0:arg0, g:00470390>0x0, g:00470228>0x0>0x4 */
+struct ResourceTranslationContext {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_ResourceTranslationContext[1 - 2 * (sizeof(ResourceTranslationContext) != 0x1c)];
+
+/* 0x1354 bytes; used by 1 functions; e.g. arg:0022E8C0:arg0 */
+struct ResourceTreeCharacter {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+};
+typedef char dbz_size_check_ResourceTreeCharacter[1 - 2 * (sizeof(ResourceTreeCharacter) != 0x1354)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:0022E8C0:arg1, g:00470570>0x0[0x1]>0x1d74>0x8 */
+struct ResourceTreeCharacter_a1 {
+    u8 pad_0[0xe];
+    s16 unk_E; /* 0xe */
+    s16 unk_10; /* 0x10 */
+    u8 pad_12[0xe];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x17];
+    s8 unk_3B; /* 0x3b */
+};
+typedef char dbz_size_check_ResourceTreeCharacter_a1[1 - 2 * (sizeof(ResourceTreeCharacter_a1) != 0x3c)];
+
+/* 0xc bytes; used by 2 functions; e.g. arg:00208320:arg1, g:00520C40[0x4]>0x0, arg:00208320:arg1>0x0 */
+struct Resource_30 {
+    Resource_30 * unk_0; /* 0x0 */
+    Resource_30 * unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_Resource_30[1 - 2 * (sizeof(Resource_30) != 0xc)];
+
+/* 0x20 bytes; used by 27 functions; e.g. arg:0012E100:arg1, arg:0013C070:arg2, arg:001412D0:arg2 */
+struct Resource_a1 {
+    s8 unk_0; /* 0x0 */
+    u8 pad_1[0x3];
+    s32 unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Resource_a1[1 - 2 * (sizeof(Resource_a1) != 0x20)];
+
+/* 0x17c8 bytes; used by 1 functions; e.g. arg:002356E0:arg0 */
+struct RollCharacterAnimation {
+    u8 pad_0[0x1350];
+    s32 unk_1350; /* 0x1350 */
+    u8 pad_1354[0x46c];
+    f32 unk_17C0; /* 0x17c0 */
+    f32 unk_17C4; /* 0x17c4 */
+};
+typedef char dbz_size_check_RollCharacterAnimation[1 - 2 * (sizeof(RollCharacterAnimation) != 0x17c8)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002C41C0:arg0, stack:002C72E0:0x1f0, stack:002C72E0:0x230 */
+struct SampleDualKeyframe {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    f32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_SampleDualKeyframe[1 - 2 * (sizeof(SampleDualKeyframe) != 0x40)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002C41C0:arg1, stack:002C72E0:0x130, stack:002C72E0:0x170 */
+struct SampleDualKeyframe_a1 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    f32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_SampleDualKeyframe_a1[1 - 2 * (sizeof(SampleDualKeyframe_a1) != 0x40)];
+
+/* 0xc bytes; used by 2 functions; e.g. arg:002CFEB0:arg0, arg:002D0110:arg0, ret:001F5FD0>0x30 */
+struct SampleEffectTrack {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_SampleEffectTrack[1 - 2 * (sizeof(SampleEffectTrack) != 0xc)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:002C4C90:arg0, stack:002C9120:0x130, stack:002C9120:0x170 */
+struct SampleKeyframeCurve {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_SampleKeyframeCurve[1 - 2 * (sizeof(SampleKeyframeCurve) != 0x30)];
+
+/* 0x4b0 bytes; used by 4 functions; e.g. arg:0013C170:arg0, arg:0013CC40:arg0, arg:0013CE50:arg0 */
+struct SampleMotionParameter {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x408];
+    s32 unk_410; /* 0x410 */
+    s32 unk_414; /* 0x414 */
+    u8 pad_418[0x14];
+    s32 unk_42C; /* 0x42c */
+    u8 pad_430[0x1c];
+    s32 unk_44C; /* 0x44c */
+    u8 pad_450[0x5c];
+    s32 unk_4AC; /* 0x4ac */
+};
+typedef char dbz_size_check_SampleMotionParameter[1 - 2 * (sizeof(SampleMotionParameter) != 0x4b0)];
+
+/* 0x30 bytes; used by 4 functions; e.g. arg:00227B20:arg0, arg:002285E0:arg0, arg:00228B00:arg0 */
+struct SampleRenderEffect {
+    s32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    s16 unk_C; /* 0xc */
+    s16 unk_E; /* 0xe */
+    u8 pad_10[0x8];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+    s8 * unk_20; /* 0x20 */
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+    InterpolateRenderTrack * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_SampleRenderEffect[1 - 2 * (sizeof(SampleRenderEffect) != 0x30)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00229840:arg1, stack:00227B20:0xb0, stack:00274120:0xa0 */
+struct SampleRenderEffect2 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SampleRenderEffect2[1 - 2 * (sizeof(SampleRenderEffect2) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002285E0:arg1, stack:00227B20:0x70 */
+struct SampleRenderEffect_a1 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    f32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SampleRenderEffect_a1[1 - 2 * (sizeof(SampleRenderEffect_a1) != 0x20)];
+
+/* 0x1c bytes; used by 5 functions; e.g. arg:002285A0:arg0, arg:00228AC0:arg0, arg:00229440:arg0 */
+struct SampleRenderSegment {
+    u8 pad_0[0x18];
+    s8 * unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_SampleRenderSegment[1 - 2 * (sizeof(SampleRenderSegment) != 0x1c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:00228FA0:arg0 */
+struct SampleRenderTrack {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    u8 pad_C[0xc];
+    s8 * unk_18; /* 0x18 */
+    InterpolateRenderTrack * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SampleRenderTrack[1 - 2 * (sizeof(SampleRenderTrack) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:0022A0A0:arg0 */
+struct SampleRenderTrack2 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s16 unk_8; /* 0x8 */
+    s16 unk_A; /* 0xa */
+    u8 pad_C[0xc];
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SampleRenderTrack2[1 - 2 * (sizeof(SampleRenderTrack2) != 0x20)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:0022A880:arg0 */
+struct SampleRenderTrack3 {
+    s32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    u8 pad_8[0x8];
+    s8 * unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_SampleRenderTrack3[1 - 2 * (sizeof(SampleRenderTrack3) != 0x18)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:00229480:arg0 */
+struct SampleRenderTrack_a0 {
+    s32 unk_0; /* 0x0 */
+    s16 unk_4; /* 0x4 */
+    s16 unk_6; /* 0x6 */
+    u8 pad_8[0x8];
+    s8 * unk_10; /* 0x10 */
+    s8 * unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_SampleRenderTrack_a0[1 - 2 * (sizeof(SampleRenderTrack_a0) != 0x18)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:00229480:arg1, stack:0022ACF0:0xa0, stack:0022B900:0x80 */
+struct SampleRenderTrack_a1 {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_SampleRenderTrack_a1[1 - 2 * (sizeof(SampleRenderTrack_a1) != 0x8)];
+
+/* 0x1c bytes; used by 1 functions; e.g. arg:001A5490:arg0 */
+struct SampleShortTime {
+    u8 pad_0[0x18];
+    ShortTimeTrack * unk_18; /* 0x18 */
+};
+typedef char dbz_size_check_SampleShortTime[1 - 2 * (sizeof(SampleShortTime) != 0x1c)];
+
+/* 0x3c bytes; used by 6 functions; e.g. arg:00139E60:arg0, arg:0013A1E0:arg0, arg:00139DE0:arg1>0x14[0x10] */
+struct SampleTransformChannel {
+    SampleTransformChannel_a2 * unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s32 unk_8; /* 0x8 */
+    SampleTransformChannel_a1 * unk_C; /* 0xc */
+    u8 pad_10[0x10];
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s16 unk_30; /* 0x30 */
+    u16 unk_32; /* 0x32 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_SampleTransformChannel[1 - 2 * (sizeof(SampleTransformChannel) != 0x3c)];
+
+/* 0xc bytes; used by 2 functions; e.g. arg:00139E60:arg1, arg:0013A1E0:arg1, arg:00139DE0:arg1>0x14[0x10]>0xc */
+struct SampleTransformChannel_a1 {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x4];
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_SampleTransformChannel_a1[1 - 2 * (sizeof(SampleTransformChannel_a1) != 0xc)];
+
+/* 0xc bytes; used by 2 functions; e.g. arg:00139E60:arg2, arg:0013A1E0:arg2, arg:00139DE0:arg1>0x14[0x10]>0x0 */
+struct SampleTransformChannel_a2 {
+    s8 * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+    s8 * unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_SampleTransformChannel_a2[1 - 2 * (sizeof(SampleTransformChannel_a2) != 0xc)];
+
+/* 0x160 bytes; used by 3 functions; e.g. arg:001EA080:arg0, arg:001FA3C0:arg0, arg:0021D170:arg0 */
+struct Scene {
+    u8 pad_0[0x152];
+    s16 unk_152; /* 0x152 */
+    s16 unk_154; /* 0x154 */
+    u8 pad_156[0x4];
+    s16 unk_15A; /* 0x15a */
+    s32 unk_15C; /* 0x15c */
+};
+typedef char dbz_size_check_Scene[1 - 2 * (sizeof(Scene) != 0x160)];
+
+/* 0x48 bytes; used by 2 functions; e.g. arg:002D0830:arg0, arg:002D0C90:arg0>0x30 */
+struct SceneEffectRender {
+    s8 * unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    u8 pad_18[0xc];
+    s32 unk_24; /* 0x24 */
+    u8 pad_28[0x4];
+    s32 unk_2C; /* 0x2c */
+    SceneEffectRender_30 * unk_30; /* 0x30 */
+    u8 pad_34[0x1];
+    u8 unk_35; /* 0x35 */
+    u8 pad_36[0x1];
+    u8 unk_37; /* 0x37 */
+    u8 pad_38[0x2];
+    u8 unk_3A; /* 0x3a */
+    u8 pad_3B[0x1];
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    u8 unk_44; /* 0x44 */
+    u8 pad_45[0x3];
+};
+typedef char dbz_size_check_SceneEffectRender[1 - 2 * (sizeof(SceneEffectRender) != 0x48)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:002C0490:arg0, arg:002682E0:arg0>0x44, arg:00268550:arg0>0x44 */
+struct SceneEffectRender_30 {
+    u8 pad_0[0x3c];
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_SceneEffectRender_30[1 - 2 * (sizeof(SceneEffectRender_30) != 0x40)];
+
+/* 0x3c bytes; used by 1 functions; e.g. arg:002D0530:arg0 */
+struct SceneEffectTrack {
+    s8 * unk_0; /* 0x0 */
+    u8 pad_4[0x24];
+    s8 * unk_28; /* 0x28 */
+    u8 pad_2C[0x9];
+    u8 unk_35; /* 0x35 */
+    u8 pad_36[0x1];
+    u8 unk_37; /* 0x37 */
+    u8 unk_38; /* 0x38 */
+    u8 pad_39[0x3];
+};
+typedef char dbz_size_check_SceneEffectTrack[1 - 2 * (sizeof(SceneEffectTrack) != 0x3c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB4E0:arg0 */
+struct SceneFollowupCallback {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SceneFollowupCallback[1 - 2 * (sizeof(SceneFollowupCallback) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001FB260:arg0 */
+struct SceneRenderDma {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x18];
+    f32 unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SceneRenderDma[1 - 2 * (sizeof(SceneRenderDma) != 0x20)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:001FB7E0:arg0, stack:002CED60:0x40 */
+struct SceneRenderState {
+    u8 pad_0[0x4c];
+    s32 unk_4C; /* 0x4c */
+    u8 pad_50[0x8];
+    s32 unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_SceneRenderState[1 - 2 * (sizeof(SceneRenderState) != 0x5c)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB3F0:arg0 */
+struct SceneRuntimeHandoff {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SceneRuntimeHandoff[1 - 2 * (sizeof(SceneRuntimeHandoff) != 0x20)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:002D1FC0:arg0 */
+struct SceneRuntimeResource {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+    s8 * unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    u8 pad_48[0x4];
+    s32 unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_SceneRuntimeResource[1 - 2 * (sizeof(SceneRuntimeResource) != 0x50)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB5B0:arg0 */
+struct SceneTransitionCallback {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SceneTransitionCallback[1 - 2 * (sizeof(SceneTransitionCallback) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002E0170:arg0 */
+struct SceneTransitionOverlay {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SceneTransitionOverlay[1 - 2 * (sizeof(SceneTransitionOverlay) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002E06A0:arg0 */
+struct SceneTransitionOverlay2 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SceneTransitionOverlay2[1 - 2 * (sizeof(SceneTransitionOverlay2) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002E0800:arg0 */
+struct SceneTransitionOverlay3 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SceneTransitionOverlay3[1 - 2 * (sizeof(SceneTransitionOverlay3) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002E08F0:arg0 */
+struct SceneTransitionOverlay4 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SceneTransitionOverlay4[1 - 2 * (sizeof(SceneTransitionOverlay4) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002E0B70:arg0 */
+struct SceneTransitionOverlay5 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SceneTransitionOverlay5[1 - 2 * (sizeof(SceneTransitionOverlay5) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:002E0260:arg0 */
+struct SceneTransitionOverlay_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_SceneTransitionOverlay_a0[1 - 2 * (sizeof(SceneTransitionOverlay_a0) != 0x20)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CBAE0:arg1, arg:001CBD40:arg1, tbl:00449E70:arg1 */
+struct ScreenVibrationController {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_ScreenVibrationController[1 - 2 * (sizeof(ScreenVibrationController) != 0x30)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:001CACB0:arg0 */
+struct ScreenVibrationController2 {
+    u8 pad_0[0x34];
+    s32 unk_34; /* 0x34 */
+    u8 unk_38; /* 0x38 */
+    u8 unk_39; /* 0x39 */
+    u8 unk_3A; /* 0x3a */
+    u8 unk_3B; /* 0x3b */
+    f32 unk_3C; /* 0x3c */
+    f32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_ScreenVibrationController2[1 - 2 * (sizeof(ScreenVibrationController2) != 0x44)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:001CAC70:arg0 */
+struct ScreenVibrationController_a0 {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_ScreenVibrationController_a0[1 - 2 * (sizeof(ScreenVibrationController_a0) != 0x38)];
+
+/* 0x40 bytes; used by 7 functions; e.g. arg:0014CD10:arg1, arg:0014CDB0:arg1, arg:0014CE60:arg1 */
+struct Script {
+    u8 pad_0[0x20];
+    s32 unk_20; /* 0x20 */
+    u8 pad_24[0x4];
+    s32 unk_28; /* 0x28 */
+    s8 * unk_2C; /* 0x2c */
+    u8 pad_30[0xc];
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_Script[1 - 2 * (sizeof(Script) != 0x40)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:00218960:arg0 */
+struct ScriptAudioRoute {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_ScriptAudioRoute[1 - 2 * (sizeof(ScriptAudioRoute) != 0xc)];
+
+/* 0x30 bytes; used by 4 functions; e.g. arg:0014AE10:arg1, arg:0014AE60:arg1, arg:0014AEB0:arg1 */
+struct ScriptFloatOperand {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_ScriptFloatOperand[1 - 2 * (sizeof(ScriptFloatOperand) != 0x30)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:0014D390:arg0 */
+struct ScriptForward {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptForward[1 - 2 * (sizeof(ScriptForward) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. arg:0014D390:arg1 */
+struct ScriptForward_a1 {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptForward_a1[1 - 2 * (sizeof(ScriptForward_a1) != 0x4)];
+
+/* 0x44 bytes; used by 1 functions; e.g. arg:0014D570:arg0, arg:0014D570:arg0[0x4] */
+struct ScriptOperandFloat {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x3c];
+    s32 unk_40; /* 0x40 */
+};
+typedef char dbz_size_check_ScriptOperandFloat[1 - 2 * (sizeof(ScriptOperandFloat) != 0x44)];
+
+/* 0x4 bytes; used by 12 functions; e.g. ret:0014D910, ret:func_0014DAC8 */
+struct ScriptOperandToken {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken[1 - 2 * (sizeof(ScriptOperandToken) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014BB60 */
+struct ScriptOperandToken10 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken10[1 - 2 * (sizeof(ScriptOperandToken10) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014BC10 */
+struct ScriptOperandToken11 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken11[1 - 2 * (sizeof(ScriptOperandToken11) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014BCC0 */
+struct ScriptOperandToken12 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken12[1 - 2 * (sizeof(ScriptOperandToken12) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014BD70 */
+struct ScriptOperandToken13 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken13[1 - 2 * (sizeof(ScriptOperandToken13) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014C4C0 */
+struct ScriptOperandToken14 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken14[1 - 2 * (sizeof(ScriptOperandToken14) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014C570 */
+struct ScriptOperandToken15 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken15[1 - 2 * (sizeof(ScriptOperandToken15) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014C620 */
+struct ScriptOperandToken16 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken16[1 - 2 * (sizeof(ScriptOperandToken16) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014C6D0 */
+struct ScriptOperandToken17 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken17[1 - 2 * (sizeof(ScriptOperandToken17) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014C850 */
+struct ScriptOperandToken18 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken18[1 - 2 * (sizeof(ScriptOperandToken18) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014ABD0 */
+struct ScriptOperandToken2 {
+    s8 unk_0; /* 0x0 */
+    s8 unk_1; /* 0x1 */
+    s8 unk_2; /* 0x2 */
+    s8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken2[1 - 2 * (sizeof(ScriptOperandToken2) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014B060 */
+struct ScriptOperandToken3 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken3[1 - 2 * (sizeof(ScriptOperandToken3) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014B100 */
+struct ScriptOperandToken4 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken4[1 - 2 * (sizeof(ScriptOperandToken4) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014B1A0 */
+struct ScriptOperandToken5 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken5[1 - 2 * (sizeof(ScriptOperandToken5) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014B240 */
+struct ScriptOperandToken6 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken6[1 - 2 * (sizeof(ScriptOperandToken6) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014B300 */
+struct ScriptOperandToken7 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken7[1 - 2 * (sizeof(ScriptOperandToken7) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014B3C0 */
+struct ScriptOperandToken8 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken8[1 - 2 * (sizeof(ScriptOperandToken8) != 0x4)];
+
+/* 0x4 bytes; used by 1 functions; e.g. ret:0014D750@0014B430 */
+struct ScriptOperandToken9 {
+    u8 unk_0; /* 0x0 */
+    u8 unk_1; /* 0x1 */
+    u8 unk_2; /* 0x2 */
+    u8 unk_3; /* 0x3 */
+};
+typedef char dbz_size_check_ScriptOperandToken9[1 - 2 * (sizeof(ScriptOperandToken9) != 0x4)];
+
+/* 0x30 bytes; used by 1 functions; e.g. arg:001CBF90:arg1, tbl:0046FD7C:arg1 */
+struct ScriptRouteState {
+    s32 unk_0; /* 0x0 */
+    u8 pad_4[0x28];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_ScriptRouteState[1 - 2 * (sizeof(ScriptRouteState) != 0x30)];
+
+/* 0x80 bytes; used by 1 functions; e.g. arg:001CEDE0:arg1, proven:ScriptVmContext */
+struct ScriptVmContext {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+    u8 pad_30[0x50];
+};
+typedef char dbz_size_check_ScriptVmContext[1 - 2 * (sizeof(ScriptVmContext) != 0x80)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:0014A7C0:arg0 */
+struct ScriptVmThread {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+    s16 unk_38; /* 0x38 */
+    u8 pad_3A[0x2];
+    s8 * unk_3C; /* 0x3c */
+    s8 * unk_40; /* 0x40 */
+    s8 * unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_ScriptVmThread[1 - 2 * (sizeof(ScriptVmThread) != 0x48)];
+
+/* 0x5c bytes; used by 1 functions; e.g. arg:0014DAD0:arg0 */
+struct ScriptVmThread_a0 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x4];
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x4];
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s8 * unk_34; /* 0x34 */
+    u8 pad_38[0x4];
+    s32 unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    u8 pad_44[0x14];
+    s32 unk_58; /* 0x58 */
+};
+typedef char dbz_size_check_ScriptVmThread_a0[1 - 2 * (sizeof(ScriptVmThread_a0) != 0x5c)];
+
+/* 0x10 bytes; used by 3 functions; e.g. arg:001A51E0:arg0, arg:001A5490:arg0>0x18[0x10], arg:001A5510:arg0[0x4]>0xc>0x18[0x10] */
+struct ShortTimeTrack {
+    u8 pad_0[0x4];
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x4];
+    s8 * unk_C; /* 0xc */
+};
+typedef char dbz_size_check_ShortTimeTrack[1 - 2 * (sizeof(ShortTimeTrack) != 0x10)];
+
+/* 0x60 bytes; used by 1 functions; e.g. arg:001A5510:arg0 */
+struct ShortTimeTrack_a0 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    u8 pad_C[0x40];
+    s8 unk_4C; /* 0x4c */
+    s8 unk_4D; /* 0x4d */
+    s8 unk_4E; /* 0x4e */
+    s8 unk_4F; /* 0x4f */
+    s32 unk_50; /* 0x50 */
+    f32 unk_54; /* 0x54 */
+    s32 unk_58; /* 0x58 */
+    f32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_ShortTimeTrack_a0[1 - 2 * (sizeof(ShortTimeTrack_a0) != 0x60)];
+
+/* 0xb0 bytes; used by 3 functions; e.g. arg:0020BF30:arg0, arg:0020C600:arg0, arg:00214DD0:arg0 */
+struct Shot {
+    u8 pad_0[0x10];
+    s32 unk_10; /* 0x10 */
+    u8 pad_14[0x4];
+    s32 unk_18; /* 0x18 */
+    u8 pad_1C[0x36];
+    s16 unk_52; /* 0x52 */
+    s16 unk_54; /* 0x54 */
+    s16 unk_56; /* 0x56 */
+    s16 unk_58; /* 0x58 */
+    u8 pad_5A[0x12];
+    s8 * unk_6C; /* 0x6c */
+    u8 pad_70[0x4];
+    s32 unk_74; /* 0x74 */
+    Shot_78 * unk_78; /* 0x78 */
+    s16 unk_7C; /* 0x7c */
+    u8 pad_7E[0xe];
+    s32 unk_8C; /* 0x8c */
+    u8 pad_90[0x1e];
+    s16 unk_AE; /* 0xae */
+};
+typedef char dbz_size_check_Shot[1 - 2 * (sizeof(Shot) != 0xb0)];
+
+/* 0x17a8 bytes; used by 4 functions; e.g. arg:0020CF60:arg1, arg:0020D120:arg1, arg:0025B340:arg0>0x8 */
+struct Shot_78 {
+    u8 pad_0[0xb88];
+    s8 * unk_B88; /* 0xb88 */
+    u8 pad_B8C[0x7c8];
+    Shot_78 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x44c];
+    s32 unk_17A4; /* 0x17a4 */
+};
+typedef char dbz_size_check_Shot_78[1 - 2 * (sizeof(Shot_78) != 0x17a8)];
+
+/* 0x1ff9 bytes; used by 1 functions; e.g. arg:001E9250:arg0 */
+struct ShouldCharacterAnimation {
+    u8 pad_0[0x1ff8];
+    s8 unk_1FF8; /* 0x1ff8 */
+};
+typedef char dbz_size_check_ShouldCharacterAnimation[1 - 2 * (sizeof(ShouldCharacterAnimation) != 0x1ff9)];
+
+/* 0xc bytes; used by 2 functions; e.g. arg:0013C940:arg0, arg:0012E100:arg1>0x14[0x10]>0xc>0x8, arg:0012E100:arg1>0x14[0x10]>0xc>0xc */
+struct SignedMotionKey {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_SignedMotionKey[1 - 2 * (sizeof(SignedMotionKey) != 0xc)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:0013C860:arg0, arg:001413D0:arg0[0x4]>0x4>0x14[0x10]>0xc[0x4]>0x0 */
+struct SignedMotionKey_a0 {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_SignedMotionKey_a0[1 - 2 * (sizeof(SignedMotionKey_a0) != 0xc)];
+
+/* 0x78 bytes; used by 2 functions; e.g. arg:001D18C0:arg0, arg:001D2340:arg0>0x0, stack:001D18C0:0xac>0x0 */
+struct SimulateCharacterCloth {
+    u8 pad_0[0x58];
+    s32 unk_58; /* 0x58 */
+    u8 pad_5C[0x14];
+    f32 unk_70; /* 0x70 */
+    f32 unk_74; /* 0x74 */
+};
+typedef char dbz_size_check_SimulateCharacterCloth[1 - 2 * (sizeof(SimulateCharacterCloth) != 0x78)];
+
+/* 0x17bc bytes; used by 1 functions; e.g. arg:001E4800:arg0 */
+struct SnapshotCharacterAnimation {
+    u8 pad_0[0x17a4];
+    s32 unk_17A4; /* 0x17a4 */
+    s32 unk_17A8; /* 0x17a8 */
+    s32 unk_17AC; /* 0x17ac */
+    s32 unk_17B0; /* 0x17b0 */
+    s32 unk_17B4; /* 0x17b4 */
+    s32 unk_17B8; /* 0x17b8 */
+};
+typedef char dbz_size_check_SnapshotCharacterAnimation[1 - 2 * (sizeof(SnapshotCharacterAnimation) != 0x17bc)];
+
+/* 0x40c bytes; used by 1 functions; e.g. arg:001D54A0:arg0 */
+struct SolveMotionChain {
+    u8 pad_0[0x4];
+    s8 * unk_4; /* 0x4 */
+    u8 pad_8[0x400];
+    s8 * unk_408; /* 0x408 */
+};
+typedef char dbz_size_check_SolveMotionChain[1 - 2 * (sizeof(SolveMotionChain) != 0x40c)];
+
+/* 0x24 bytes; used by 2 functions; e.g. arg:0014D1A0:arg1, arg:0014D310:arg1, tbl:00400AC0:arg1 */
+struct SpawnScriptChild {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    u8 pad_8[0x18];
+    s32 unk_20; /* 0x20 */
+};
+typedef char dbz_size_check_SpawnScriptChild[1 - 2 * (sizeof(SpawnScriptChild) != 0x24)];
+
+/* 0x2014 bytes; used by 2 functions; e.g. arg:001B46C0:arg0, arg:001D7E10:arg0 */
+struct SpecialCharacterMotion {
+    u8 pad_0[0x654];
+    s32 unk_654; /* 0x654 */
+    u8 pad_658[0x518];
+    s32 unk_B70; /* 0xb70 */
+    u8 pad_B74[0x28];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x4];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0xc];
+    s8 * unk_BB4; /* 0xbb4 */
+    u8 pad_BB8[0xec];
+    s32 unk_CA4; /* 0xca4 */
+    s32 unk_CA8; /* 0xca8 */
+    s16 unk_CAC; /* 0xcac */
+    s16 unk_CAE; /* 0xcae */
+    s16 unk_CB0; /* 0xcb0 */
+    u16 unk_CB2; /* 0xcb2 */
+    s16 unk_CB4; /* 0xcb4 */
+    s16 unk_CB6; /* 0xcb6 */
+    s32 unk_CB8; /* 0xcb8 */
+    u8 pad_CBC[0x1];
+    s8 unk_CBD; /* 0xcbd */
+    u8 pad_CBE[0x692];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x4c4];
+    s16 unk_181C; /* 0x181c */
+    u8 pad_181E[0x46];
+    s32 unk_1864; /* 0x1864 */
+    u8 pad_1868[0x1dc];
+    f32 unk_1A44; /* 0x1a44 */
+    u8 pad_1A48[0x5b1];
+    s8 unk_1FF9; /* 0x1ff9 */
+    u8 pad_1FFA[0x3];
+    s8 unk_1FFD; /* 0x1ffd */
+    u8 pad_1FFE[0x5];
+    s8 unk_2003; /* 0x2003 */
+    s8 unk_2004; /* 0x2004 */
+    u8 pad_2005[0xb];
+    s8 unk_2010; /* 0x2010 */
+    s8 unk_2011; /* 0x2011 */
+    u8 pad_2012[0x2];
+};
+typedef char dbz_size_check_SpecialCharacterMotion[1 - 2 * (sizeof(SpecialCharacterMotion) != 0x2014)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ED740:arg0 */
+struct StoryHandoff {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_StoryHandoff[1 - 2 * (sizeof(StoryHandoff) != 0x20)];
+
+/* 0x60 bytes; used by 93 functions; e.g. ret:00144FC0, ret:0014DAD0, ret:0027E2D0 */
+struct Tcb {
+    CharacterMetaControl * unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s8 * unk_18; /* 0x18 */
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s8 * unk_38; /* 0x38 */
+    Character * unk_3C; /* 0x3c */
+    s32 unk_40; /* 0x40 */
+    s32 unk_44; /* 0x44 */
+    EnqueueRenderGraph * unk_48; /* 0x48 */
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+    s32 unk_54; /* 0x54 */
+    u8 pad_58[0x4];
+    s32 unk_5C; /* 0x5c */
+};
+typedef char dbz_size_check_Tcb[1 - 2 * (sizeof(Tcb) != 0x60)];
+
+/* 0x18 bytes; used by 1 functions; e.g. arg:0014A5D0:arg1, arg:00236830:arg0>0x8, g:004704D4>0x0[0x5c]>0x4 */
+struct TcbCallbackSource {
+    u8 pad_0[0x14];
+    s32 unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_TcbCallbackSource[1 - 2 * (sizeof(TcbCallbackSource) != 0x18)];
+
+/* 0x24 bytes; used by 1 functions; e.g. arg:00145120:arg0 */
+struct TcbRecord {
+    u8 pad_0[0x1c];
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+};
+typedef char dbz_size_check_TcbRecord[1 - 2 * (sizeof(TcbRecord) != 0x24)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EEAF0:arg0 */
+struct TickFade {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_TickFade[1 - 2 * (sizeof(TickFade) != 0x20)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002D0A00:arg0 */
+struct TickSceneEffect {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_TickSceneEffect[1 - 2 * (sizeof(TickSceneEffect) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002D0C90:arg0 */
+struct TickSceneEffect2 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    SceneEffectRender * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_TickSceneEffect2[1 - 2 * (sizeof(TickSceneEffect2) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002D12B0:arg0 */
+struct TickSceneEffect3 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_TickSceneEffect3[1 - 2 * (sizeof(TickSceneEffect3) != 0x34)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002D14C0:arg0 */
+struct TickSceneEffect4 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_TickSceneEffect4[1 - 2 * (sizeof(TickSceneEffect4) != 0x34)];
+
+/* 0x38 bytes; used by 1 functions; e.g. arg:002D1770:arg0 */
+struct TickSceneEffect5 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s8 * unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+};
+typedef char dbz_size_check_TickSceneEffect5[1 - 2 * (sizeof(TickSceneEffect5) != 0x38)];
+
+/* 0x34 bytes; used by 1 functions; e.g. arg:002D0B60:arg0 */
+struct TickSceneEffect_a0 {
+    u8 pad_0[0x30];
+    s8 * unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_TickSceneEffect_a0[1 - 2 * (sizeof(TickSceneEffect_a0) != 0x34)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:002D1DB0:arg0 */
+struct TickSceneRuntime {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x1c];
+    s8 * unk_3C; /* 0x3c */
+    u8 pad_40[0xc];
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_TickSceneRuntime[1 - 2 * (sizeof(TickSceneRuntime) != 0x54)];
+
+/* 0x80 bytes; used by 2 functions; e.g. arg:001C9DB0:arg0, arg:001E7240:arg0>0x540, arg:001E73E0:arg0>0x540 */
+struct TransferCharacterModel {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x4c];
+    s8 unk_6C; /* 0x6c */
+    s8 unk_6D; /* 0x6d */
+    s8 unk_6E; /* 0x6e */
+    s8 unk_6F; /* 0x6f */
+    s32 unk_70; /* 0x70 */
+    f32 unk_74; /* 0x74 */
+    s32 unk_78; /* 0x78 */
+    f32 unk_7C; /* 0x7c */
+};
+typedef char dbz_size_check_TransferCharacterModel[1 - 2 * (sizeof(TransferCharacterModel) != 0x80)];
+
+/* 0x50 bytes; used by 1 functions; e.g. arg:001C9DB0:arg1, arg:001E62C0:arg0>0x530, arg:001E73E0:arg0>0x530 */
+struct TransferCharacterModel_a1 {
+    u8 pad_0[0x4c];
+    s8 * unk_4C; /* 0x4c */
+};
+typedef char dbz_size_check_TransferCharacterModel_a1[1 - 2 * (sizeof(TransferCharacterModel_a1) != 0x50)];
+
+/* 0x1d00 bytes; used by 10 functions; e.g. arg:0020D500:arg2, arg:00244410:arg0, arg:00248550:arg0 */
+struct Transform {
+    u8 pad_0[0xb88];
+    s8 * unk_B88; /* 0xb88 */
+    u8 pad_B8C[0x10];
+    s32 unk_B9C; /* 0xb9c */
+    u8 pad_BA0[0x4];
+    s32 unk_BA4; /* 0xba4 */
+    u8 pad_BA8[0x7a8];
+    s32 unk_1350; /* 0x1350 */
+    s8 * unk_1354; /* 0x1354 */
+    u8 pad_1358[0x9a4];
+    s32 unk_1CFC; /* 0x1cfc */
+};
+typedef char dbz_size_check_Transform[1 - 2 * (sizeof(Transform) != 0x1d00)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:0013CA10:arg0, arg:0013CA10:arg0[0x10] */
+struct TransformChannelKey {
+    u8 pad_0[0x8];
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_TransformChannelKey[1 - 2 * (sizeof(TransformChannelKey) != 0x10)];
+
+/* 0x18 bytes; used by 4 functions; e.g. arg:00139DE0:arg1, arg:002AA0F0:arg3, arg:00237030:arg0>0x20 */
+struct TransformChannelSample {
+    u8 pad_0[0x14];
+    SampleTransformChannel * unk_14; /* 0x14 */
+};
+typedef char dbz_size_check_TransformChannelSample[1 - 2 * (sizeof(TransformChannelSample) != 0x18)];
+
+/* 0xa0 bytes; used by 2 functions; e.g. arg:0013E370:arg0, arg:0013FE60:arg0 */
+struct TransformMatrixContext {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    u8 pad_8[0x8];
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    u8 pad_18[0x8];
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    u8 pad_28[0x8];
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    u8 pad_38[0x48];
+    s32 unk_80; /* 0x80 */
+    s32 unk_84; /* 0x84 */
+    s32 unk_88; /* 0x88 */
+    s32 unk_8C; /* 0x8c */
+    f32 unk_90; /* 0x90 */
+    f32 unk_94; /* 0x94 */
+    f32 unk_98; /* 0x98 */
+    f32 unk_9C; /* 0x9c */
+};
+typedef char dbz_size_check_TransformMatrixContext[1 - 2 * (sizeof(TransformMatrixContext) != 0xa0)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:0013E370:arg2, arg:001FB500:arg0>0xf0 */
+struct TransformMatrixContext_a2 {
+    s8 * unk_0; /* 0x0 */
+    s8 * unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_TransformMatrixContext_a2[1 - 2 * (sizeof(TransformMatrixContext_a2) != 0x8)];
+
+/* 0xc bytes; used by 1 functions; e.g. arg:00132D20:arg1, arg:00133DD0:arg0, stack:00138070:0xa0 */
+struct TransformPositionRejected {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+};
+typedef char dbz_size_check_TransformPositionRejected[1 - 2 * (sizeof(TransformPositionRejected) != 0xc)];
+
+/* 0x50 bytes; used by 4 functions; e.g. arg:00139A00:arg0, g:0047CAE0, ret:00139950 */
+struct TransformRecord50 {
+    u8 pad_0[0xc];
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0xc];
+    s32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    s16 selection_mode; /* 0x30 */
+    u16 flags; /* 0x32 */
+    f32 fade_start; /* 0x34 */
+    f32 fade_end; /* 0x38 */
+    u32 unknown_3c; /* 0x3c */
+    f32 sort_value; /* 0x40 */
+    f32 alpha; /* 0x44 */
+    TransformRecord50 * next; /* 0x48 */
+    TransformRecord50 * previous; /* 0x4c */
+};
+typedef char dbz_size_check_TransformRecord50[1 - 2 * (sizeof(TransformRecord50) != 0x50)];
+
+/* 0x48 bytes; used by 1 functions; e.g. arg:0013A690:arg0 */
+struct TransformRecordSelection {
+    u8 pad_0[0x20];
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    u8 pad_2C[0x4];
+    u16 unk_30; /* 0x30 */
+    u16 unk_32; /* 0x32 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+    f32 unk_40; /* 0x40 */
+    f32 unk_44; /* 0x44 */
+};
+typedef char dbz_size_check_TransformRecordSelection[1 - 2 * (sizeof(TransformRecordSelection) != 0x48)];
+
+/* 0x8 bytes; used by 1 functions; e.g. arg:00138070:arg0 */
+struct TransformResourceList {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+};
+typedef char dbz_size_check_TransformResourceList[1 - 2 * (sizeof(TransformResourceList) != 0x8)];
+
+/* 0x90 bytes; used by 2 functions; e.g. arg:00138390:arg0, arg:00138070:arg0[0x1] */
+struct TransformResourcePackets {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    u8 pad_10[0xc];
+    f32 unk_1C; /* 0x1c */
+    u8 pad_20[0x10];
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    f32 unk_3C; /* 0x3c */
+    s128 unk_40; /* 0x40 */
+    s64 unk_50; /* 0x50 */
+    u8 pad_58[0x8];
+    s64 unk_60; /* 0x60 */
+    u8 pad_68[0x8];
+    s128 unk_70; /* 0x70 */
+    s64 unk_80; /* 0x80 */
+    u8 pad_88[0x8];
+};
+typedef char dbz_size_check_TransformResourcePackets[1 - 2 * (sizeof(TransformResourcePackets) != 0x90)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:00139A80:arg0, g:005BCE60, stack:001CA780:0x60 */
+struct TransformSceneMatrix {
+    u8 pad_0[0x30];
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_TransformSceneMatrix[1 - 2 * (sizeof(TransformSceneMatrix) != 0x40)];
+
+/* 0x14 bytes; used by 1 functions; e.g. arg:00139A80:arg1, arg:0013A690:arg1 */
+struct TransformSceneMatrix_a1 {
+    u8 pad_0[0x10];
+    f32 unk_10; /* 0x10 */
+};
+typedef char dbz_size_check_TransformSceneMatrix_a1[1 - 2 * (sizeof(TransformSceneMatrix_a1) != 0x14)];
+
+/* 0x40 bytes; used by 4 functions; e.g. arg:0012DEE0:arg1, arg:0012DF60:arg0, arg:0012E030:arg0 */
+struct TransformView {
+    u8 pad_0[0x30];
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    u8 pad_3C[0x4];
+};
+typedef char dbz_size_check_TransformView[1 - 2 * (sizeof(TransformView) != 0x40)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB330:arg0 */
+struct Transition {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Transition[1 - 2 * (sizeof(Transition) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EBA50:arg0 */
+struct Transition2 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Transition2[1 - 2 * (sizeof(Transition2) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EBC20:arg0 */
+struct Transition3 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Transition3[1 - 2 * (sizeof(Transition3) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EC340:arg0 */
+struct Transition4 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Transition4[1 - 2 * (sizeof(Transition4) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ECAB0:arg0 */
+struct Transition5 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Transition5[1 - 2 * (sizeof(Transition5) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001ECF70:arg0 */
+struct Transition6 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Transition6[1 - 2 * (sizeof(Transition6) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EE250:arg0 */
+struct Transition7 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Transition7[1 - 2 * (sizeof(Transition7) != 0x20)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EE9E0:arg0 */
+struct Transition8 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Transition8[1 - 2 * (sizeof(Transition8) != 0x20)];
+
+/* 0x54 bytes; used by 1 functions; e.g. arg:002D1F20:arg0 */
+struct TransitionSceneRuntime {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+    u8 pad_20[0x2c];
+    s32 unk_4C; /* 0x4c */
+    s32 unk_50; /* 0x50 */
+};
+typedef char dbz_size_check_TransitionSceneRuntime[1 - 2 * (sizeof(TransitionSceneRuntime) != 0x54)];
+
+/* 0x20 bytes; used by 1 functions; e.g. arg:001EB830:arg0 */
+struct Transition_a0 {
+    u8 pad_0[0x1c];
+    s8 * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_Transition_a0[1 - 2 * (sizeof(Transition_a0) != 0x20)];
+
+/* 0x20 bytes; used by 2 functions; e.g. arg:00219D80:arg0, g:0058A8E0, g:0058A918>0x0 */
+struct UnlinkRecycleAnimation {
+    u8 pad_0[0x18];
+    UnlinkRecycleAnimation * unk_18; /* 0x18 */
+    UnlinkRecycleAnimation * unk_1C; /* 0x1c */
+};
+typedef char dbz_size_check_UnlinkRecycleAnimation[1 - 2 * (sizeof(UnlinkRecycleAnimation) != 0x20)];
+
+/* 0x2c bytes; used by 1 functions; e.g. arg:00145430:arg0 */
+struct UnlinkTcbRecord {
+    u8 pad_0[0x24];
+    s8 * unk_24; /* 0x24 */
+    s8 * unk_28; /* 0x28 */
+};
+typedef char dbz_size_check_UnlinkTcbRecord[1 - 2 * (sizeof(UnlinkTcbRecord) != 0x2c)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0013FC20:arg0 */
+struct ViewMatrixDirection {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    f32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    f32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    f32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    f32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_ViewMatrixDirection[1 - 2 * (sizeof(ViewMatrixDirection) != 0x40)];
+
+/* 0x3c bytes; used by 2 functions; e.g. arg:0012DE80:arg0, g:005AB800, stack:00283710:0xc0 */
+struct ViewTransformParameters {
+    s32 unk_0; /* 0x0 */
+    s32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    s32 unk_10; /* 0x10 */
+    s32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    s32 unk_20; /* 0x20 */
+    s32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    s32 unk_30; /* 0x30 */
+    s32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+};
+typedef char dbz_size_check_ViewTransformParameters[1 - 2 * (sizeof(ViewTransformParameters) != 0x3c)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0013E4C0:arg0, g:00495A00 */
+struct ViewportTransformMatrix {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    s32 unk_8; /* 0x8 */
+    s32 unk_C; /* 0xc */
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    s32 unk_18; /* 0x18 */
+    s32 unk_1C; /* 0x1c */
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    s32 unk_28; /* 0x28 */
+    s32 unk_2C; /* 0x2c */
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    s32 unk_38; /* 0x38 */
+    s32 unk_3C; /* 0x3c */
+};
+typedef char dbz_size_check_ViewportTransformMatrix[1 - 2 * (sizeof(ViewportTransformMatrix) != 0x40)];
+
+/* 0xa0 bytes; used by 1 functions; e.g. arg:0013E4C0:arg1 */
+struct ViewportTransformMatrix_a1 {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    u8 pad_8[0x8];
+    f32 unk_10; /* 0x10 */
+    f32 unk_14; /* 0x14 */
+    u8 pad_18[0x8];
+    f32 unk_20; /* 0x20 */
+    f32 unk_24; /* 0x24 */
+    u8 pad_28[0x8];
+    f32 unk_30; /* 0x30 */
+    f32 unk_34; /* 0x34 */
+    u8 pad_38[0x60];
+    f32 unk_98; /* 0x98 */
+    f32 unk_9C; /* 0x9c */
+};
+typedef char dbz_size_check_ViewportTransformMatrix_a1[1 - 2 * (sizeof(ViewportTransformMatrix_a1) != 0xa0)];
+
+/* 0x40 bytes; used by 1 functions; e.g. arg:0013B060:arg0 */
+struct VuMatrixStack {
+    s128 unk_0; /* 0x0 */
+    s128 unk_10; /* 0x10 */
+    s128 unk_20; /* 0x20 */
+    s128 unk_30; /* 0x30 */
+};
+typedef char dbz_size_check_VuMatrixStack[1 - 2 * (sizeof(VuMatrixStack) != 0x40)];
+
+/* 0x10 bytes; used by 1 functions; e.g. arg:0029D390:arg0, stack:001C5870:0xd0, stack:002A2890:0x40 */
+struct WeightedVecState {
+    f32 unk_0; /* 0x0 */
+    f32 unk_4; /* 0x4 */
+    f32 unk_8; /* 0x8 */
+    f32 unk_C; /* 0xc */
+};
+typedef char dbz_size_check_WeightedVecState[1 - 2 * (sizeof(WeightedVecState) != 0x10)];
+
+/* 0x30 bytes; used by 2 functions; e.g. arg:001CBF50:arg1, arg:00252CB0:arg1, tbl:0046FD8C:arg1 */
+struct YieldScriptThread {
+    u8 pad_0[0x2c];
+    s8 * unk_2C; /* 0x2c */
+};
+typedef char dbz_size_check_YieldScriptThread[1 - 2 * (sizeof(YieldScriptThread) != 0x30)];
+
+#endif

@@ -1,0 +1,17 @@
+#include "m2c_prelude.h"
+
+M2C_UNK FUN_0026f070();
+M2C_UNK FUN_0026fd20();
+M2C_UNK FUN_00272650();
+M2C_UNK FUN_00276a10();
+M2C_UNK FUN_0027a190();
+extern s32 D_004707E0;
+
+void FUN_0026e2f0(void) {
+    D_004707E0 = 0;
+    FUN_0027a190();
+    FUN_0026fd20();
+    FUN_0026f070();
+    FUN_00276a10();
+    FUN_00272650();
+}

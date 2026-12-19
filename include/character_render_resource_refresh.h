@@ -1,0 +1,7 @@
+#ifndef DBZB3_CHARACTER_RENDER_RESOURCE_REFRESH_H
+#define DBZB3_CHARACTER_RENDER_RESOURCE_REFRESH_H
+
+void refresh_character_render_resource_state(void *character_state);
+void refresh_active_character_render_resource_states(void);
+
+#endif

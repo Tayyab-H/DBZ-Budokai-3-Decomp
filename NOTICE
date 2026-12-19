@@ -1,0 +1,29 @@
+NOTICE
+
+This is an unofficial, fan-made research and modding project. It is not affiliated with,
+endorsed by, or connected to Bandai Namco Entertainment, Dimps, Atari, Toei Animation,
+Shueisha, Bird Studio, or any other owner of the Dragon Ball franchise or of Dragon Ball Z:
+Budokai 3. All trademarks and copyrights belong to their respective owners.
+
+What this repository contains
+
+- src/ and include/: C source code written by hand for this project. When compiled with
+  the original compiler it produces the same machine code as parts of the game's executable.
+  It was written by studying the program's behaviour so that the game can be understood,
+  preserved, and modified by people who own it. No ownership of the game or its code is
+  claimed.
+- tools/ and docs/: original tooling and documentation, under the MIT license (LICENSE).
+- config/: build settings, and tables of addresses, sizes and names used by the build.
+
+What this repository does not contain
+
+- No part of the game's executable, data, graphics, audio, video or disc image.
+- No code from the libraries the game was built with (Sony's PlayStation 2 SDK, CRI
+  Middleware's ADX and Sofdec, the C runtime). Those parts of the executable are copied from
+  your own copy of the game when you build.
+- No compilers, linkers or other proprietary tools.
+
+To build or mod the game you need your own, legally obtained copy of Dragon Ball Z: Budokai 3
+for the PlayStation 2 (USA, SLUS-20998). Do not ask for, share or link copies of the game,
+its executable or disc images in connection with this project. Share mods as patches
+(see docs/MODDING.md), never as modified game files or disc images.

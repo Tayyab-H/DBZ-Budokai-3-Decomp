@@ -1,0 +1,67 @@
+#include "m2c_prelude.h"
+typedef struct RenderParams {
+    s32 unk0;
+    s16 x, y, z, w;
+    u32 a, b;
+} RenderParams;
+extern const RenderParams D_0044BA20;
+extern u32 D_0046FD5C;
+extern u8 *D_0046FDCC, *D_00470570;
+u32 FUN_001308a0(u32,u32,u32,const void *);
+void FUN_001303e0(RenderParams *, const f32 *);
+void fill_default_view_projection_parameters(f32 *);
+void configure_view_projection_state(void *,f32,f32);
+void queue_gs_scissor_rect(const f32 *,u32);
+void queue_zbuf_register_update(u32,u32);
+s32 update_render_state_token_pair(s32,u32);
+s32 enqueue_dma_transfer(u32,u32,u32,u32,u32,u32,u32,u32);
+void FUN_00136e80(u32,const void *,s32,u64,u64);
+void append_vu_render_record(const f32 *, const f32 *);
+void flush_render_packet_batch(void);
+void transform_four_vectors_with_two_global_matrices(const void *);
+void FUN_0020d7c0(void)
+{
+    f32 view[24] __attribute__((aligned(16)));
+    RenderParams setup __attribute__((aligned(16)));
+    f32 position[4] __attribute__((aligned(16)));
+    f32 uv[4] __attribute__((aligned(16)));
+    u64 packet;
+    u32 tag, width;
+    s32 prev;
+    setup = D_0044BA20;
+    width = D_0046FD5C >> 5;
+    setup.a = width;
+    setup.b = width;
+    tag = FUN_001308a0(0,1,0,0);
+    FUN_001303e0(&setup,0);
+    fill_default_view_projection_parameters(view);
+    configure_view_projection_state(view,0.0f,0.0f);
+    queue_gs_scissor_rect(0,0);
+    queue_zbuf_register_update(0,1);
+    prev = update_render_state_token_pair(0,0x30002);
+    enqueue_dma_transfer(0,1,1,0,0,tag & 0x0FFFFFFF,6,0);
+    FUN_00136e80(0x40000424,0,-1,0x44,5);
+    position[0]=0.0f;
+    position[1]=0.0f;
+    position[2]=0.0f;
+    position[3]=1.0f;
+    uv[0]=0.0f;
+    uv[1]=0.0f;
+    uv[2]=1.0f;
+    uv[3]=1.0f;
+    append_vu_render_record(position,uv);
+    position[0]=256.0f;
+    position[1]=256.0f;
+    uv[0]=512.0f;
+    uv[1]=448.0f;
+    append_vu_render_record(position,uv);
+    flush_render_packet_batch();
+    packet = 0x0000008000000080ULL;
+    *(u32 *)(D_0046FDCC + 0x70) = FUN_001308a0(0,1,0,&packet);
+    update_render_state_token_pair(0,prev);
+    queue_zbuf_register_update(0,0);
+    FUN_001303e0(0,0);
+    configure_view_projection_state(D_00470570,0.0f,0.0f);
+    transform_four_vectors_with_two_global_matrices(D_00470570 + 0x60);
+    queue_gs_scissor_rect(0,0);
+}

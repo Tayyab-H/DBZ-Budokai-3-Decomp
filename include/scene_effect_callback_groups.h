@@ -1,0 +1,27 @@
+#ifndef DBZ3_SCENE_EFFECT_CALLBACK_GROUPS_H
+#define DBZ3_SCENE_EFFECT_CALLBACK_GROUPS_H
+
+#include <stdint.h>
+
+#ifndef DBZ3_ADDR_BG_CALLBACK_NAME
+#define DBZ3_ADDR_BG_CALLBACK_NAME 0x004698c0u
+#endif
+#ifndef DBZ3_ADDR_GROUND_CALLBACK_NAME
+#define DBZ3_ADDR_GROUND_CALLBACK_NAME 0x004698d0u
+#endif
+#ifndef DBZ3_ADDR_SCENE_EFFECT_ROW_CALLBACKS
+#define DBZ3_ADDR_SCENE_EFFECT_ROW_CALLBACKS 0x0044b4c0u
+#endif
+#ifndef DBZ3_ADDR_SCENE_EFFECT_ROW_INIT_CALLBACKS
+#define DBZ3_ADDR_SCENE_EFFECT_ROW_INIT_CALLBACKS 0x0044b470u
+#endif
+
+void register_bg_callback_record_for_index(uint32_t index);
+void register_bg_callback_records_for_later_context_range(void);
+void register_static_callback_records_for_active_context_range(void);
+void register_ground_callback_record_for_index(uint32_t index);
+void register_ground_callback_records_for_active_context(void);
+void dispatch_scene_effect_callback_for_current_row(void);
+void initialize_scene_effect_callback_records_for_current_row(void);
+
+#endif

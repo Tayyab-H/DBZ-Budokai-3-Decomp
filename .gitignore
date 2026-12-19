@@ -1,0 +1,11 @@
+# Your own game files and everything built from them: never committed
+/orig/
+/assets/
+/build/
+
+# Your local toolchain
+/toolchain/
+/toolchain.json
+
+__pycache__/
+*.py[cod]

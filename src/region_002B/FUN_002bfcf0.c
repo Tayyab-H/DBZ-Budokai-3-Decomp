@@ -1,0 +1,20 @@
+#include "m2c_prelude.h"
+
+M2C_UNK FUN_00209450();
+M2C_UNK FUN_00243ed0();
+M2C_UNK FUN_002ca3f0();
+M2C_UNK memset_001258f8();
+extern M2C_UNK *D_0046FDCC;
+extern u8 D_005BCF80[0x2E0];
+
+void FUN_002bfcf0(void) {
+    memset_001258f8(D_0046FDCC, 0, 0xA0);
+    FUN_00243ed0();
+    FUN_002ca3f0();
+    FUN_00209450(0x400008, 1);
+    FUN_00209450(0x400010, 1);
+    FUN_00209450(0x400020, 1);
+    FUN_00209450(0x400040, 1);
+    FUN_00209450(0x400080, 1);
+    memset_001258f8(&D_005BCF80, 0, 0x2E0);
+}
