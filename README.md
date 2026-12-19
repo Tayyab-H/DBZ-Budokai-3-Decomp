@@ -97,7 +97,7 @@ python3 tools/build.py
 If all is well, the last line reads:
 
 ```
-build/SLUS_209.98: identical to the original (3647 functions / 788,264 bytes built from C; 26 s)
+build/SLUS_209.98: identical to the original (N functions / N bytes built from C; 26 s)
 ```
 
 That's the whole game program, rebuilt from source and checked byte for byte against yours,
