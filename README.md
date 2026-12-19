@@ -132,7 +132,8 @@ A future version will add room for brand-new code and data. The details, and som
 workarounds, are in [docs/MODDING.md](docs/MODDING.md).
 
 **Sharing your mod:** share a **patch** (for example an xdelta), never the game files or a
-disc image. Everyone applies it to their own copy.
+disc image. Everyone applies it to their own copy. This is only for the time being. Once the game has been fully decompiled, we 
+will make a dedicated mod launcher to allow for multiple mods to be stacked and any conflicts noted. 
 
 ## 🏯 The lay of the land
 
