@@ -35,21 +35,21 @@ That means you can:
 ## ⚡ Power level
 
 <!-- status -->
-![Power level](https://img.shields.io/badge/game%20code%20in%20C-51.6%25-orange?style=for-the-badge)
+![Power level](https://img.shields.io/badge/game%20code%20in%20C-54.3%25-orange?style=for-the-badge)
 
 ```
-POWER LEVEL  ██████████░░░░░░░░░░  51.6%
+POWER LEVEL  ███████████░░░░░░░░░  54.3%
 ```
 
 | Scouter reading | |
 |---|---|
-| Game code rebuilt as C | **832,000** of 1,611,800 bytes (51.6%) |
-| Game functions rebuilt as C | **3,725** of 4,617 (80.7%) |
-| Functions with real names | **963** (the rest still answer to `FUN_xxxxxxxx`) |
+| Game code rebuilt as C | **874,816** of 1,611,800 bytes (54.3%) |
+| Game functions rebuilt as C | **3,826** of 4,617 (82.9%) |
+| Functions with real names | **981** (the rest still answer to `FUN_xxxxxxxx`) |
 | Structures recovered | **1,935** (in `include/dbz_types.h`) |
 | Rebuilds the original byte for byte | **Yes**, every time |
 
-_Last updated: 19 December 2026._
+_Last updated: 20 December 2026._
 <!-- /status -->
 
 The function count runs ahead of the byte count because the small fry fall first. What's
