@@ -66,7 +66,7 @@ working executable.
 |---|---|
 | Build the game's executable from source | [Quick start](#-quick-start) and [docs/BUILDING.md](docs/BUILDING.md) |
 | Change the game's code | [docs/MODDING.md](docs/MODDING.md) |
-| Unpack and repack music, voices, videos and archives | [docs/ASSETS.md](docs/ASSETS.md) |
+| Unpack and repack music, voices, sound effects, textures, scripts, videos and archives | [docs/ASSETS.md](docs/ASSETS.md) |
 | Find a function or a piece of data by address | [`config/functions.csv`](config/functions.csv) (your Dragon Radar) and [`config/data_symbols.txt`](config/data_symbols.txt) |
 | Understand what you're reading | [docs/SOURCE.md](docs/SOURCE.md) |
 | Learn how the original compiler thinks | [docs/MWCC_NOTES.md](docs/MWCC_NOTES.md) |
@@ -105,7 +105,7 @@ in under a minute. Later builds only recompile what you changed.
 
 ## 🔧 Modding in 30 seconds
 
-**Data and assets** (music, voices, video, archives):
+**Data and assets** (music, voices, sound effects, textures, scripts, video, archives):
 
 ```sh
 python3 tools/assets/extract.py "DragonBall Z - Budokai 3 (USA).iso"   # unpack into assets/
@@ -145,7 +145,7 @@ include/        shared headers, plus dbz_types.h (the recovered structures)
 config/         build.json: what gets compiled where and how
                 functions.csv: every function in the executable (address, size, name, status)
                 data_symbols.txt: known data (name, address)
-tools/          setup.py, build.py, iso.py, and assets/ for the disc's archives
+tools/          setup.py, build.py, iso.py, and assets/ for the disc's data
 docs/           building, modding, reading the source, asset formats, compiler notes
 ```
 

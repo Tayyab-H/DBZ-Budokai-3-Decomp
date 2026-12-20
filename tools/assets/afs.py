@@ -59,9 +59,9 @@ def extension(head: bytes, next_head: bytes) -> str:
         return "adx"                                         # CRI ADX audio
     if head[:4] == b"\x00\x00\x01\xba":
         return "sfd"                                         # CRI Sofdec (MPEG program stream)
-    if head[:8] == b"IECSsreV":
-        return "hd"                                          # Sony sound bank header
-    if next_head[:8] == b"IECSsreV":
+    if head[:8] == b"IECSsreV":                             # Sony SDK sound data (SCEIVers first)
+        return "sq" if head[16:24] == b"IECSuqeS" else "hd"  # sequence, or sound bank header
+    if next_head[:8] == b"IECSsreV" and next_head[16:24] == b"IECSdaeH":
         return "bd"                                          # Sony sound bank body (its samples)
     if head[:4] == b"PS2D":
         return "ps2d"
@@ -125,7 +125,7 @@ def cmd_list(args) -> None:
         heads = []
         for o, s in toc:
             f.seek(o)
-            heads.append(f.read(min(s, 16)))
+            heads.append(f.read(min(s, 24)))
     for i, (o, s) in enumerate(toc):
         ext = extension(heads[i], heads[i + 1] if i + 1 < len(toc) else b"") if s else "(empty)"
         print(f"{i:5}  0x{o:08X}  {s:10,}  {ext}")
@@ -146,7 +146,7 @@ def extract(src: Path, out: Path) -> list[str | None]:
         heads = []
         for o, s in toc:
             f.seek(o)
-            heads.append(f.read(min(s, 16)))
+            heads.append(f.read(min(s, 24)))
         width = max(4, len(str(len(toc) - 1)))
         files = []
         for i, (o, s) in enumerate(toc):

@@ -11,7 +11,8 @@ Both end in a disc image built from your own copy of the game.
 2. Edit or replace files under `assets/`. Sizes may change.
 3. Rebuild the disc: `python3 tools/assets/build.py`. This writes a new image to `build/`.
 
-The formats and tools are described in [ASSETS.md](ASSETS.md).
+Music, voices, sound effects, textures and scripts convert to WAV, PNG and text and back; how
+to edit each one is in [ASSETS.md](ASSETS.md#editing), along with the formats and tools.
 
 ## Code mods
 
