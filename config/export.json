@@ -1,12 +1,12 @@
 {
  "structures": 1935,
- "functions": 3826,
- "bytes": 874816,
+ "functions": 3882,
+ "bytes": 916140,
  "game_bytes": 1611800,
- "files": 3677,
- "workshop_commit": "7516145eda11",
+ "files": 3733,
+ "workshop_commit": "a649ba7ae60d",
  "assembly_functions_left_to_original": 3,
  "stale_reference_warnings": 1,
  "game_functions": 4617,
- "named_functions": 981
+ "named_functions": 996
 }
