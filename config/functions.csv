@@ -5155,7 +5155,7 @@ address,size,name,code,status,aliases
 0020B020,408,FUN_0020b020,game,c,FUN_0020b020
 0020B1C0,412,FUN_0020b1c0,game,original,FUN_0020b1c0
 0020B360,668,FUN_0020b360,game,c,FUN_0020b360
-0020B600,1112,FUN_0020b600,game,original,FUN_0020b600
+0020B600,1112,FUN_0020b600,game,c,FUN_0020b600
 0020BA60,360,FUN_0020ba60,game,c,FUN_0020ba60
 0020BBD0,480,FUN_0020bbd0,game,c,FUN_0020bbd0
 0020BDB0,384,FUN_0020bdb0,game,c,FUN_0020bdb0
@@ -5639,8 +5639,8 @@ address,size,name,code,status,aliases
 00238340,136,FUN_00238340,game,c,FUN_00238340
 002383D0,576,FUN_002383d0,game,c,FUN_002383d0
 00238610,372,FUN_00238610,game,c,FUN_00238610
-00238790,1204,FUN_00238790,game,original,FUN_00238790
-00238C50,1204,FUN_00238c50,game,original,FUN_00238c50
+00238790,1204,FUN_00238790,game,c,FUN_00238790
+00238C50,1204,FUN_00238c50,game,c,FUN_00238c50
 00239110,240,FUN_00239110,game,c,FUN_00239110
 00239200,240,FUN_00239200,game,c,FUN_00239200
 002392F0,240,FUN_002392f0,game,c,FUN_002392f0
@@ -5671,7 +5671,7 @@ address,size,name,code,status,aliases
 0023B6B0,284,FUN_0023b6b0,game,c,FUN_0023b6b0
 0023B7D0,1040,FUN_0023b7d0,game,original,FUN_0023b7d0
 0023BBE0,2736,FUN_0023bbe0,game,original,FUN_0023bbe0
-0023C690,2028,FUN_0023c690,game,original,FUN_0023c690
+0023C690,2028,FUN_0023c690,game,c,FUN_0023c690
 0023CE80,1240,FUN_0023ce80,game,original,FUN_0023ce80
 0023D360,800,FUN_0023d360,game,original,FUN_0023d360
 0023D680,740,FUN_0023d680,game,original,FUN_0023d680
@@ -6221,7 +6221,7 @@ address,size,name,code,status,aliases
 00269A00,180,FUN_00269a00,game,c,FUN_00269a00
 00269AC0,196,FUN_00269ac0,game,c,FUN_00269ac0
 00269B90,296,FUN_00269b90,game,c,FUN_00269b90
-00269CC0,2084,FUN_00269cc0,game,original,FUN_00269cc0
+00269CC0,2084,FUN_00269cc0,game,c,FUN_00269cc0
 0026A4F0,296,FUN_0026a4f0,game,c,FUN_0026a4f0
 0026A620,36,FUN_0026a620,game,c,FUN_0026a620
 0026A650,36,FUN_0026a650,game,c,FUN_0026a650
@@ -6611,7 +6611,7 @@ address,size,name,code,status,aliases
 00293E80,2624,FUN_00293e80,game,original,FUN_00293e80
 002948C0,160,update_hyper_control_transition_timer_and_gate,game,c,update_hyper_control_transition_timer_and_gate|FUN_002948c0
 00294960,176,advance_hyper_control_task_when_ready,game,c,advance_hyper_control_task_when_ready|FUN_00294960
-00294A10,2128,run_scene_hyper_control_controller,game,original,run_scene_hyper_control_controller
+00294A10,2128,run_scene_hyper_control_controller,game,c,run_scene_hyper_control_controller
 00295260,152,begin_hyper_control_setup_after_ready,game,c,begin_hyper_control_setup_after_ready|FUN_00295260
 00295300,10584,FUN_00295300,game,original,FUN_00295300
 00297C60,1168,FUN_00297c60,game,original,FUN_00297c60

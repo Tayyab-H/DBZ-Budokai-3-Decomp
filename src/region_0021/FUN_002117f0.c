@@ -1,6 +1,9 @@
 #include "m2c_prelude.h"
 
-void FUN_0020b600(void);
+/* FUN_0020b600(slot) takes the effect slot, but retail calls it right after FUN_0020bdb0(slot)
+   without setting $a0 again: that leaf leaves the slot in $a0. The call below reproduces this;
+   the declaration is left without a prototype so it claims nothing about the parameter. */
+void FUN_0020b600();
 void FUN_0020bdb0(u8 *);
 void FUN_0020ccf0(s32, s32 *);
 s32 find_motion_factory_entry(s32, s32 *);

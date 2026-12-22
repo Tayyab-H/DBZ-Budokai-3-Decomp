@@ -1,6 +1,9 @@
 #include "m2c_prelude.h"
 
-M2C_UNK FUN_0020b600();
+/* FUN_0020b600(slot) takes the effect slot, but retail calls it right after FUN_0020bdb0(slot)
+   without setting $a0 again: that leaf leaves the slot in $a0. The call below reproduces this;
+   the declaration is left without a prototype so it claims nothing about the parameter. */
+void FUN_0020b600();
 M2C_UNK FUN_0020bdb0();
 extern void *D_00470570;
 extern u8 D_00568C90[];

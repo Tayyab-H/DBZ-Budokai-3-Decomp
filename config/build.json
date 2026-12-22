@@ -12070,6 +12070,15 @@
    "source": "src/region_0020/FUN_0020b360.c"
   },
   {
+   "address": "0x0020B600",
+   "name": "FUN_0020b600",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_0020/FUN_0020b600.c"
+  },
+  {
    "address": "0x0020BA60",
    "name": "FUN_0020ba60",
    "profile": "O3,p",
@@ -15443,6 +15452,24 @@
    "source": "src/unsorted/00238610_FUN_00238610.c"
   },
   {
+   "address": "0x00238790",
+   "name": "FUN_00238790",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_0023/FUN_00238790.c"
+  },
+  {
+   "address": "0x00238C50",
+   "name": "FUN_00238c50",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_0023/FUN_00238c50.c"
+  },
+  {
    "address": "0x00239110",
    "name": "FUN_00239110",
    "profile": "O3,p",
@@ -15657,6 +15684,15 @@
     "-relax_pointers"
    ],
    "source": "src/unsorted/0023b6b0_FUN_0023b6b0.c"
+  },
+  {
+   "address": "0x0023C690",
+   "name": "FUN_0023c690",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_0023/FUN_0023c690.c"
   },
   {
    "address": "0x0023D970",
@@ -19644,6 +19680,15 @@
    "source": "src/region_0026/FUN_00269b90.c"
   },
   {
+   "address": "0x00269CC0",
+   "name": "FUN_00269cc0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_0026/FUN_00269cc0.c"
+  },
+  {
    "address": "0x0026A4F0",
    "name": "FUN_0026a4f0",
    "profile": "O3,p",
@@ -22430,6 +22475,15 @@
     "-relax_pointers"
    ],
    "source": "src/scene_hyper_control_transition/advance_hyper_control_task_when_ready.c"
+  },
+  {
+   "address": "0x00294A10",
+   "name": "run_scene_hyper_control_controller",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/scene_hyper_control_controller/run_scene_hyper_control_controller.c"
   },
   {
    "address": "0x00295260",

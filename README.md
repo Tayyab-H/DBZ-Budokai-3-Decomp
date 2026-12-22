@@ -35,30 +35,30 @@ That means you can:
 ## ⚡ Power level
 
 <!-- status -->
-![Power level](https://img.shields.io/badge/game%20code%20in%20C-58.7%25-orange?style=for-the-badge)
+![Power level](https://img.shields.io/badge/game%20code%20in%20C-59.3%25-orange?style=for-the-badge)
 
 ```
-POWER LEVEL  ████████████░░░░░░░░  58.7%
+POWER LEVEL  ████████████░░░░░░░░  59.3%
 ```
 
 ```
-GAME CODE               ████████████░░░░░░░░   58.7%   bytes rebuilt as C
-GAME FUNCTIONS          █████████████████░░░   84.6%   functions rebuilt as C
-REAL NAMES              ████░░░░░░░░░░░░░░░░   21.7%   functions with real names
+GAME CODE               ████████████░░░░░░░░   59.3%   bytes rebuilt as C
+GAME FUNCTIONS          █████████████████░░░   84.7%   functions rebuilt as C
+REAL NAMES              ████░░░░░░░░░░░░░░░░   21.8%   functions with real names
 
 SAIBAMEN   under 256 B  ███████████████████░   95.9%   2,601 of 2,692 functions
 ELITES     256 B-1 KB   ██████████████░░░░░░   67.7%   1,199 of 1,609 functions
-BOSSES     1 KB and up  █████░░░░░░░░░░░░░░░   26.5%   104 of 316 functions
+BOSSES     1 KB and up  ██████░░░░░░░░░░░░░░   28.2%   110 of 316 functions
 ```
 
 | Scouter reading | |
 |---|---|
-| Game code rebuilt as C | **945,436** of 1,611,800 bytes (58.7%) |
-| Game functions rebuilt as C | **3,904** of 4,617 (84.6%) |
+| Game code rebuilt as C | **955,196** of 1,611,800 bytes (59.3%) |
+| Game functions rebuilt as C | **3,910** of 4,617 (84.7%) |
 | Small functions (under 256 bytes) | **2,601** of 2,692 (95.9% of their 295,332 bytes) |
 | Medium functions (256 bytes to 1 KB) | **1,199** of 1,609 (67.7% of their 761,540 bytes) |
-| Large functions (1 KB and up) | **104** of 316 (26.5% of their 554,928 bytes) |
-| Functions with real names | **1,004** of 4,617 (21.7%; the rest still answer to `FUN_xxxxxxxx`) |
+| Large functions (1 KB and up) | **110** of 316 (28.2% of their 554,928 bytes) |
+| Functions with real names | **1,005** of 4,617 (21.8%; the rest still answer to `FUN_xxxxxxxx`) |
 | Structures recovered | **1,935** (in `include/dbz_types.h`) |
 | Rebuilds the original byte for byte | **Yes**, every time |
 
