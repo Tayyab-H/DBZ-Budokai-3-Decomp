@@ -1,14 +1,14 @@
 {
  "structures": 1935,
- "functions": 3882,
- "bytes": 916140,
+ "functions": 3904,
+ "bytes": 945436,
  "game_bytes": 1611800,
- "files": 3733,
- "workshop_commit": "b7b4617b72a5",
+ "files": 3755,
+ "workshop_commit": "18eda74af659",
  "assembly_functions_left_to_original": 3,
  "stale_reference_warnings": 1,
  "game_functions": 4617,
- "named_functions": 996,
+ "named_functions": 1004,
  "size_classes": {
   "small": {
    "functions": 2601,
@@ -23,9 +23,9 @@
    "of_bytes": 761540
   },
   "large": {
-   "functions": 82,
+   "functions": 104,
    "of_functions": 316,
-   "bytes": 117704,
+   "bytes": 147000,
    "of_bytes": 554928
   }
  }

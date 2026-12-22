@@ -39,8 +39,7 @@ void dispatch_collision_event_slot(int32_t scene_index,
                                    int32_t event_slot,
                                    CollisionSurfaceEvent *event,
                                    void *event_payload,
-                                   uint32_t flags,
-                                   uint32_t inherited_s4);
+                                   uint32_t flags);
 void dispatch_collision_action_sequence(CollisionSurfaceEvent *event,
                                         int32_t count_minus_one,
                                         uint32_t mode);

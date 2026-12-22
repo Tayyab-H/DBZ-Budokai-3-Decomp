@@ -11,7 +11,7 @@ extern uint32_t FUN_001a50f0(uint32_t, uint32_t);
 extern uint32_t FUN_00209540(uint32_t, uint32_t, uint32_t);
 extern void FUN_00209b50(uint32_t, CollisionSurfaceEvent *, uint32_t);
 
-void dispatch_collision_event_slot(int32_t scene_index, int32_t event_slot, CollisionSurfaceEvent *event, void *event_payload, uint32_t flags, uint32_t inherited_s4)
+void dispatch_collision_event_slot(int32_t scene_index, int32_t event_slot, CollisionSurfaceEvent *event, void *event_payload, uint32_t flags)
 {
     uint32_t resource_record;
     if (flags == 0)

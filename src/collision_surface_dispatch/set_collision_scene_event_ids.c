@@ -46,8 +46,7 @@ void dispatch_collision_event_slot(int32_t scene_index,
                                    int32_t event_slot,
                                    CollisionSurfaceEvent *event,
                                    void *event_payload,
-                                   uint32_t flags,
-                                   uint32_t inherited_s4);
+                                   uint32_t flags);
 
 
 /* Target 0x001F9840. Each scene owns a 16-byte slot in the short-ID table. */

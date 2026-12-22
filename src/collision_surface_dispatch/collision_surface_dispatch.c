@@ -41,8 +41,8 @@ extern uint32_t collision_group_flags_address(uint32_t model_index,
 extern int collision_group_has_dispatch_flag(int32_t group_id, uint32_t flag);
 
 
-/* Target 0x001F9CD0. Flags arrive in $t0 and inherited context in $s4. */
-void dispatch_collision_event_slot(int32_t scene_index,
+/* Unmatched historical candidate for 0x001F9CD0. Keep its six-argument hypothesis separate from the accepted five-argument dispatch. */
+void dispatch_collision_event_slot_legacy_candidate(int32_t scene_index,
                                    int32_t event_slot,
                                    CollisionSurfaceEvent *event,
                                    void *event_payload,
