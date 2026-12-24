@@ -4,7 +4,7 @@ extern s8 D_004B4B41[];
 extern s8 D_004B4B57[];
 extern M2C_UNK D_004E0660[];
 
-u8 FUN_002b0bf0(s32 arg0)
+s32 FUN_002b0bf0(s32 arg0)
 {
   int new_var3;
   u8 *temp_a0;

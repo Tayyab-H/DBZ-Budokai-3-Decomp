@@ -1,6 +1,6 @@
 #include "m2c_prelude.h"
 
-M2C_UNK FUN_0026b880();
+void FUN_0026b880(void);
 M2C_UNK FUN_0026fda0();
 M2C_UNK request_audio_resource_on_route();
 void set_audio_route_gain(s32 a, f32 b);
@@ -24,7 +24,7 @@ void FUN_0026c7c0(u8 *arg0)
   *((s32 *) (((s8 *) D_004707E0) + 0x44)) = 0;
   *((s32 *) (((s8 *) D_004707E0) + 0x48)) = 0;
   *((f32 *) (((s8 *) D_004707E0) + 0x4C)) = (f32) (0.5f * ((60.0f - (((f32) (*((s32 *) (((s8 *) arg0) + 0x30)))) * D_004703BC)) / 60.0f));
-  FUN_0026b880(new_var);
+  FUN_0026b880();
   *((s32 *) (((s8 *) arg0) + 0x30)) = (s32) ((*((s32 *) (((s8 *) arg0) + 0x30))) + 1);
   if (!((((f32) (*((s32 *) (((s8 *) arg0) + 0x30)))) * D_004703BC) < 60.0f))
   {
