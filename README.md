@@ -35,34 +35,34 @@ That means you can:
 ## ⚡ Power level
 
 <!-- status -->
-![Power level](https://img.shields.io/badge/game%20code%20in%20C-63.1%25-orange?style=for-the-badge)
+![Power level](https://img.shields.io/badge/game%20code%20in%20C-65.7%25-orange?style=for-the-badge)
 
 ```
-POWER LEVEL  █████████████░░░░░░░  63.1%
+POWER LEVEL  █████████████░░░░░░░  65.7%
 ```
 
 ```
-GAME CODE               █████████████░░░░░░░   63.1%   bytes rebuilt as C
-GAME FUNCTIONS          █████████████████░░░   85.7%   functions rebuilt as C
-REAL NAMES              ████░░░░░░░░░░░░░░░░   22.1%   functions with real names
+GAME CODE               █████████████░░░░░░░   65.7%   bytes rebuilt as C
+GAME FUNCTIONS          ██████████████████░░   87.5%   functions rebuilt as C
+REAL NAMES              █████░░░░░░░░░░░░░░░   22.5%   functions with real names
 
-SAIBAMEN   under 256 B  ███████████████████░   95.9%   2,601 of 2,692 functions
-ELITES     256 B-1 KB   ██████████████░░░░░░   67.7%   1,199 of 1,609 functions
-BOSSES     1 KB and up  ████████░░░░░░░░░░░░   39.5%   156 of 316 functions
+SAIBAMEN   under 256 B  ███████████████████░   96.6%   2,612 of 2,692 functions
+ELITES     256 B-1 KB   ███████████████░░░░░   72.6%   1,272 of 1,609 functions
+BOSSES     1 KB and up  ████████░░░░░░░░░░░░   39.8%   157 of 316 functions
 ```
 
 | Scouter reading | |
 |---|---|
-| Game code rebuilt as C | **1,017,720** of 1,611,800 bytes (63.1%) |
-| Game functions rebuilt as C | **3,956** of 4,617 (85.7%) |
-| Small functions (under 256 bytes) | **2,601** of 2,692 (95.9% of their 295,332 bytes) |
-| Medium functions (256 bytes to 1 KB) | **1,199** of 1,609 (67.7% of their 761,540 bytes) |
-| Large functions (1 KB and up) | **156** of 316 (39.5% of their 554,928 bytes) |
-| Functions with real names | **1,020** of 4,617 (22.1%; the rest still answer to `FUN_xxxxxxxx`) |
+| Game code rebuilt as C | **1,058,592** of 1,611,800 bytes (65.7%) |
+| Game functions rebuilt as C | **4,041** of 4,617 (87.5%) |
+| Small functions (under 256 bytes) | **2,612** of 2,692 (96.6% of their 295,332 bytes) |
+| Medium functions (256 bytes to 1 KB) | **1,272** of 1,609 (72.6% of their 761,540 bytes) |
+| Large functions (1 KB and up) | **157** of 316 (39.8% of their 554,928 bytes) |
+| Functions with real names | **1,041** of 4,617 (22.5%; the rest still answer to `FUN_xxxxxxxx`) |
 | Structures recovered | **1,935** (in `include/dbz_types.h`) |
 | Rebuilds the original byte for byte | **Yes**, every time |
 
-_Last updated: 24 December 2026._
+_Last updated: 25 December 2026._
 <!-- /status -->
 
 The function count runs ahead of the byte count because the small fry fall first. What's

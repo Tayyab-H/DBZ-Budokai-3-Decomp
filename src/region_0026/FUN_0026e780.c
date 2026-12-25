@@ -14,7 +14,7 @@ extern f32 D_004703BC;
 extern s32 D_00470704, D_00470708, D_0047070C;
 extern u8 *D_004707F4;
 extern u8 D_0058F680[];
-extern void FUN_0026e950(void);
+extern void FUN_0026e950(u8 *);
 
 void FUN_0026e780(u8 *arg0)
 {
@@ -24,7 +24,7 @@ void FUN_0026e780(u8 *arg0)
     s16 *dst;
     s32 *src;
     s32 i;
-    void (*callback)(void);
+    void (*callback)(u8 *);
     s32 context;
     context = *(s32 *)(D_004707F4 + 0x1C);
     D_00470704 = context;
@@ -71,7 +71,7 @@ void FUN_0026e780(u8 *arg0)
         FUN_0027da00(*(void **)(D_004707F4 + 0x14), 1.0f, 1.0f);
         callback = FUN_0026e950;
         if (FUN_0026e950 == 0) callback = 0;
-        *(void (**)(void))(arg0 + 0x1C) = callback;
+        *(void (**)(u8 *))(arg0 + 0x1C) = callback;
         return;
     }
 }

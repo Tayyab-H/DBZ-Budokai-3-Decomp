@@ -1,10 +1,12 @@
 #include "m2c_prelude.h"
 
-void FUN_002ad610(u8 *arg0, u8 *arg1);
+s32 FUN_002ad610(void *state, void *context);
 extern f32 D_004708F0[2];
 
-void FUN_002ad800(u8 *arg0, u8 *arg1)
+s32 FUN_002ad800(void *state, void *context)
 {
+    u8 *arg0 = state;
+    u8 *arg1 = context;
     s32 amount;
     s32 *temp_a2;
     u8 *temp_a3;
@@ -24,6 +26,6 @@ void FUN_002ad800(u8 *arg0, u8 *arg1)
         *temp_a2 += amount;
     }
     temp_a2[1] = 1;
-    *(void (**)(u8 *, u8 *))(arg0 + 0x10) = FUN_002ad610;
-    FUN_002ad610(arg0, arg1);
+    *(s32 (**)(void *, void *))(arg0 + 0x10) = FUN_002ad610;
+    return FUN_002ad610(arg0, arg1);
 }

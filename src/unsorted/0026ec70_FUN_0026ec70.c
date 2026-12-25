@@ -13,9 +13,9 @@ extern s32 D_00470704;
 extern s32 D_00470708;
 extern s32 D_0047070C;
 extern u8 *D_004707F4;
-extern void FUN_0026e950();
+extern void FUN_0026e950(u8 *);
 
-typedef struct { u8 pad[0x1C]; void *fn; } Obj;
+typedef struct { u8 pad[0x1C]; void (*fn)(u8 *); } Obj;
 typedef struct { s32 idx; s32 pad; s32 cnt; } Sub;
 
 void FUN_0026ec70(u8 *arg0)
@@ -43,7 +43,7 @@ void FUN_0026ec70(u8 *arg0)
     return;
   }
   {
-    void *f = FUN_0026e950;
+    void (*f)(u8 *) = FUN_0026e950;
     ((Obj *)arg0)->fn = f == 0 ? 0 : f;
   }
 }

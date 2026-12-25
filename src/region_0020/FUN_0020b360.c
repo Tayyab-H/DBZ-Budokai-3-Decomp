@@ -4,7 +4,7 @@
 
 M2C_UNK FUN_0013b2b0();
 M2C_UNK FUN_0020ccf0();
-void FUN_0020d290(u8 *a0, u8 *a1, s32 a2, s32 a3, f32 f);
+void FUN_0020d290(void *out, const void *actor_record, s32 joint, f32 scale);
 extern void FUN_0020d5c0(void *output, const void *source, const void *position, s32 mode);
 s32 find_motion_factory_entry();
 M2C_UNK save_vu_matrix_and_load_optional();
@@ -45,7 +45,7 @@ void FUN_0020b360(u8 *arg0)
   switch (temp_a0)
   {
     case 5:
-      FUN_0020d290(temp_s1, temp_s0, (unsigned int) (*((s32 *) (((s8 *) temp_s2) + 0x10))), temp_a3, *((f32 *) (((s8 *) temp_s1) + 0x18)));
+      FUN_0020d290(temp_s1, temp_s0, (unsigned int) (*((s32 *) (((s8 *) temp_s2) + 0x10))), *((f32 *) (((s8 *) temp_s1) + 0x18)));
       temp_s3 = ((&(*(temp_s3_2 = D_0058A090))) + ((*((s32 *) new_var3)) * 0xC0)) + 0x50;
       save_vu_matrix_and_load_optional(temp_s3);
       /* VU0 macro code */
@@ -65,7 +65,7 @@ vmove.xyzw vf31, vf27
       break;
 
     case 10:
-      FUN_0020d290(temp_s1, *((u8 **) (((s8 *) temp_s0) + 0x1354)), *((s32 *) (((s8 *) temp_s2) + 0x10)), temp_a3, *((f32 *) (((s8 *) temp_s1) + 0x18)));
+      FUN_0020d290(temp_s1, *((u8 **) (((s8 *) temp_s0) + 0x1354)), *((s32 *) (((s8 *) temp_s2) + 0x10)), *((f32 *) (((s8 *) temp_s1) + 0x18)));
       temp_s3_2 = ((&(*(temp_s0_2 = D_0058A090))) + ((*((s32 *) new_var3)) * 0xC0)) + 0x50;
       save_vu_matrix_and_load_optional(temp_s3_2);
       /* VU0 macro code */

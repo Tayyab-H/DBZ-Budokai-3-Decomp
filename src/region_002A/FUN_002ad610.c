@@ -7,7 +7,8 @@ typedef struct Motion { u8 pad[0x418]; s32 count; Params params; } Motion;
 typedef struct Slot { u8 pad[0x3C]; Motion *motion; u8 pad2[0x2060]; s8 flag; s8 unused; s8 integer; u8 end[0x3D]; } Slot;
 extern Slot D_005ABA80[][4];
 void update_motion_parameter_sets(Motion *, s32);
-s32 FUN_002ad610(Arg *arg0) {
+s32 FUN_002ad610(void *state, void *context) {
+    Arg *arg0 = state;
     Owner *owner;
     Slot *slot;
     Motion *motion;
