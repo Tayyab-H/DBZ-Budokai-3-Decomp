@@ -69,7 +69,7 @@ extern CharacterAnimationEvent *D_00470588;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x0, 0x10, 0x14, 0x18, 0x1c, 0x20, 0x24, 0x28, 0x2c, 0x30, 0x34, 0x38, 0x3c, 0x40, 0x44, 0x48, 0x4c, 0x50, 0x54], gap at: 0x8. */
-void update_character_animation_event_records(CharacterAnimationEvent *arg0, CharacterAnimationEvent_a1 *arg1, s32 arg2, s32 arg3, f32 fparg0)
+void update_character_animation_event_records(CharacterAnimationEvent *arg0, CharacterAnimationEvent_a1 *arg1, f32 fparg0)
 {
   s32 var_s1;
   int var_s0;

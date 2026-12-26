@@ -906,7 +906,7 @@ address,size,name,code,status,aliases
 0012F230,36,allocate_16byte_aligned_block,game,c,allocate_16byte_aligned_block|FUN_0012f230
 0012F260,36,allocate_16byte_aligned_block_from_end,game,c,allocate_16byte_aligned_block_from_end|FUN_0012f260
 0012F290,48,begin_render_packet_frame,game,c,begin_render_packet_frame|FUN_0012f290
-0012F2C0,2268,FUN_0012f2c0,game,original,FUN_0012f2c0
+0012F2C0,2268,FUN_0012f2c0,game,c,FUN_0012f2c0
 0012FBA0,8,FUN_0012fba0,game,c,FUN_0012fba0
 0012FBB0,52,FUN_0012fbb0,game,c,FUN_0012fbb0
 0012FBF0,852,FUN_0012fbf0,game,original,FUN_0012fbf0
@@ -3891,7 +3891,7 @@ address,size,name,code,status,aliases
 001A22F0,120,FUN_001a22f0,game,c,FUN_001a22f0
 001A2370,556,FUN_001a2370,game,c,FUN_001a2370
 001A25A0,296,FUN_001a25a0,game,c,FUN_001a25a0
-001A26D0,704,FUN_001a26d0,game,original,FUN_001a26d0
+001A26D0,704,FUN_001a26d0,game,c,FUN_001a26d0
 001A2990,120,FUN_001a2990,game,c,FUN_001a2990
 001A2A10,120,FUN_001a2a10,game,c,FUN_001a2a10
 001A2A90,120,FUN_001a2a90,game,c,FUN_001a2a90
@@ -4001,7 +4001,7 @@ address,size,name,code,status,aliases
 001AD070,108,FUN_001ad070,game,c,FUN_001ad070
 001AD0E0,300,FUN_001ad0e0,game,c,FUN_001ad0e0
 001AD210,196,FUN_001ad210,game,c,FUN_001ad210
-001AD2E0,648,FUN_001ad2e0,game,original,FUN_001ad2e0
+001AD2E0,648,FUN_001ad2e0,game,c,FUN_001ad2e0
 001AD570,1552,FUN_001ad570,game,c,FUN_001ad570
 001ADB80,524,FUN_001adb80,game,c,FUN_001adb80
 001ADD90,336,FUN_001add90,game,c,FUN_001add90
@@ -4062,7 +4062,7 @@ address,size,name,code,status,aliases
 001B24E0,288,FUN_001b24e0,game,c,FUN_001b24e0
 001B2600,456,FUN_001b2600,game,c,FUN_001b2600
 001B27D0,76,FUN_001b27d0,game,c,FUN_001b27d0
-001B2820,640,FUN_001b2820,game,original,FUN_001b2820
+001B2820,640,FUN_001b2820,game,c,FUN_001b2820
 001B2AA0,480,FUN_001b2aa0,game,c,FUN_001b2aa0
 001B2C80,76,FUN_001b2c80,game,c,FUN_001b2c80
 001B2CD0,536,FUN_001b2cd0,game,c,FUN_001b2cd0
@@ -4152,7 +4152,7 @@ address,size,name,code,status,aliases
 001BA070,1272,FUN_001ba070,game,c,FUN_001ba070
 001BA570,576,FUN_001ba570,game,c,FUN_001ba570
 001BA7B0,52,FUN_001ba7b0,game,c,FUN_001ba7b0
-001BA7F0,800,FUN_001ba7f0,game,original,FUN_001ba7f0
+001BA7F0,800,FUN_001ba7f0,game,c,FUN_001ba7f0
 001BAB10,452,FUN_001bab10,game,c,FUN_001bab10
 001BACE0,304,FUN_001bace0,game,original,FUN_001bace0
 001BAE10,468,FUN_001bae10,game,c,FUN_001bae10
@@ -4166,7 +4166,7 @@ address,size,name,code,status,aliases
 001BC220,72,FUN_001bc220,game,c,FUN_001bc220
 001BC270,372,FUN_001bc270,game,c,FUN_001bc270
 001BC3F0,224,FUN_001bc3f0,game,c,FUN_001bc3f0
-001BC4D0,752,FUN_001bc4d0,game,original,FUN_001bc4d0
+001BC4D0,752,FUN_001bc4d0,game,c,FUN_001bc4d0
 001BC7C0,704,FUN_001bc7c0,game,c,FUN_001bc7c0
 001BCA80,420,FUN_001bca80,game,c,FUN_001bca80
 001BCC30,152,FUN_001bcc30,game,c,FUN_001bcc30
@@ -4228,7 +4228,7 @@ address,size,name,code,status,aliases
 001C4710,352,find_character_motion_event_proximity,game,c,find_character_motion_event_proximity|FUN_001c4710
 001C4870,928,apply_character_motion_contact_displacement,game,c,apply_character_motion_contact_displacement|FUN_001c4870
 001C4C10,2492,resolve_character_pair_collision_spacing,game,original,resolve_character_pair_collision_spacing|FUN_001c4c10
-001C55D0,672,update_character_render_slot_passes,game,original,update_character_render_slot_passes|FUN_001c55d0
+001C55D0,672,update_character_render_slot_passes,game,c,update_character_render_slot_passes|FUN_001c55d0
 001C5870,1244,prepare_character_render_contexts,game,original,prepare_character_render_contexts|FUN_001c5870
 001C5D50,464,dispatch_character_state_record_operation,game,c,dispatch_character_state_record_operation|FUN_001c5d50
 001C5F20,192,initialize_character_render_slot_records,game,c,initialize_character_render_slot_records|FUN_001c5f20
@@ -4249,7 +4249,7 @@ address,size,name,code,status,aliases
 001C7D30,28,get_character_slot_word_0x2710,game,c,get_character_slot_word_0x2710|FUN_001c7d30
 001C7D50,28,get_character_slot_word_0x270c,game,c,get_character_slot_word_0x270c|FUN_001c7d50
 001C7D70,32,get_character_slot_resource_address_plus_0x24,game,c,get_character_slot_resource_address_plus_0x24|FUN_001c7d70
-001C7D90,648,update_character_resource_component_bindings,game,original,update_character_resource_component_bindings|FUN_001c7d90
+001C7D90,648,update_character_resource_component_bindings,game,c,update_character_resource_component_bindings|FUN_001c7d90
 001C8020,36,dispatch_character_operation_callback,game,c,dispatch_character_operation_callback|FUN_001c8020
 001C8050,144,release_unselected_character_slot_requests,game,c,release_unselected_character_slot_requests|FUN_001c8050
 001C80E0,236,release_unselected_character_render_contexts,game,c,release_unselected_character_render_contexts|FUN_001c80e0
@@ -4297,7 +4297,7 @@ address,size,name,code,status,aliases
 001CAAB0,344,create_character_resource_context,game,c,create_character_resource_context|FUN_001caab0
 001CAC10,92,FUN_001cac10,game,c,submit_character_fade_state_record|FUN_001cac10
 001CAC70,60,clear_screen_vibration_controller,game,c,clear_screen_vibration_controller|FUN_001cac70
-001CACB0,764,update_screen_vibration_controller,game,original,update_screen_vibration_controller|FUN_001cacb0
+001CACB0,764,update_screen_vibration_controller,game,c,update_screen_vibration_controller|FUN_001cacb0
 001CAFB0,20,update_character_animation_play_thread,game,c,update_character_animation_play_thread|unowned_callback_thunk
 001CAFD0,8,FUN_001cafd0,game,c,FUN_001cafd0
 001CAFE0,40,FUN_001cafe0,game,c,FUN_001cafe0
@@ -4596,7 +4596,7 @@ address,size,name,code,status,aliases
 001D9D20,400,dispatch_character_animation_resource_event,game,c,dispatch_character_animation_resource_event|FUN_001d9d20
 001D9EB0,664,dispatch_character_animation_action,game,c,dispatch_character_animation_action|FUN_001d9eb0
 001DA150,24,reset_character_animation_action_record,game,c,reset_character_animation_action_record|FUN_001da150
-001DA170,692,build_character_shot_control_candidates,game,original,build_character_shot_control_candidates|FUN_001da170
+001DA170,692,build_character_shot_control_candidates,game,c,build_character_shot_control_candidates|FUN_001da170
 001DA430,144,allocate_character_shot_control_slot,game,c,allocate_character_shot_control_slot|FUN_001da430
 001DA4C0,248,reset_character_shot_control_runtime,game,c,reset_character_shot_control_runtime|FUN_001da4c0
 001DA5C0,868,start_character_shot_control_task,game,original,start_character_shot_control_task|FUN_001da5c0
@@ -4724,7 +4724,7 @@ address,size,name,code,status,aliases
 001E73C0,32,reset_character_animation_track_selection,game,c,reset_character_animation_track_selection|FUN_001e73c0
 001E73E0,268,select_character_animation_track,game,c,select_character_animation_track|FUN_001e73e0
 001E74F0,1764,update_character_animation_playback,game,original,update_character_animation_playback|FUN_001e74f0
-001E7BE0,792,advance_character_animation_frame_state,game,original,advance_character_animation_frame_state|FUN_001e7be0
+001E7BE0,792,advance_character_animation_frame_state,game,c,advance_character_animation_frame_state|FUN_001e7be0
 001E7F00,428,reset_character_animation_playback,game,original,reset_character_animation_playback|FUN_001e7f00
 001E80B0,476,select_character_animation_sequence,game,original,select_character_animation_sequence|FUN_001e80b0
 001E8290,924,refresh_character_animation_resource_binding,game,c,refresh_character_animation_resource_binding|FUN_001e8290
@@ -4896,7 +4896,7 @@ address,size,name,code,status,aliases
 001F1490,356,FUN_001f1490,game,c,FUN_001f1490
 001F1600,172,FUN_001f1600,game,c,FUN_001f1600
 001F16B0,192,FUN_001f16b0,game,c,FUN_001f16b0
-001F1770,284,FUN_001f1770,game,original,FUN_001f1770
+001F1770,284,FUN_001f1770,game,c,FUN_001f1770
 001F1890,364,FUN_001f1890,game,c,FUN_001f1890
 001F1A00,164,FUN_001f1a00,game,c,FUN_001f1a00
 001F1AB0,380,FUN_001f1ab0,game,c,FUN_001f1ab0
@@ -4983,7 +4983,7 @@ address,size,name,code,status,aliases
 001F7DB0,404,register_ground_callback_records_for_active_context,game,c,register_ground_callback_records_for_active_context
 001F7F50,68,dispatch_scene_effect_callback_for_current_row,game,c,dispatch_scene_effect_callback_for_current_row
 001F7FA0,1148,initialize_scene_effect_callback_records_for_current_row,game,original,initialize_scene_effect_callback_records_for_current_row
-001F8420,800,initialize_planet_element_record,game,original,initialize_planet_element_record|FUN_001f8420
+001F8420,800,initialize_planet_element_record,game,c,initialize_planet_element_record|FUN_001f8420
 001F8740,648,link_planet_record_members,game,c,link_planet_record_members|FUN_001f8740
 001F89D0,208,initialize_planet_collection_record,game,c,initialize_planet_collection_record
 001F8AA0,388,build_planet_collection_records,game,original,build_planet_collection_records
@@ -5061,7 +5061,7 @@ address,size,name,code,status,aliases
 001FFBA0,1736,FUN_001ffba0,game,original,FUN_001ffba0
 00200270,1848,query_collision_height,game,original,query_collision_height|FUN_00200270
 002009B0,1952,FUN_002009b0,game,original,FUN_002009b0
-00201150,340,FUN_00201150,game,original,FUN_00201150
+00201150,340,FUN_00201150,game,c,FUN_00201150
 002012B0,60,FUN_002012b0,game,c,FUN_002012b0
 002012F0,8,FUN_002012f0,game,c,FUN_002012f0
 00201300,980,FUN_00201300,game,c,FUN_00201300
@@ -5077,11 +5077,11 @@ address,size,name,code,status,aliases
 00202880,16,FUN_00202880,game,c,FUN_00202880
 00202890,432,FUN_00202890,game,c,FUN_00202890
 00202A40,260,FUN_00202a40,game,c,FUN_00202a40
-00202B50,384,FUN_00202b50,game,original,FUN_00202b50
+00202B50,384,FUN_00202b50,game,c,FUN_00202b50
 00202CD0,232,FUN_00202cd0,game,c,FUN_00202cd0
 00202DC0,192,FUN_00202dc0,game,c,FUN_00202dc0
-00202E80,276,FUN_00202e80,game,original,FUN_00202e80
-00202FA0,688,FUN_00202fa0,game,original,FUN_00202fa0
+00202E80,276,FUN_00202e80,game,c,FUN_00202e80
+00202FA0,688,FUN_00202fa0,game,c,FUN_00202fa0
 00203250,664,FUN_00203250,game,c,FUN_00203250
 002034F0,1024,FUN_002034f0,game,c,FUN_002034f0
 002038F0,1568,FUN_002038f0,game,c,FUN_002038f0
@@ -5124,7 +5124,7 @@ address,size,name,code,status,aliases
 00209450,216,FUN_00209450,game,c,FUN_00209450
 00209530,12,set_record_word_0x38_to_minus_one,game,c,set_record_word_0x38_to_minus_one|FUN_00209530
 00209540,400,create_ordered_resource_record_with_children,game,c,create_ordered_resource_record_with_children|FUN_00209540
-002096D0,384,create_ordered_resource_record_for_descriptor,game,original,create_ordered_resource_record_for_descriptor|FUN_002096d0
+002096D0,384,create_ordered_resource_record_for_descriptor,game,c,create_ordered_resource_record_for_descriptor|FUN_002096d0
 00209850,244,FUN_00209850,game,c,FUN_00209850
 00209950,316,FUN_00209950,game,c,FUN_00209950
 00209A90,192,FUN_00209a90,game,c,FUN_00209a90
@@ -5132,7 +5132,7 @@ address,size,name,code,status,aliases
 00209C50,76,FUN_00209c50,game,c,FUN_00209c50
 00209CA0,124,FUN_00209ca0,game,c,FUN_00209ca0
 00209D20,76,FUN_00209d20,game,c,FUN_00209d20
-00209D70,224,FUN_00209d70,game,original,FUN_00209d70
+00209D70,224,FUN_00209d70,game,c,FUN_00209d70
 00209E50,228,FUN_00209e50,game,c,FUN_00209e50
 00209F40,64,FUN_00209f40,game,c,FUN_00209f40
 00209F80,64,FUN_00209f80,game,c,FUN_00209f80
@@ -5255,7 +5255,7 @@ address,size,name,code,status,aliases
 002145E0,656,FUN_002145e0,game,c,FUN_002145e0
 00214870,736,FUN_00214870,game,c,FUN_00214870
 00214B50,640,FUN_00214b50,game,c,FUN_00214b50
-00214DD0,424,prepare_shot_resource_message,game,original,prepare_shot_resource_message|FUN_00214dd0
+00214DD0,424,prepare_shot_resource_message,game,c,prepare_shot_resource_message|FUN_00214dd0
 00214F80,68,dispatch_character_shot_resource_operation,game,c,dispatch_character_shot_resource_operation|FUN_00214f80
 00214FD0,104,FUN_00214fd0,game,c,FUN_00214fd0
 00215040,224,FUN_00215040,game,c,FUN_00215040
@@ -5283,7 +5283,7 @@ address,size,name,code,status,aliases
 00216640,300,FUN_00216640,game,c,FUN_00216640
 00216770,260,FUN_00216770,game,c,FUN_00216770
 00216880,476,FUN_00216880,game,original,FUN_00216880
-00216A60,704,FUN_00216a60,game,original,FUN_00216a60
+00216A60,704,FUN_00216a60,game,c,FUN_00216a60
 00216D20,452,FUN_00216d20,game,c,FUN_00216d20
 00216EF0,92,FUN_00216ef0,game,c,FUN_00216ef0
 00216F50,272,FUN_00216f50,game,c,FUN_00216f50
@@ -5296,7 +5296,7 @@ address,size,name,code,status,aliases
 002175A0,720,FUN_002175a0,game,original,FUN_002175a0
 00217870,80,FUN_00217870,game,c,FUN_00217870
 002178C0,280,FUN_002178c0,game,c,FUN_002178c0
-002179E0,280,FUN_002179e0,game,original,FUN_002179e0
+002179E0,280,FUN_002179e0,game,c,FUN_002179e0
 00217B00,32,FUN_00217b00,game,c,FUN_00217b00
 00217B20,80,FUN_00217b20,game,c,FUN_00217b20
 00217B70,80,FUN_00217b70,game,c,FUN_00217b70
@@ -5358,7 +5358,7 @@ address,size,name,code,status,aliases
 0021A500,280,FUN_0021a500,game,c,FUN_0021a500
 0021A620,424,FUN_0021a620,game,original,FUN_0021a620
 0021A7D0,80,FUN_0021a7d0,game,c,FUN_0021a7d0
-0021A820,272,FUN_0021a820,game,original,FUN_0021a820
+0021A820,272,FUN_0021a820,game,c,FUN_0021a820
 0021A930,32,dispatch_async_read_cleanup_callback_mode,game,c,dispatch_async_read_cleanup_callback_mode|FUN_0021a930
 0021A950,32,dispatch_async_read_tcb_frame_callback,game,c,dispatch_async_read_tcb_frame_callback|FUN_0021a950
 0021A970,216,async_read_manager_update_callback,game,original,async_read_manager_update_callback|FUN_0021a970
@@ -5647,7 +5647,7 @@ address,size,name,code,status,aliases
 002393E0,160,FUN_002393e0,game,c,FUN_002393e0
 00239480,664,FUN_00239480,game,c,FUN_00239480
 00239720,508,FUN_00239720,game,c,FUN_00239720
-00239920,916,FUN_00239920,game,original,FUN_00239920
+00239920,916,FUN_00239920,game,c,FUN_00239920
 00239CC0,216,FUN_00239cc0,game,c,FUN_00239cc0
 00239DA0,216,FUN_00239da0,game,c,FUN_00239da0
 00239E80,216,FUN_00239e80,game,c,FUN_00239e80
@@ -5711,7 +5711,7 @@ address,size,name,code,status,aliases
 00241280,632,FUN_00241280,game,c,FUN_00241280
 00241500,248,FUN_00241500,game,c,FUN_00241500
 00241600,272,FUN_00241600,game,c,FUN_00241600
-00241710,940,FUN_00241710,game,original,FUN_00241710
+00241710,940,FUN_00241710,game,c,FUN_00241710
 00241AC0,328,FUN_00241ac0,game,c,FUN_00241ac0
 00241C10,328,FUN_00241c10,game,c,FUN_00241c10
 00241D60,336,FUN_00241d60,game,c,FUN_00241d60
@@ -5724,7 +5724,7 @@ address,size,name,code,status,aliases
 00242870,408,FUN_00242870,game,c,FUN_00242870
 00242A10,304,FUN_00242a10,game,original,FUN_00242a10
 00242B40,716,FUN_00242b40,game,original,FUN_00242b40
-00242E10,528,FUN_00242e10,game,original,FUN_00242e10
+00242E10,528,FUN_00242e10,game,c,FUN_00242e10
 00243020,600,FUN_00243020,game,original,FUN_00243020
 00243280,360,FUN_00243280,game,c,FUN_00243280
 002433F0,528,FUN_002433f0,game,c,FUN_002433f0
@@ -5834,11 +5834,11 @@ address,size,name,code,status,aliases
 0024BAB0,228,FUN_0024bab0,game,c,FUN_0024bab0
 0024BBA0,644,FUN_0024bba0,game,original,FUN_0024bba0
 0024BE30,356,FUN_0024be30,game,c,FUN_0024be30
-0024BFA0,680,FUN_0024bfa0,game,original,FUN_0024bfa0
+0024BFA0,680,FUN_0024bfa0,game,c,FUN_0024bfa0
 0024C250,104,FUN_0024c250,game,c,FUN_0024c250
 0024C2C0,532,FUN_0024c2c0,game,c,FUN_0024c2c0
 0024C4E0,300,FUN_0024c4e0,game,c,FUN_0024c4e0
-0024C610,752,FUN_0024c610,game,original,FUN_0024c610
+0024C610,752,FUN_0024c610,game,c,FUN_0024c610
 0024C900,80,FUN_0024c900,game,c,FUN_0024c900
 0024C950,424,FUN_0024c950,game,c,FUN_0024c950
 0024CB00,344,FUN_0024cb00,game,original,FUN_0024cb00
@@ -5863,7 +5863,7 @@ address,size,name,code,status,aliases
 0024F4D0,80,FUN_0024f4d0,game,c,FUN_0024f4d0
 0024F520,388,FUN_0024f520,game,c,FUN_0024f520
 0024F6B0,308,FUN_0024f6b0,game,c,FUN_0024f6b0
-0024F7F0,732,FUN_0024f7f0,game,original,FUN_0024f7f0
+0024F7F0,732,FUN_0024f7f0,game,c,FUN_0024f7f0
 0024FAD0,80,FUN_0024fad0,game,c,FUN_0024fad0
 0024FB20,300,FUN_0024fb20,game,c,FUN_0024fb20
 0024FC50,584,FUN_0024fc50,game,c,FUN_0024fc50
@@ -5877,7 +5877,7 @@ address,size,name,code,status,aliases
 002518B0,428,FUN_002518b0,game,original,FUN_002518b0
 00251A60,444,FUN_00251a60,game,original,FUN_00251a60
 00251C20,380,FUN_00251c20,game,c,FUN_00251c20
-00251DA0,388,FUN_00251da0,game,original,FUN_00251da0
+00251DA0,388,FUN_00251da0,game,c,FUN_00251da0
 00251F30,1144,FUN_00251f30,game,c,FUN_00251f30
 002523B0,92,FUN_002523b0,game,c,FUN_002523b0
 00252410,396,FUN_00252410,game,original,FUN_00252410
@@ -5925,7 +5925,7 @@ address,size,name,code,status,aliases
 00253A50,328,FUN_00253a50,game,c,FUN_00253a50
 00253BA0,704,FUN_00253ba0,game,original,FUN_00253ba0
 00253E60,352,FUN_00253e60,game,original,FUN_00253e60
-00253FC0,320,FUN_00253fc0,game,original,FUN_00253fc0
+00253FC0,320,FUN_00253fc0,game,c,FUN_00253fc0
 00254100,204,FUN_00254100,game,c,FUN_00254100
 002541D0,136,FUN_002541d0,game,c,FUN_002541d0
 00254260,336,FUN_00254260,game,c,FUN_00254260
@@ -5939,7 +5939,7 @@ address,size,name,code,status,aliases
 00254B50,372,FUN_00254b50,game,c,FUN_00254b50
 00254CD0,216,FUN_00254cd0,game,c,FUN_00254cd0
 00254DB0,2140,FUN_00254db0,game,c,FUN_00254db0
-00255610,916,FUN_00255610,game,original,FUN_00255610
+00255610,916,FUN_00255610,game,c,FUN_00255610
 002559B0,1108,FUN_002559b0,game,c,FUN_002559b0
 00255E10,652,FUN_00255e10,game,c,FUN_00255e10
 002560A0,700,FUN_002560a0,game,original,FUN_002560a0
@@ -6007,7 +6007,7 @@ address,size,name,code,status,aliases
 0025B1D0,192,FUN_0025b1d0,game,c,FUN_0025b1d0
 0025B290,76,get_character_animation_scale_by_key,game,c,get_character_animation_scale_by_key|FUN_0025b290
 0025B2E0,88,set_character_animation_scale_by_key,game,c,set_character_animation_scale_by_key|FUN_0025b2e0
-0025B340,392,FUN_0025b340,game,original,FUN_0025b340
+0025B340,392,FUN_0025b340,game,c,FUN_0025b340
 0025B4D0,512,FUN_0025b4d0,game,c,FUN_0025b4d0
 0025B6D0,180,FUN_0025b6d0,game,c,FUN_0025b6d0
 0025B790,172,FUN_0025b790,game,c,FUN_0025b790
@@ -6194,7 +6194,7 @@ address,size,name,code,status,aliases
 00266AC0,520,FUN_00266ac0,game,c,FUN_00266ac0
 00266CD0,488,FUN_00266cd0,game,c,FUN_00266cd0
 00266EC0,456,FUN_00266ec0,game,c,FUN_00266ec0
-00267090,612,FUN_00267090,game,original,FUN_00267090
+00267090,612,FUN_00267090,game,c,FUN_00267090
 00267300,276,FUN_00267300,game,c,FUN_00267300
 00267440,1228,FUN_00267440,game,c,FUN_00267440
 00267910,220,FUN_00267910,game,c,FUN_00267910
@@ -6295,7 +6295,7 @@ address,size,name,code,status,aliases
 00270390,716,FUN_00270390,game,original,FUN_00270390
 00270660,516,FUN_00270660,game,c,FUN_00270660
 00270870,1072,FUN_00270870,game,c,FUN_00270870
-00270CA0,532,FUN_00270ca0,game,original,FUN_00270ca0
+00270CA0,532,FUN_00270ca0,game,c,FUN_00270ca0
 00270EC0,444,FUN_00270ec0,game,c,FUN_00270ec0
 00271080,1268,FUN_00271080,game,original,FUN_00271080
 00271580,1092,FUN_00271580,game,original,FUN_00271580
@@ -6410,7 +6410,7 @@ address,size,name,code,status,aliases
 0027FAE0,448,FUN_0027fae0,game,c,FUN_0027fae0
 0027FCA0,356,FUN_0027fca0,game,c,FUN_0027fca0
 0027FE10,148,FUN_0027fe10,game,c,FUN_0027fe10
-0027FEB0,568,FUN_0027feb0,game,original,FUN_0027feb0
+0027FEB0,568,FUN_0027feb0,game,c,FUN_0027feb0
 002800F0,488,FUN_002800f0,game,c,FUN_002800f0
 002802E0,392,FUN_002802e0,game,c,FUN_002802e0
 00280470,48,FUN_00280470,game,c,FUN_00280470
@@ -6450,7 +6450,7 @@ address,size,name,code,status,aliases
 00282CB0,348,FUN_00282cb0,game,c,FUN_00282cb0
 00282E10,1232,FUN_00282e10,game,c,FUN_00282e10
 002832E0,1072,FUN_002832e0,game,c,FUN_002832e0
-00283710,744,FUN_00283710,game,original,FUN_00283710
+00283710,744,FUN_00283710,game,c,FUN_00283710
 00283A00,460,FUN_00283a00,game,c,FUN_00283a00
 00283BD0,24,FUN_00283bd0,game,c,FUN_00283bd0
 00283BF0,32,FUN_00283bf0,game,c,FUN_00283bf0
@@ -6474,7 +6474,7 @@ address,size,name,code,status,aliases
 00284890,196,FUN_00284890,game,c,FUN_00284890
 00284960,320,FUN_00284960,game,c,FUN_00284960
 00284AA0,520,FUN_00284aa0,game,c,FUN_00284aa0
-00284CB0,596,FUN_00284cb0,game,original,FUN_00284cb0
+00284CB0,596,FUN_00284cb0,game,c,FUN_00284cb0
 00284F10,1052,FUN_00284f10,game,c,FUN_00284f10
 00285330,508,FUN_00285330,game,c,FUN_00285330
 00285530,1056,FUN_00285530,game,c,FUN_00285530
@@ -6555,7 +6555,7 @@ address,size,name,code,status,aliases
 0028DFC0,1540,FUN_0028dfc0,game,original,FUN_0028dfc0
 0028E5D0,100,FUN_0028e5d0,game,c,FUN_0028e5d0
 0028E640,332,FUN_0028e640,game,c,FUN_0028e640
-0028E790,748,FUN_0028e790,game,original,FUN_0028e790
+0028E790,748,FUN_0028e790,game,c,FUN_0028e790
 0028EA80,92,FUN_0028ea80,game,c,FUN_0028ea80
 0028EAE0,52,FUN_0028eae0,game,c,FUN_0028eae0
 0028EB20,12,FUN_0028eb20,game,c,FUN_0028eb20
@@ -6595,14 +6595,14 @@ address,size,name,code,status,aliases
 00291E30,688,FUN_00291e30,game,original,FUN_00291e30
 002920E0,480,evaluate_hyper_control_condition_record,game,c,evaluate_hyper_control_condition_record|FUN_002920e0
 002922C0,724,FUN_002922c0,game,original,FUN_002922c0
-002925A0,476,FUN_002925a0,game,original,FUN_002925a0
+002925A0,476,FUN_002925a0,game,c,FUN_002925a0
 00292780,84,render_hyper_control_overlay,game,c,render_hyper_control_overlay|FUN_00292780
 002927E0,224,advance_hyper_control_overlay_fade_out,game,c,advance_hyper_control_overlay_fade_out|FUN_002927e0
 002928C0,220,advance_hyper_control_overlay_fade_in,game,c,advance_hyper_control_overlay_fade_in|FUN_002928c0
 002929A0,160,advance_hyper_control_mode_two_transition,game,c,advance_hyper_control_mode_two_transition|FUN_002929a0
 00292A40,1448,advance_hyper_control_scene_transition,game,original,advance_hyper_control_scene_transition|FUN_00292a40
 00292FF0,608,FUN_00292ff0,game,original,FUN_00292ff0
-00293250,664,advance_hyper_control_scene_setup,game,original,advance_hyper_control_scene_setup|FUN_00293250
+00293250,664,advance_hyper_control_scene_setup,game,c,advance_hyper_control_scene_setup|FUN_00293250
 002934F0,248,finish_hyper_control_selection_load,game,c,finish_hyper_control_selection_load|FUN_002934f0
 002935F0,8,FUN_002935f0,game,c,FUN_002935f0
 00293600,836,FUN_00293600,game,original,FUN_00293600
@@ -6640,7 +6640,7 @@ address,size,name,code,status,aliases
 00298FC0,64,FUN_00298fc0,game,c,FUN_00298fc0
 00299000,576,FUN_00299000,game,c,FUN_00299000
 00299240,328,FUN_00299240,game,c,FUN_00299240
-00299390,596,FUN_00299390,game,original,FUN_00299390
+00299390,596,FUN_00299390,game,c,FUN_00299390
 002995F0,1704,FUN_002995f0,game,original,FUN_002995f0
 00299CA0,1004,FUN_00299ca0,game,c,FUN_00299ca0
 0029A090,296,FUN_0029a090,game,c,FUN_0029a090
@@ -7207,7 +7207,7 @@ address,size,name,code,status,aliases
 002C04A0,8,FUN_002c04a0,game,c,FUN_002c04a0
 002C04B0,92,FUN_002c04b0,game,c,FUN_002c04b0
 002C0510,288,FUN_002c0510,game,original,FUN_002c0510
-002C0630,276,FUN_002c0630,game,original,FUN_002c0630
+002C0630,276,FUN_002c0630,game,c,FUN_002c0630
 002C0750,260,FUN_002c0750,game,c,FUN_002c0750
 002C0860,1880,FUN_002c0860,game,original,FUN_002c0860
 002C0FC0,404,FUN_002c0fc0,game,c,FUN_002c0fc0
@@ -7507,12 +7507,12 @@ address,size,name,code,status,aliases
 002DA030,728,FUN_002da030,game,c,FUN_002da030
 002DA310,172,FUN_002da310,game,c,FUN_002da310
 002DA3C0,1896,FUN_002da3c0,game,original,FUN_002da3c0
-002DAB30,736,FUN_002dab30,game,original,FUN_002dab30
-002DAE10,716,FUN_002dae10,game,original,FUN_002dae10
+002DAB30,736,FUN_002dab30,game,c,FUN_002dab30
+002DAE10,716,FUN_002dae10,game,c,FUN_002dae10
 002DB0E0,720,FUN_002db0e0,game,c,FUN_002db0e0
 002DB3B0,580,FUN_002db3b0,game,c,FUN_002db3b0
-002DB600,876,FUN_002db600,game,original,FUN_002db600
-002DB970,1456,FUN_002db970,game,original,FUN_002db970
+002DB600,876,FUN_002db600,game,c,FUN_002db600
+002DB970,1456,FUN_002db970,game,c,FUN_002db970
 002DBF20,192,FUN_002dbf20,game,c,FUN_002dbf20
 002DBFE0,3172,FUN_002dbfe0,game,original,FUN_002dbfe0
 002DCC50,8,FUN_002dcc50,game,c,FUN_002dcc50
@@ -7551,7 +7551,7 @@ address,size,name,code,status,aliases
 002E0260,1080,update_scene_transition_overlay_timer_and_controls,game,c,update_scene_transition_overlay_timer_and_controls|FUN_002e0260
 002E06A0,340,advance_scene_transition_overlay,game,c,advance_scene_transition_overlay|FUN_002e06a0
 002E0800,228,finish_scene_transition_overlay_phase,game,c,finish_scene_transition_overlay_phase|FUN_002e0800
-002E08F0,632,update_scene_transition_overlay_from_input,game,original,update_scene_transition_overlay_from_input|FUN_002e08f0
+002E08F0,632,update_scene_transition_overlay_from_input,game,c,update_scene_transition_overlay_from_input|FUN_002e08f0
 002E0B70,180,advance_scene_transition_overlay_to_input_phase,game,c,advance_scene_transition_overlay_to_input_phase|FUN_002e0b70
 002E0C30,8,clear_scene_transition_overlay_state,game,c,clear_scene_transition_overlay_state|FUN_002e0c30
 002E0C40,44,FUN_002e0c40,game,c,FUN_002e0c40
@@ -7750,7 +7750,7 @@ address,size,name,code,status,aliases
 002ECCE0,312,FUN_002ecce0,game,c,FUN_002ecce0
 002ECE20,428,FUN_002ece20,game,c,FUN_002ece20
 002ECFD0,3192,FUN_002ecfd0,game,original,FUN_002ecfd0
-002EDC50,564,FUN_002edc50,game,original,FUN_002edc50
+002EDC50,564,FUN_002edc50,game,c,FUN_002edc50
 002EDE90,612,FUN_002ede90,game,original,FUN_002ede90
 002EE100,192,FUN_002ee100,game,c,FUN_002ee100
 002EE1C0,416,FUN_002ee1c0,game,c,FUN_002ee1c0
@@ -7850,7 +7850,7 @@ address,size,name,code,status,aliases
 002F85D0,316,FUN_002f85d0,game,c,FUN_002f85d0
 002F8710,324,FUN_002f8710,game,c,FUN_002f8710
 002F8860,476,FUN_002f8860,game,c,FUN_002f8860
-002F8A40,536,FUN_002f8a40,game,original,FUN_002f8a40
+002F8A40,536,FUN_002f8a40,game,c,FUN_002f8a40
 002F8C60,380,FUN_002f8c60,game,c,FUN_002f8c60
 002F8DE0,204,FUN_002f8de0,game,c,FUN_002f8de0
 002F8EB0,424,FUN_002f8eb0,game,original,FUN_002f8eb0
@@ -7907,7 +7907,7 @@ address,size,name,code,status,aliases
 00300610,92,FUN_00300610,game,c,FUN_00300610
 00300670,236,FUN_00300670,game,c,FUN_00300670
 00300760,160,FUN_00300760,game,c,FUN_00300760
-00300800,468,FUN_00300800,game,original,FUN_00300800
+00300800,468,FUN_00300800,game,c,FUN_00300800
 003009E0,384,FUN_003009e0,game,original,FUN_003009e0
 00300B60,320,FUN_00300b60,game,original,FUN_00300b60
 00300CA0,124,FUN_00300ca0,game,c,FUN_00300ca0
@@ -8016,7 +8016,7 @@ address,size,name,code,status,aliases
 0030B0B0,124,FUN_0030b0b0,game,c,FUN_0030b0b0
 0030B130,428,FUN_0030b130,game,c,FUN_0030b130
 0030B2E0,2636,FUN_0030b2e0,game,original,FUN_0030b2e0
-0030BD30,472,FUN_0030bd30,game,original,FUN_0030bd30
+0030BD30,472,FUN_0030bd30,game,c,FUN_0030bd30
 0030BF10,168,FUN_0030bf10,game,c,FUN_0030bf10
 0030BFC0,284,FUN_0030bfc0,game,c,FUN_0030bfc0
 0030C0E0,412,FUN_0030c0e0,game,c,FUN_0030c0e0
@@ -8026,7 +8026,7 @@ address,size,name,code,status,aliases
 0030C860,8,FUN_0030c860,game,c,FUN_0030c860
 0030C870,124,FUN_0030c870,game,c,FUN_0030c870
 0030C8F0,208,FUN_0030c8f0,game,c,FUN_0030c8f0
-0030C9C0,960,FUN_0030c9c0,game,original,FUN_0030c9c0
+0030C9C0,960,FUN_0030c9c0,game,c,FUN_0030c9c0
 0030CD80,476,FUN_0030cd80,game,c,FUN_0030cd80
 0030CF60,472,FUN_0030cf60,game,c,FUN_0030cf60
 0030D140,12,FUN_0030d140,game,c,FUN_0030d140

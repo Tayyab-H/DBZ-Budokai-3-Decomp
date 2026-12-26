@@ -1,5 +1,7 @@
 #include "m2c_prelude.h"
 
-void FUN_0012fba0(void) {
+struct RenderQueuedItem;
 
+void FUN_0012fba0(struct RenderQueuedItem *unused) {
+    (void)unused;
 }
