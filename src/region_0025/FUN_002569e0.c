@@ -1,13 +1,13 @@
 #include "m2c_prelude.h"
 typedef struct { u8 bytes[0xE60]; void *header; } Assets;
 typedef struct { u32 pad0, mode, pad8; f32 phase; u32 padx[2]; f32 shift[2], fade[2], strength[2]; s16 status[2], character[2]; } State;
-typedef struct { u8 pad0[0x18]; void *data; } Skin;
+typedef struct { u8 pad0[0x18]; s32 data; } Skin;
 extern Assets *D_0046FDFC;
 extern s32 D_00470238;
 extern void set_resource_translation_context(void*,s32);
 extern s32 find_character_animation_scale_key_index(s32);
 extern Skin *FUN_0021c430(s32);
-extern void FUN_002560a0(s32,s32,void*,f32);
+extern void FUN_002560a0(s32,s32,s32,f32);
 extern void FUN_00256360(s32,s32,f32,f32,f32);
 extern u32 update_render_state_token_pair(s32,u32);
 void FUN_002569e0(State *s)

@@ -1,7 +1,9 @@
 #include "m2c_prelude.h"
 
 M2C_UNK dispatch_registered_resource_format();
-s32 initialize_motion_object();
+struct MotionFactoryDescriptor;
+struct MotionObject;
+void *initialize_motion_object(struct MotionFactoryDescriptor *, u32, struct MotionObject *);
 M2C_UNK populate_object_resource_match_indices();
 M2C_UNK release_file_work_reference();
 M2C_UNK release_pool_block();
@@ -68,7 +70,7 @@ void FUN_002a9d30(s32 arg0, s32 arg1, u32 arg2, s32 arg3)
 
   if (var_a1 != 0x10)
   {
-    *((s32 *) (((s8 *) temp_s0) + 0x3C)) = initialize_motion_object(arg3, 0, 0);
+    *((s32 *) (((s8 *) temp_s0) + 0x3C)) = (s32)initialize_motion_object((struct MotionFactoryDescriptor *)arg3, 0, 0);
     var_s1 = 0;
     var_s2 = temp_s0;
     new_var = (s8 *) var_s2;

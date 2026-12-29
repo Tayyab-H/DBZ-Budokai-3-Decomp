@@ -10,7 +10,7 @@ extern u8 D_0046B818[];
 extern void *D_00470824;
 extern s32 D_00470828;
 extern void FUN_00283f30();
-void FUN_00284960(s32 arg0, s32 arg1, s32 arg2)
+void FUN_00284960(s32 arg0, s32 arg1, s32 arg2, s32 unused)
 {
     if (D_00470828++ <= 0) {
         D_00470824 = allocate_pool_block(0xAC, 0, D_0046B818, 0x70);

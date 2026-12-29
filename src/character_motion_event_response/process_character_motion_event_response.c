@@ -51,7 +51,7 @@ extern s32 apply_character_animation_value_delta(f32, void *, u32);
 M2C_UNK cancel_character_animation_transition();
 extern void dispatch_character_action_callback(s32, void *);
 extern void dispatch_character_animation_action(void *character_state, s32 action_id);
-f32 get_fixed_character_motion_duration();
+f32 get_fixed_character_motion_duration(void *);
 f32 measure_maximum_context_planar_distance();
 s32 passes_character_animation_descriptor_gate();
 extern s32 query_character_animation_mode_gate(void *character_state, s32 selector_mode);
