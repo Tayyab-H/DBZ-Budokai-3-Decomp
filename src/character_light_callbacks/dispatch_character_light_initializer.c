@@ -17,7 +17,7 @@ typedef void (*CharacterLightInitializer)(
     const CharacterLightCallbackConfig *config);
 typedef void (*CharacterLightUpdater)(CharacterLightTransformOwner *owner);
 
-int16_t read_character_light_mode_entry(
+int32_t read_character_light_mode_entry(
     const CharacterLightSourceContext *source);
 
 

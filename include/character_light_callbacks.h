@@ -28,7 +28,7 @@ void character_light_update_mode_1(CharacterLightTransformOwner *owner);
 void character_light_update_mode_2(CharacterLightTransformOwner *owner);
 void character_light_update_mode_3(CharacterLightTransformOwner *owner);
 void character_light_update_mode_4(CharacterLightTransformOwner *owner);
-int16_t read_character_light_mode_entry(
+int32_t read_character_light_mode_entry(
     const CharacterLightSourceContext *source);
 void dispatch_character_light_initializer(
     CharacterLightTransformOwner *owner,

@@ -18,7 +18,7 @@ typedef void (*CharacterLightInitializer)(
 typedef void (*CharacterLightUpdater)(CharacterLightTransformOwner *owner);
 extern CharacterLightUpdater D_0046A780[];
 
-int16_t read_character_light_mode_entry(
+int32_t read_character_light_mode_entry(
     const CharacterLightSourceContext *source);
 
 

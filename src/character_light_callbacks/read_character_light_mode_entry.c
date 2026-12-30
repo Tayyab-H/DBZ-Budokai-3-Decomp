@@ -2,9 +2,9 @@
 
 extern s16 D_00447454[];
 
-s16 read_character_light_mode_entry(void *arg0)
+s32 read_character_light_mode_entry(void *arg0)
 {
-  s16 var_v0;
+  s32 var_v0;
   var_v0 = 0;
   if (arg0 != ((void *) 0))
   {

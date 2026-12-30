@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
 
 M2C_UNK dispatch_character_light_scene_callback();
-u32 read_character_light_mode_entry();
+s32 read_character_light_mode_entry(void *);
 extern s32 D_00470570;
 
 void update_character_animation_state_mask(u8 *arg0, u32 arg1)
@@ -14,7 +14,7 @@ void update_character_animation_state_mask(u8 *arg0, u32 arg1)
   var_a1 = arg1;
   if (var_a1 == (-1U))
   {
-    var_a1 = read_character_light_mode_entry(*((s32 *) (((s8 *) arg0) + 0x52C)));
+    var_a1 = read_character_light_mode_entry(*((void **) (((s8 *) arg0) + 0x52C)));
   }
   switch (var_a1)
   {
