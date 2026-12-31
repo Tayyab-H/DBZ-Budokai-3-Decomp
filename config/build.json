@@ -1961,6 +1961,24 @@
    "source": "src/unsorted/001413d0_update_mapped_short_track_values.c"
   },
   {
+   "address": "0x001416A0",
+   "name": "motion_quaternion_to_euler_angles",
+   "profile": "O1,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/motion_quaternion_angles/motion_quaternion_to_euler_angles.c"
+  },
+  {
+   "address": "0x00141920",
+   "name": "motion_quaternion_to_angle_triplet",
+   "profile": "O1,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/motion_quaternion_conversions/motion_quaternion_to_angle_triplet.c"
+  },
+  {
    "address": "0x00141C30",
    "name": "build_half_angle_quaternion",
    "profile": "O3,p",
@@ -4062,6 +4080,16 @@
    "source": "src/region_001A/FUN_001abe10.c"
   },
   {
+   "address": "0x001ABF10",
+   "name": "FUN_001abf10",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_001A/FUN_001abf10.c",
+   "compiler": "mwcps2-3.0b38-030307"
+  },
+  {
    "address": "0x001AC110",
    "name": "FUN_001ac110",
    "profile": "O3,p",
@@ -4247,6 +4275,16 @@
     "-relax_pointers"
    ],
    "source": "src/region_001A/FUN_001ae890.c"
+  },
+  {
+   "address": "0x001AE980",
+   "name": "FUN_001ae980",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_001A/FUN_001ae980.c",
+   "compiler": "mwcps2-3.0b38-030307"
   },
   {
    "address": "0x001AEBF0",
@@ -4792,6 +4830,16 @@
     "-relax_pointers"
    ],
    "source": "src/region_001B/FUN_001b3320.c"
+  },
+  {
+   "address": "0x001B34B0",
+   "name": "FUN_001b34b0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_001B/FUN_001b34b0.c",
+   "compiler": "mwcps2-3.0b38-030307"
   },
   {
    "address": "0x001B3660",
@@ -6720,6 +6768,16 @@
    "source": "src/region_001C/FUN_001cb2b0.c"
   },
   {
+   "address": "0x001CB2E0",
+   "name": "FUN_001cb2e0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_001C/FUN_001cb2e0.c",
+   "compiler": "mwcps2-3.0b38-030307"
+  },
+  {
    "address": "0x001CB300",
    "name": "FUN_001cb300",
    "profile": "O3",
@@ -7763,6 +7821,16 @@
    "source": "src/region_001C/FUN_001ce8f0.c"
   },
   {
+   "address": "0x001CE960",
+   "name": "FUN_001ce960",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_001C/FUN_001ce960.c",
+   "compiler": "mwcps2-3.0b38-030307"
+  },
+  {
    "address": "0x001CED20",
    "name": "apply_character_animation_state_parameter_script_action",
    "profile": "O3,p",
@@ -8775,6 +8843,26 @@
    "source": "src/character_animation_pending_selection/consume_pending_character_animation_selection.c"
   },
   {
+   "address": "0x001D83E0",
+   "name": "update_character_state_record_for_selection",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/character_state_selection_update/update_character_state_record_for_selection.c",
+   "compiler": "mwcps2-3.0b38-030307"
+  },
+  {
+   "address": "0x001D8710",
+   "name": "prepare_character_render_state",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/character_render_state_prepare/prepare_character_render_state.c",
+   "compiler": "mwcps2-3.0b38-030307"
+  },
+  {
    "address": "0x001D89E0",
    "name": "find_character_state_pair_rule",
    "profile": "O3,p",
@@ -8833,6 +8921,16 @@
     "-relax_pointers"
    ],
    "source": "src/region_001D/FUN_001d8fe0.c"
+  },
+  {
+   "address": "0x001D90D0",
+   "name": "update_character_post_execution_state",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/character_post_execution_state/update_character_post_execution_state.c",
+   "compiler": "mwcps2-3.0b38-030307"
   },
   {
    "address": "0x001D9220",
@@ -9055,6 +9153,16 @@
    "source": "src/character_shot_control_reset/reset_character_shot_control_runtime.c"
   },
   {
+   "address": "0x001DA5C0",
+   "name": "start_character_shot_control_task",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/character_shot_control_task/start_character_shot_control_task.c",
+   "compiler": "mwcps2-3.0b38-030307"
+  },
+  {
    "address": "0x001DB320",
    "name": "FUN_001db320",
    "profile": "O3,p",
@@ -9138,6 +9246,16 @@
    "name": "FUN_001dcc80",
    "profile": "O3,p",
    "source": "src/region_001D/FUN_001dcc80.c"
+  },
+  {
+   "address": "0x001DCC90",
+   "name": "FUN_001dcc90",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_001D/FUN_001dcc90.c",
+   "compiler": "mwcps2-3.0b38-030307"
   },
   {
    "address": "0x001DD680",
@@ -9250,6 +9368,16 @@
     "-relax_pointers"
    ],
    "source": "src/character_animation_value_clamp/clamp_character_animation_value_category.c"
+  },
+  {
+   "address": "0x001DFC80",
+   "name": "apply_character_animation_value_delta",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/character_animation_value_delta/apply_character_animation_value_delta.c",
+   "compiler": "mwcps2-3.0b38-030307"
   },
   {
    "address": "0x001DFE60",
@@ -9405,6 +9533,16 @@
     "-relax_pointers"
    ],
    "source": "src/unsorted/001e1d60_select_character_meta_control_target_index.c"
+  },
+  {
+   "address": "0x001E1E80",
+   "name": "FUN_001e1e80",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_001E/FUN_001e1e80.c",
+   "compiler": "mwcps2-3.0b38-030307"
   },
   {
    "address": "0x001E2070",
@@ -9597,6 +9735,16 @@
    "name": "refresh_character_animation_binding_if_ready",
    "profile": "O3,p",
    "source": "src/character_animation_binding_gate/refresh_character_animation_binding_if_ready.c"
+  },
+  {
+   "address": "0x001E35A0",
+   "name": "update_character_pair_blend_state",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/character_pair_blend/update_character_pair_blend_state.c",
+   "compiler": "mwcps2-3.0b38-030307"
   },
   {
    "address": "0x001E3900",
@@ -12016,6 +12164,16 @@
    "source": "src/tcb_scheduler/clear_bg_cross_fade_state_byte.c"
   },
   {
+   "address": "0x001F6690",
+   "name": "draw_background_crossfade_frame",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/background_crossfade/draw_background_crossfade_frame.c",
+   "compiler": "mwcps2-3.0b38-030307"
+  },
+  {
    "address": "0x001F6CD0",
    "name": "create_bg_cross_fade_tcb",
    "profile": "O3,p",
@@ -13437,6 +13595,16 @@
     "-relax_pointers"
    ],
    "source": "src/region_0020/FUN_0020abb0.c"
+  },
+  {
+   "address": "0x0020ABE0",
+   "name": "FUN_0020abe0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_0020/FUN_0020abe0.c",
+   "compiler": "mwcps2-3.0b38-030307"
   },
   {
    "address": "0x0020AD30",
@@ -17535,6 +17703,16 @@
     "-relax_pointers"
    ],
    "source": "src/region_0023/FUN_0023ab60.c",
+   "compiler": "mwcps2-3.0b38-030307"
+  },
+  {
+   "address": "0x0023AEE0",
+   "name": "FUN_0023aee0",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_0023/FUN_0023aee0.c",
    "compiler": "mwcps2-3.0b38-030307"
   },
   {
@@ -26869,6 +27047,16 @@
    "compiler": "mwcps2-3.0b38-030307"
   },
   {
+   "address": "0x002A4620",
+   "name": "FUN_002a4620",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_002A/FUN_002a4620.c",
+   "compiler": "mwcps2-3.0b38-030307"
+  },
+  {
    "address": "0x002A46C0",
    "name": "FUN_002a46c0",
    "profile": "O3,p",
@@ -30951,6 +31139,26 @@
    "source": "src/region_002C/FUN_002cc760.c"
   },
   {
+   "address": "0x002CC840",
+   "name": "FUN_002cc840",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_002C/FUN_002cc840.c",
+   "compiler": "mwcps2-3.0b38-030307"
+  },
+  {
+   "address": "0x002CCB70",
+   "name": "FUN_002ccb70",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_002C/FUN_002ccb70.c",
+   "compiler": "mwcps2-3.0b38-030307"
+  },
+  {
    "address": "0x002CCFD0",
    "name": "FUN_002ccfd0",
    "profile": "O3,p",
@@ -32052,6 +32260,16 @@
     "-relax_pointers"
    ],
    "source": "src/unsorted/002d7310_FUN_002d7310.c"
+  },
+  {
+   "address": "0x002D7450",
+   "name": "FUN_002d7450",
+   "profile": "O3,p",
+   "compiler_flags": [
+    "-relax_pointers"
+   ],
+   "source": "src/region_002D/FUN_002d7450.c",
+   "compiler": "mwcps2-3.0b38-030307"
   },
   {
    "address": "0x002D76E0",
