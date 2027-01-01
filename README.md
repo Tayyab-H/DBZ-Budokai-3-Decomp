@@ -35,14 +35,16 @@ That means you can:
 ## ⚡ Power level
 
 <!-- status -->
-![Power level](https://img.shields.io/badge/game%20code%20in%20C-79.9%25-orange?style=for-the-badge)
+![Power level](https://img.shields.io/badge/game%20code%20excluding%20known%20PS2%20libraries-80.72%25-orange?style=for-the-badge)
 
 ```
-POWER LEVEL  ████████████████░░░░  79.9%
+POWER LEVEL  ████████████████░░░░  80.72%
 ```
 
 ```
-GAME CODE               ████████████████░░░░   79.9%   bytes rebuilt as C
+PROJECT GAME CODE       ████████████████░░░░   80.7%   excluding known PS2 libraries
+PUBLIC GAME CODE        ████████████████░░░░   79.9%   bytes exported as C
+OVERALL CODE            ███████████████░░░░░   75.2%   all tracked function-body bytes
 GAME FUNCTIONS          ███████████████████░   93.5%   functions rebuilt as C
 REAL NAMES              █████░░░░░░░░░░░░░░░   24.3%   functions with real names
 
@@ -53,7 +55,9 @@ BOSSES     1 KB and up  ███████████░░░░░░░�
 
 | Scouter reading | |
 |---|---|
-| Game code rebuilt as C | **1,287,408** of 1,611,792 bytes (79.9%) |
+| Game code excluding known PS2 libraries (project-wide) | **1,597,888** of 1,979,564 bytes (80.72%) |
+| Public game code rebuilt as C | **1,287,408** of 1,611,792 bytes (79.9%) |
+| Overall project code (libraries included in denominator) | **1,597,888** of 2,125,864 bytes (75.16%) |
 | Game functions rebuilt as C | **4,317** of 4,618 (93.5%) |
 | Small functions (under 256 bytes) | **2,626** of 2,693 (97.4% of their 295,372 bytes) |
 | Medium functions (256 bytes to 1 KB) | **1,486** of 1,609 (90.4% of their 761,492 bytes) |
@@ -63,6 +67,8 @@ BOSSES     1 KB and up  ███████████░░░░░░░�
 | Rebuilds the original byte for byte | **Yes**, every time |
 
 _Last updated: 01 January 2027._
+
+_Project-wide figures describe the decompilation at this export snapshot; public figures describe the source included in this repository._
 <!-- /status -->
 
 The function count runs ahead of the byte count because the small fry fall first. What's
